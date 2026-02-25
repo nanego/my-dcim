@@ -25,7 +25,7 @@ AllCops:
     - "public/**/*"
     - "log/**/*"
     - "coverage/**/*"
-    - "app/packs/**/*"
+    - "test/**/*"
   UseCache: true
 
 Layout/FirstHashElementIndentation:
@@ -34,8 +34,14 @@ Layout/FirstHashElementIndentation:
 Layout/IndentationWidth:
   EnforcedStyleAlignWith: relative_to_receiver
 
-# Layout/LineLength:
-#   Max: 120
+Layout/LineLength:
+  Max: 120
+  Exclude:
+    - "app/**/*"
+    - "config/**/*.rb"
+    - "db/**/*.rb"
+    - "lib/**/*"
+    - "script/**/*.rb"
 
 Layout/MultilineMethodCallIndentation:
   EnforcedStyle: indented
