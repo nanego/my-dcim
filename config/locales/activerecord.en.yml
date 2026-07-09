@@ -419,6 +419,11 @@ en:
             card_type_id:
               not_enough_ports: doesn't contain enough ports
 
+        power_distribution_unit:
+          attributes:
+            type:
+              cannot_change_if_connections_present: cannot bed changed if there is connections
+
       messages:
         contains_unpermitted_values: "includes unauthorized values: %{wrong_values}"
 
