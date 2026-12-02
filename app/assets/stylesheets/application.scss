@@ -108,65 +108,8 @@ table.slots th {
 }
 
 table.slots {
-  &.R {
-    td {
-      border-color: #ee3b3b !important;
-    }
-  }
-  &.G {
-    td {
-      border-color: #AAAAAA !important;
-    }
-  }
-  &.V {
-    td {
-      border-color: green !important;
-    }
-  }
-  &.T {
-    td {
-      border-color: #3B9C9C !important;
-    }
-  }
-  &.Vi {
-    td {
-      border-color: #663399 !important;
-    }
-  }
-  &.M {
-    td {
-      border-color: #8b4c39 !important;
-    }
-  }
-  &.B {
-    td {
-      border-color: #4876ff !important;
-    }
-  }
-  &.N {
-    td {
-      border-color: #000000 !important;
-    }
-  }
-  &.O {
-    td {
-      border-color: #FF9000 !important;
-    }
-  }
-  &.W {
-    td {
-      border-color: #FFFFFF !important;
-    }
-  }
-  &.J {
-    td {
-      border-color: #FFDD00 !important;
-    }
-  }
-  &.P {
-    td {
-     border-color: #ff9ee5 !important;
-    }
+  td {
+    border-color: var(--color, black);
   }
 }
 

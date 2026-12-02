@@ -51,7 +51,10 @@
 
           <fieldset class="col-12">
             <%= f.label :color, class: "form-label" %>
-            <%= f.text_field :color, class: "form-control" %>
+            <%= f.hidden_field :color, class: "form-control", data: {
+                  controller: "form--color-palette",
+                  form__color_palette_colors_value: PowerDistributionUnitDecorator::COLORS_VALUES,
+                } %>
           </fieldset>
 
           <fieldset class="col-12">

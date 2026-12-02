@@ -6,7 +6,7 @@ class PowerDistributionUnitType < ApplicationRecord
   belongs_to :manufacturer
 
   has_many :power_distribution_units, dependent: :restrict_with_error, foreign_key: :type_id, inverse_of: :type
-  has_many :circuits, as: :record, class_name: "PowerDistributionUnit::Circuit", dependent: :destroy
+  has_many :circuits, -> { order(:name) }, as: :record, class_name: "PowerDistributionUnit::Circuit", dependent: :destroy, inverse_of: :record
   has_many :blocks, as: :record, class_name: "PowerDistributionUnit::Block", dependent: :destroy
   has_many :sockets, class_name: "PowerDistributionUnit::Socket", through: :blocks
   has_many :cards, as: :record, class_name: "PowerDistributionUnit::Card", dependent: :destroy
