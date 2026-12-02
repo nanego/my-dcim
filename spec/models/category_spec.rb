@@ -12,7 +12,12 @@ RSpec.describe Category do
   end
 
   describe "validations" do
-    it { is_expected.to define_enum_for(:glpi_sync_type).with_values(%i[none server network_equipment]).with_prefix.validating }
+    it do
+      expect(category)
+        .to define_enum_for(:glpi_sync_type).with_values(%i[
+                                                           none server network_equipment
+                                                         ]).with_prefix.validating
+    end
   end
 
   describe "#to_s" do

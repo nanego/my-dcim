@@ -9,7 +9,9 @@ RSpec.describe MovedConnectionDecorator, type: :decorator do
   describe "#description" do
     it do
       expect(decorated_mc.description)
-        .to eq("Connexion entre MyString ServerName1 (port #1) et MyString ServerName1 (port #2) => vlans : vlan01 // nom du câble : NouveauNomDuCableUn // couleur : Blue")
+        .to eq <<~STRING.chomp
+          Connexion entre MyString ServerName1 (port #1) et MyString ServerName1 (port #2) => vlans : vlan01 // nom du câble : NouveauNomDuCableUn // couleur : Blue
+        STRING
     end
 
     context "without port_to" do
@@ -17,7 +19,9 @@ RSpec.describe MovedConnectionDecorator, type: :decorator do
 
       it do
         expect(decorated_mc.description)
-          .to eq("Connexion entre MyString ServerName1 (port #1) et  (port #) => vlans : vlan01 // nom du câble : NouveauNomDuCableUn // couleur : Blue")
+          .to eq <<~STRING.chomp
+            Connexion entre MyString ServerName1 (port #1) et  (port #) => vlans : vlan01 // nom du câble : NouveauNomDuCableUn // couleur : Blue
+          STRING
       end
     end
   end

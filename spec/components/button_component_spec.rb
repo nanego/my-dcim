@@ -70,7 +70,9 @@ RSpec.describe ButtonComponent, type: :component do
     let(:component) { described_class.new(title, url:, extra_classes: "extra_class") }
 
     it do
-      expect(rendered_component).to have_tag("a.btn-default.btn-default.extra_class", with: { href: "/url", title: "Title" })
+      expect(rendered_component).to have_tag("a.btn-default.btn-default.extra_class", with: {
+        href: "/url", title: "Title",
+      })
     end
   end
 
@@ -78,7 +80,9 @@ RSpec.describe ButtonComponent, type: :component do
     let(:component) { described_class.new(title, url:, method: :delete) }
 
     it do
-      expect(rendered_component).to have_tag("a.btn-default.btn-default", with: { href: "/url", "data-method": "delete" })
+      expect(rendered_component).to have_tag("a.btn-default.btn-default", with: {
+        href: "/url", "data-method": "delete",
+      })
     end
   end
 

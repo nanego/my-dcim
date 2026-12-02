@@ -26,7 +26,9 @@ RSpec.describe AirConditioner do
 
     it 'is NOT valid if status is not set to "on" or "off"' do
       expect do
-        described_class.new(name: "X123456", status: "disabled", air_conditioner_model_id: 1, bay_id: 1, position: "left")
+        described_class.new(
+          name: "X123456", status: "disabled", air_conditioner_model_id: 1, bay_id: 1, position: "left",
+        )
       end.to raise_error(ArgumentError, "'disabled' is not a valid status")
     end
   end

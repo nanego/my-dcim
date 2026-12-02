@@ -12,7 +12,10 @@ RSpec.describe RoomDecorator, type: :decorator do
   describe ".options_for_select" do
     it do
       expect(described_class.options_for_select(user))
-        .to contain_exactly(["Site 1 - S1", 1], ["Site 1 - S2", 2], ["Site 1 - S5", 5], ["Site 2 - S3", 3], ["Site 2 - S4", 4], ["Site 3 - S6", 6])
+        .to contain_exactly(
+          ["Site 1 - S1", 1], ["Site 1 - S2", 2], ["Site 1 - S5", 5], ["Site 2 - S3", 3], ["Site 2 - S4", 4],
+          ["Site 3 - S6", 6],
+        )
     end
   end
 

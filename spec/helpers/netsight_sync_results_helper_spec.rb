@@ -72,7 +72,8 @@ RSpec.describe NetsightSyncResultsHelper do
     it "shortens a long list and keeps it in a tooltip" do
       vlans = (1..10).map { |i| "t#{i}" }.join(", ")
 
-      expect(helper.netsight_vlans_tag(vlans)).to eq(%(<span title="#{vlans}">t1, t2, t3, t4, t5, t6, t7, t8, … (10)</span>))
+      expect(helper.netsight_vlans_tag(vlans))
+        .to eq(%(<span title="#{vlans}">t1, t2, t3, t4, t5, t6, t7, t8, … (10)</span>))
     end
   end
 end
