@@ -48,7 +48,8 @@ RSpec.describe ExternalAppRecordsController do
 
     context "when the last attempt failed" do
       before do
-        ExternalAppRequest.create!(user: users(:admin), external_app_name: "glpi").fail!("Failed to open TCP connection")
+        ExternalAppRequest.create!(user: users(:admin), external_app_name: "glpi")
+          .fail!("Failed to open TCP connection")
       end
 
       it { expect(response.body).to include("Failed to open TCP connection") }
@@ -94,7 +95,11 @@ RSpec.describe ExternalAppRecordsController do
       before { ExternalAppRequest.create!(user: users(:admin), external_app_name: "glpi", status: :in_progress) }
 
       it { expect { response }.not_to have_enqueued_job(SyncWithGlpiJob) }
-      it { expect(response.parsed_body).to eq("error" => I18n.t("external_app_records.sync_all_servers_with_glpi.already_running")) }
+
+      it do
+        expect(response.parsed_body)
+          .to eq("error" => I18n.t("external_app_records.sync_all_servers_with_glpi.already_running"))
+      end
     end
 
     context "when only a Netsight synchronization is running" do
@@ -105,7 +110,9 @@ RSpec.describe ExternalAppRecordsController do
 
     context "when a GLPI synchronization stopped making progress" do
       let!(:stale_request) do
-        ExternalAppRequest.create!(user: users(:admin), external_app_name: "glpi", status: :in_progress).tap do |request|
+        ExternalAppRequest.create!(
+          user: users(:admin), external_app_name: "glpi", status: :in_progress,
+        ).tap do |request|
           request.update_columns(updated_at: 1.hour.ago) # rubocop:disable Rails/SkipsModelValidations
         end
       end

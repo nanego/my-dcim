@@ -114,8 +114,12 @@ RSpec.describe ChangelogEntriesProcessor do
 
   describe "when filtering by date" do
     let(:date) { DateTime.new(2025, 10, 20, 8, 30) }
-    let(:correct_date_changelog_entry) { ChangelogEntry.create!(object: sites(:one), action: :update, created_at: date) }
-    let(:incorrect_date_changelog_entry) { ChangelogEntry.create!(object: rooms(:one), action: :update, created_at: date.next_day) }
+    let(:correct_date_changelog_entry) do
+      ChangelogEntry.create!(object: sites(:one), action: :update, created_at: date)
+    end
+    let(:incorrect_date_changelog_entry) do
+      ChangelogEntry.create!(object: rooms(:one), action: :update, created_at: date.next_day)
+    end
     let(:params) { { date: date.to_s } }
 
     before do

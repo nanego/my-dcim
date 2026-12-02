@@ -76,7 +76,11 @@ RSpec.describe Netsight::PortLocator, type: :service do
   end
 
   context "with a port on a stack card" do
-    let(:port) { Port.create!(position: 1, attachable: Card.create!(server: switch, composant: composants(:one), card_type: stack_type)) }
+    let(:port) do
+      Port.create!(
+        position: 1, attachable: Card.create!(server: switch, composant: composants(:one), card_type: stack_type),
+      )
+    end
 
     before { switch.update!(name: "SW_TEST") }
 

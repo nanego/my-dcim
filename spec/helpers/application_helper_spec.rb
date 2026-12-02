@@ -59,9 +59,9 @@ RSpec.describe ApplicationHelper do
       it { expect(badge.instance_variable_get(:@color)).to eq :success }
 
       it do
-        expect(badge.content).to eq(
-          "<span class=\"d-inline-flex align-items-center\"><span class=\"bi bi-check-circle-fill text-success me-2\"></span><span>Oui</span></span>",
-        )
+        expect(badge.content).to eq <<~HTML.chomp
+          <span class="d-inline-flex align-items-center"><span class="bi bi-check-circle-fill text-success me-2"></span><span>Oui</span></span>
+        HTML
       end
     end
 
@@ -72,9 +72,9 @@ RSpec.describe ApplicationHelper do
       it { expect(badge.instance_variable_get(:@color)).to eq :danger }
 
       it do
-        expect(badge.content).to eq(
-          "<span class=\"d-inline-flex align-items-center\"><span class=\"bi bi-x-circle-fill text-danger me-2\"></span><span>Non</span></span>",
-        )
+        expect(badge.content).to eq <<~HTML.chomp
+          <span class="d-inline-flex align-items-center"><span class="bi bi-x-circle-fill text-danger me-2"></span><span>Non</span></span>
+        HTML
       end
     end
   end

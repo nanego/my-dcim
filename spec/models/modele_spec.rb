@@ -24,7 +24,9 @@ RSpec.describe Modele do
 
     context "when removing a composant used by cards" do
       before do
-        modele.update(enclosures_attributes: [{ id: enclosure.id, composants_attributes: [{ id: composants(:one).id, _destroy: "1" }] }])
+        modele.update(enclosures_attributes: [
+                        { id: enclosure.id, composants_attributes: [{ id: composants(:one).id, _destroy: "1" }] },
+                      ])
       end
 
       it { expect(modele.errors.where(:base, :composant_used_by_cards).count).to eq(1) }
@@ -42,7 +44,9 @@ RSpec.describe Modele do
       let!(:composant) { Composant.create!(name: "free", enclosure:) }
 
       before do
-        modele.update(enclosures_attributes: [{ id: enclosure.id, composants_attributes: [{ id: composant.id, _destroy: "1" }] }])
+        modele.update(enclosures_attributes: [
+                        { id: enclosure.id, composants_attributes: [{ id: composant.id, _destroy: "1" }] },
+                      ])
       end
 
       it { expect(modele.errors).to be_empty }

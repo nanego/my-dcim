@@ -40,7 +40,9 @@ RSpec.describe UsersController do
     end
 
     let(:record) do
-      User.create!(email: "user-target@example.com", password: "passwordpassword", permission_scopes: [permission_scopes(:all)])
+      User.create!(
+        email: "user-target@example.com", password: "passwordpassword", permission_scopes: [permission_scopes(:all)],
+      )
     end
 
     context "with admin user" do

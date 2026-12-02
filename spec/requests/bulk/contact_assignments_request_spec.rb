@@ -7,8 +7,12 @@ RSpec.describe "/bulk/contact_assignments" do
 
   describe "DELETE /destroy" do
     context "with contact assignments without associations" do
-      let(:contact_assignments_one) { ContactAssignment.create!(site: sites(:one), contact: contacts(:one), contact_role: contact_roles(:one)) }
-      let(:contact_assignments_two) { ContactAssignment.create!(site: sites(:two), contact: contacts(:two), contact_role: contact_roles(:two)) }
+      let(:contact_assignments_one) do
+        ContactAssignment.create!(site: sites(:one), contact: contacts(:one), contact_role: contact_roles(:one))
+      end
+      let(:contact_assignments_two) do
+        ContactAssignment.create!(site: sites(:two), contact: contacts(:two), contact_role: contact_roles(:two))
+      end
 
       before do
         contact_assignments_one

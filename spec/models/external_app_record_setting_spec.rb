@@ -5,7 +5,9 @@ require "rails_helper"
 RSpec.describe ExternalAppRecordSetting do
   subject(:settings) { described_class.new(attributes) }
 
-  let(:category) { Category.create!(id: 20, name: "name", description: "description", glpi_sync_type: :network_equipment) }
+  let(:category) do
+    Category.create!(id: 20, name: "name", description: "description", glpi_sync_type: :network_equipment)
+  end
   let(:attributes) { {} }
 
   before { category }

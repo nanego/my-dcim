@@ -7,7 +7,10 @@ RSpec.describe ChangelogEntryDecorator, type: :decorator do
   let(:decorated_changelog_entry) { described_class.decorate(object) }
 
   describe ".authors_options" do
-    it { expect(described_class.authors_options).to match_array(User.select(:id, :name, :email).map { |u| [u.id, u.to_s] }) }
+    it do
+      expect(described_class.authors_options)
+        .to match_array(User.select(:id, :name, :email).map { |u| [u.id, u.to_s] })
+    end
   end
 
   describe ".object_types_options" do
@@ -99,7 +102,10 @@ RSpec.describe ChangelogEntryDecorator, type: :decorator do
       context "with #{action}" do
         let(:params) { { action: action } }
 
-        it { expect(decorated_changelog_entry.action_to_badge_component.instance_variable_get(:@color)).to eq(expected_type) }
+        it do
+          expect(decorated_changelog_entry.action_to_badge_component.instance_variable_get(:@color))
+            .to eq(expected_type)
+        end
       end
     end
   end
