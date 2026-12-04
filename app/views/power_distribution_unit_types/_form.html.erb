@@ -45,60 +45,64 @@
           <%= f.number_field :max_current, class: "form-control" %>
         </fieldset>
 
-        <div class="row row-cols-2 mt-4">
-          <fieldset class="col row row-gap-2">
-            <fieldset>
-              <%= f.checkbox :meter_global, class: "form-check-input" %>
-              <%= f.label :meter_global, class: "form-check-label" %>
-            </fieldset>
+        <fieldset class="col-12 mt-4">
+          <legend class="col-form-label"><%= t("show.cards.features") %></legend>
 
-            <fieldset>
-              <%= f.checkbox :meter_per_socket, class: "form-check-input" %>
-              <%= f.label :meter_per_socket, class: "form-check-label" %>
-            </fieldset>
+          <div class="row row-cols-2">
+            <fieldset class="col row row-gap-2">
+              <fieldset>
+                <%= f.checkbox :meter_global, class: "form-check-input" %>
+                <%= f.label :meter_global, class: "form-check-label" %>
+              </fieldset>
 
-            <fieldset>
-              <%= f.checkbox :meter_per_circuit, class: "form-check-input" %>
-              <%= f.label :meter_per_circuit, class: "form-check-label" %>
-            </fieldset>
+              <fieldset>
+                <%= f.checkbox :meter_per_socket, class: "form-check-input" %>
+                <%= f.label :meter_per_socket, class: "form-check-label" %>
+              </fieldset>
 
-            <fieldset>
-              <%= f.checkbox :socket_control, class: "form-check-input" %>
-              <%= f.label :socket_control, class: "form-check-label" %>
-            </fieldset>
+              <fieldset>
+                <%= f.checkbox :meter_per_circuit, class: "form-check-input" %>
+                <%= f.label :meter_per_circuit, class: "form-check-label" %>
+              </fieldset>
 
-            <fieldset>
-              <%= f.checkbox :socket_lock, class: "form-check-input" %>
-              <%= f.label :socket_lock, class: "form-check-label" %>
-            </fieldset>
-          </fieldset>
-          <fieldset class="col row row-gap-2">
-            <fieldset>
-              <%= f.checkbox :ip_snmp, class: "form-check-input" %>
-              <%= f.label :ip_snmp, class: "form-check-label" %>
-            </fieldset>
+              <fieldset>
+                <%= f.checkbox :socket_control, class: "form-check-input" %>
+                <%= f.label :socket_control, class: "form-check-label" %>
+              </fieldset>
 
-            <fieldset>
-              <%= f.checkbox :ip_modbus, class: "form-check-input" %>
-              <%= f.label :ip_modbus, class: "form-check-label" %>
+              <fieldset>
+                <%= f.checkbox :socket_lock, class: "form-check-input" %>
+                <%= f.label :socket_lock, class: "form-check-label" %>
+              </fieldset>
             </fieldset>
+            <fieldset class="col row row-gap-2">
+              <fieldset>
+                <%= f.checkbox :ip_snmp, class: "form-check-input" %>
+                <%= f.label :ip_snmp, class: "form-check-label" %>
+              </fieldset>
 
-            <fieldset>
-              <%= f.checkbox :ip_ssh, class: "form-check-input" %>
-              <%= f.label :ip_ssh, class: "form-check-label" %>
-            </fieldset>
+              <fieldset>
+                <%= f.checkbox :ip_modbus, class: "form-check-input" %>
+                <%= f.label :ip_modbus, class: "form-check-label" %>
+              </fieldset>
 
-            <fieldset>
-              <%= f.checkbox :ip_webui, class: "form-check-input" %>
-              <%= f.label :ip_webui, class: "form-check-label" %>
-            </fieldset>
+              <fieldset>
+                <%= f.checkbox :ip_ssh, class: "form-check-input" %>
+                <%= f.label :ip_ssh, class: "form-check-label" %>
+              </fieldset>
 
-            <fieldset>
-              <%= f.checkbox :rs485_modbus, class: "form-check-input" %>
-              <%= f.label :rs485_modbus, class: "form-check-label" %>
+              <fieldset>
+                <%= f.checkbox :ip_webui, class: "form-check-input" %>
+                <%= f.label :ip_webui, class: "form-check-label" %>
+              </fieldset>
+
+              <fieldset>
+                <%= f.checkbox :rs485_modbus, class: "form-check-input" %>
+                <%= f.label :rs485_modbus, class: "form-check-label" %>
+              </fieldset>
             </fieldset>
-          </fieldset>
-        </div>
+          </div>
+        </fieldset>
 
         <fieldset class="col-12 mt-4">
           <%= f.label :documentation_url, class: "form-label" %>
@@ -131,13 +135,18 @@
             <div data-nested-form-target="target"></div>
           </div>
 
-          <% card.with_footer do %>
-            <span class="mx-auto">
-              <button type="button" class="btn btn-outline-success btn-sm" data-action="nested-form#add">
-                <span class="bi bi-plus-lg" aria-hidden="true"></span> <%= t(".add_circuit") %>
-              </button>
-            </span>
-          <% end %>
+          <div class="card block-fields border-dashed border-success-subtle">
+            <div class="card-body bg-body-tertiary bg-opacity-50">
+              <div class="d-flex justify-content-center p-3">
+                <button type="button"
+                        class="btn stretched-link link-success"
+                        data-action="nested-form#add">
+                  <span class="bi bi-plus-lg" aria-hidden="true"></span>
+                  <span><%= t(".add_circuit") %></span>
+                </button>
+              </div>
+            </div>
+          </div>
         <% end %>
       </fieldset>
 
@@ -148,7 +157,23 @@
           </div>
         <% end %>
 
-        TODO: lien vers édition sockets + cards avec data-confirm
+        <% if power_distribution_unit_type.persisted? %>
+          <div class="list-group-item bg-body bg-opacity-50 d-flex p-4 justify-content-center border rounded border-dashed border-info-subtle">
+            <%= link_to edit_power_distribution_unit_type_blocks_path(power_distribution_unit_type),
+                        class: "btn btn-sm stretched-link link-info",
+                        data: {
+                          confirm: t(".confirm_leaving"),
+                        } do %>
+              <span class="bi bi-pencil small mb-1"></span>
+              <span class="fw-normal"><%= t("power_distribution_unit_types.blocks.edit.title") %></span>
+            <% end %>
+          </div>
+        <% else %>
+        <div class="alert alert-info d-flex align-items-center mb-0">
+          <span class="bi bi-info-circle flex-shrink-0 me-3"></span>
+          <span><%= t(".empty_blocks_and_cards_help_html") %></span>
+        </div>
+        <% end %>
       <% end %>
     </div>
   </div>
