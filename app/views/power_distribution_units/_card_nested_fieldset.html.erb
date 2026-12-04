@@ -21,12 +21,17 @@
       <div data-nested-form-target="target"></div>
     </div>
 
-    <% card.with_footer do %>
-      <span class="mx-auto">
-        <button type="button" class="btn btn-outline-success btn-sm" data-action="nested-form#add">
-          <span class="bi bi-plus-lg" aria-hidden="true"></span> <%= t(".add_card") %>
-        </button>
-      </span>
-    <% end %>
+    <div class="card block-fields border-dashed border-success-subtle">
+      <div class="card-body bg-body-tertiary bg-opacity-50">
+        <div class="d-flex justify-content-center p-4">
+          <button type="button"
+                  class="btn stretched-link link-success"
+                  data-action="nested-form#add">
+            <span class="bi bi-plus-lg" aria-hidden="true"></span>
+            <span><%= t(".add_card") %></span>
+          </button>
+        </div>
+      </div>
+    </div>
   <% end %>
 </fieldset>

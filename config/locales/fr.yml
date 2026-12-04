@@ -571,7 +571,7 @@ fr:
       title: Nouveau PDU
     form:
       add_circuit: Nouveau circuit
-      blocks_and_cards: Blocs et cartes
+      blocks_and_cards: Blocs, prises et cartes
     create:
       flashes:
         created: Le PDU a été créé avec succès.
@@ -589,19 +589,22 @@ fr:
     block_fields:
       new_block: Nouveau bloc
       add_socket: Ajouter une prise
+      delete: Supprimer le bloc
     circuit_fields:
       new_circuit: Nouveau circuit
     card_fields:
-      new_card: Ajouter une carte
+      new_card: Nouvelle carte
     card_nested_fieldset:
       add_card: Ajouter une carte
+    socket_fields:
+      delete: Supprimer la prise
     blocks:
       edit:
-        title: Modifier les prises du PDU
-        add_block: Nouveau bloc
+        title: Changer la composition
+        add_block: Ajouter un bloc
       update:
         flashes:
-          updated: Les prises et blocs du PDU ont bien étés mis à jour.
+          updated: La composition du PDU a été mise à jour.
 
   frames:
     coupled_frame_label: Châssis couplé à
@@ -1034,28 +1037,30 @@ fr:
       title: Nouveau modèle de PDU
     form:
       add_circuit: Nouveau circuit
-      blocks_and_cards: Blocs et cartes
+      blocks_and_cards: Blocs, prises et cartes
+      empty_blocks_and_cards_help_html: Pour ajouter des blocs de prises et des cartes réseaux, il faut d'abord finaliser la <b>création</b> du modèle de PDU.
+      confirm_leaving: "En quittant ce formulaire vous perdrez tous changements non sauvegardés. \n\nConfirmez-vous vouloir changer de page ?"
     create:
       flashes:
-        created: Le modèle de PDU a bien été crée.
+        created: Le modèle de PDU a été crée.
     destroy:
       title: Supprimer ce modèle de PDU
       flashes:
-        destroyed: Le modèle de PDU a bien été supprimé.
+        destroyed: Le modèle de PDU a été supprimé.
     edit:
       title: Modifier le modèle de PDU
     update:
       flashes:
-        updated: Le modèle de PDU a bien été mis à jour.
+        updated: Le modèle de PDU a été mis à jour.
     duplicate:
       title: Dupliquer le modèle de PDU %{power_distribution_unit_type_name}
     blocks:
       edit:
-        title: Modifier les prises du modèle de PDU
-        add_block: Nouveau bloc
+        title: Changer la composition
+        add_block: Ajouter un bloc
       update:
         flashes:
-          updated: Les prises et blocs du modèle de PDU ont bien étés mis à jour.
+          updated: La composition du modèle de PDU a été mise à jour.
 
   views:
     pagination:
