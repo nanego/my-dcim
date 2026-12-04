@@ -294,6 +294,22 @@ en:
     destroy:
       title: Delete the frame
 
+  glpi:
+    computer:
+      name: Name
+      id: GLPI ID
+      serial: Serial number
+      groups: Responsible groups
+      contract: Contract "%{type}"
+      state: State
+      warranty: Warranty
+      warranty_exprired: Expired
+      disks_count: Disks count
+      disks_capacity: Disks capacity
+      memories_count: RAM modules
+      memories_total: RAM total
+      cpus: CPUs
+
   managers:
     destroy:
       title: Delete the manager
@@ -469,22 +485,6 @@ en:
     destroy:
       title: Delete the port type
 
-  glpi:
-    computer:
-      name: Name
-      id: GLPI ID
-      serial: Serial number
-      groups: Responsible groups
-      contract: Contract "%{type}"
-      state: State
-      warranty: Warranty
-      warranty_exprired: Expired
-      disks_count: Disks count
-      disks_capacity: Disks capacity
-      memories_count: RAM modules
-      memories_total: RAM total
-      cpus: CPUs
-
   power_distribution_units:
     add_new: Add a PDU
     index:
@@ -494,7 +494,7 @@ en:
       title: New PDU
     form:
       add_circuit: Add a circuit
-      blocks_and_cards: Blocks and cards
+      blocks_and_cards: Blocks, sockets and cards
     create:
       flashes:
         created: PDU have been created.
@@ -512,20 +512,54 @@ en:
     block_fields:
       new_block: New block
       add_socket: Add socket
+      delete: Delete block
     circuit_fields:
       new_circuit: New circuit
     card_fields:
       new_card: New card
     card_nested_fieldset:
       add_card: Add a card
+    socket_fields:
+      delete: Delete socket
     blocks:
       edit:
-        title: Update PDU sockets
+        title: Change composition
         add_block: New block
       update:
         flashes:
-          updated: PDU sockets and cards have been updated.
+          updated: PDU composition have been updated.
 
+  power_distribution_unit_types:
+    index:
+      new_power_distribution_unit_type: New PDU type
+    new:
+      title: New PDU type
+    form:
+      add_circuit: Add a circuit
+      blocks_and_cards: Blocks, sockets and cards
+      empty_blocks_and_cards_help_html: To add power outlet blocks and network cards, you must first complete PDU type <b>creation</b>.
+      confirm_leaving: “If you leave this form, you will lose any unsaved changes. \n\nAre you sure you want to go to another page?”
+    create:
+      flashes:
+        created: PDU type have been created.
+    destroy:
+      title: Delete this PDU type
+      flashes:
+        destroyed: PDU type have been deleted.
+    edit:
+      title: Edit a PDU type
+    update:
+      flashes:
+        updated: PDU type have been updated.
+    duplicate:
+      title: Duplicate PDU type %{power_distribution_unit_type_name}
+    blocks:
+      edit:
+        title: Change composition
+        add_block: New block
+      update:
+        flashes:
+          updated: PDU type composition have been updated.
 
   permission_scopes:
     index:
@@ -745,33 +779,3 @@ en:
     rooms:
       index:
         title: Overview of the rooms
-
-  power_distribution_unit_types:
-    index:
-      new_power_distribution_unit_type: New PDU type
-    new:
-      title: New PDU type
-    form:
-      add_circuit: Add a circuit
-      blocks_and_cards: Blocks and cards
-    create:
-      flashes:
-        created: PDU type have been created.
-    destroy:
-      title: Delete this PDU type
-      flashes:
-        destroyed: PDU type have been deleted.
-    edit:
-      title: Edit a PDU type
-    update:
-      flashes:
-        updated: PDU type have been updated.
-    duplicate:
-      title: Duplicate PDU type %{power_distribution_unit_type_name}
-    blocks:
-      edit:
-        title: Update PDU type sockets
-        add_block: New block
-      update:
-        flashes:
-          updated: PDU type sockets and cards have been updated.

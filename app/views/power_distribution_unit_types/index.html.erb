@@ -4,10 +4,10 @@
   <% heading.with_right_content do %>
     <% if allowed_to?(:create?) %>
       <%= render ButtonComponent.new(t(".new_power_distribution_unit_type"),
-                                      url: new_power_distribution_unit_type_path,
-                                      variant: :success,
-                                      icon: "plus-lg",
-                                      is_responsive: true) %>
+                                     url: new_power_distribution_unit_type_path,
+                                     variant: :success,
+                                     icon: "plus-lg",
+                                     is_responsive: true) %>
     <% end %>
   <% end %>
 <% end %>

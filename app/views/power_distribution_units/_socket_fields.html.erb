@@ -1,45 +1,62 @@
 <%# locals: (f:, record:) -%>
 
-<li class="nested-form-wrapper list-group-item bg-transparent"
+<li class="nested-form-wrapper list-group-item bg-body-tertiary"
     data-new-record="<%= f.object.new_record? %>">
 
-  <div class="d-flex flex-column">
-    <fieldset class="d-flex">
-      <%= f.select :port_type_id,
-                   PowerDistributionUnit::SocketDecorator.port_types_options_for_select,
-                   { prompt: true },
-                   {
-                     class: "form-select form-select-sm",
-                     data: {
-                       controller: :select,
-                       select_clear_button_title_value: t("action.clear_all"),
-                     },
-                     placeholder: PowerDistributionUnit::Socket.human_attribute_name(:port_type_id),
-                   } %>
-      <%= f.select :circuit_id,
-                  PowerDistributionUnit::CircuitDecorator.options_for_select(record.circuits),
-                  { prompt: true },
-                  {
-                    class: "form-select form-select-sm",
-                    data: {
-                      controller: :select,
-                      select_clear_button_title_value: t("action.clear_all"),
-                    },
-                    placeholder: PowerDistributionUnit::Socket.human_attribute_name(:circuit_id),
-                  } %>
+  <div class="d-flex align-items-center justify-content-between column-gap-2">
+    <span class="bi bi-list ui-sortable-handle text-body-tertiary me-2"></span>
+
+    <div class="d-inline-flex flex-column flex-xxl-row flex-grow-1 align-items-center row-gap-2 column-gap-xxl-4">
+      <fieldset class="d-inline-flex w-100 flex-column flex-sm-row flex-xxl-column column-gap-2">
+        <%= f.label :name, class: "col-form-label col-form-label-sm col-sm-3 col-xxl-12 text-sm-end text-xxl-start" %>
+        <div class="col-sm-9 col-xxl-12 flex-fill">
+          <%= f.text_field :name, { class: "form-control form-control-sm" } %>
+        </div>
+      </fieldset>
+
+      <fieldset class="d-inline-flex w-100 flex-column flex-sm-row flex-xxl-column column-gap-2 align-items-sm-center align-items-xxl-start">
+        <%= f.label :port_type_id, class: "col-form-label col-form-label-sm col-sm-3 col-xxl-12 text-sm-end text-xxl-start" %>
+        <div class="col-sm-9 col-xxl-12 flex-fill">
+          <%= f.select :port_type_id,
+                       PowerDistributionUnit::SocketDecorator.port_types_options_for_select,
+                       { prompt: true },
+                       {
+                         class: "form-select form-select-sm",
+                         data: {
+                           controller: :select,
+                           select_clear_button_title_value: t("action.clear_all"),
+                           placeholder: " ",
+                         },
+                       } %>
+        </div>
+      </fieldset>
+
+      <fieldset class="d-inline-flex w-100 flex-column flex-sm-row flex-xxl-column column-gap-2">
+        <%= f.label :circuit_id, class: "col-form-label col-form-label-sm col-sm-3 col-xxl-12 text-sm-end text-xxl-start" %>
+        <div class="col-sm-9 col-xxl-12 flex-fill">
+          <%= f.select :circuit_id,
+                      PowerDistributionUnit::CircuitDecorator.options_for_select(record.circuits),
+                      { prompt: true },
+                      {
+                        class: "form-select form-select-sm",
+                        data: {
+                          controller: :select,
+                          select_clear_button_title_value: t("action.clear_all"),
+                          placeholder: " ",
+                        },
+                      } %>
+        </div>
+      </fieldset>
+    </div>
+
+    <fieldset class="align-self-xxl-end mb-xxl-1">
+      <%= f.hidden_field :_destroy %>
+      <button type="button"
+              data-action="nested-form#remove"
+              class="btn btn-sm btn-outline-danger border-0"
+              id="input-group-delete-btn">
+        <span class="bi bi-trash" title="<%= t(".delete") %>"></span>
+      </button>
     </fieldset>
-
-    <span class="d-inline-flex align-items-center justify-content-between mt-2">
-      <fieldset>
-        <%= f.text_field :name, { class: "form-control form-control-sm", placeholder: true } %>
-      </fieldset>
-
-      <fieldset class="text-end">
-        <%= f.hidden_field :_destroy %>
-        <button type="button" data-action="nested-form#remove" class="btn text-danger btn-sm" id="input-group-delete-btn">
-          <span class="bi bi-trash" title="<%= t("action.delete") %>"></span>
-        </button>
-      </fieldset>
-    </span>
   </div>
 </li>
