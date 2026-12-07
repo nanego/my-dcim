@@ -102,7 +102,12 @@ RSpec.describe ServersProcessor do
 
   describe "when filtering by manufacturer_id" do
     let(:manufacturer) { Manufacturer.create! }
-    let(:modele) { Modele.create!(name: "Mod", description: "Mod desc", category: Category.create!, manufacturer:, architecture: Architecture.create!) }
+    let(:modele) do
+      Modele.create!(
+        name: "Mod", description: "Mod desc", category: Category.create!, manufacturer:,
+        architecture: Architecture.create!,
+      )
+    end
     let(:server) { Server.create!(name: "server", numero: 1, **attributes, modele:) }
 
     before do
@@ -118,7 +123,12 @@ RSpec.describe ServersProcessor do
 
     context "with many manufacturer_ids" do # rubocop:disable RSpec/MultipleMemoizedHelpers
       let(:another_manufacturer) { Manufacturer.create! }
-      let(:another_modele) { Modele.create!(name: "Mod2", description: "Mod2 desc", category: Category.create!, manufacturer: another_manufacturer, architecture: Architecture.create!) }
+      let(:another_modele) do
+        Modele.create!(
+          name: "Mod2", description: "Mod2 desc", category: Category.create!, manufacturer: another_manufacturer,
+          architecture: Architecture.create!,
+        )
+      end
       let(:another_server) { Server.create!(name: "server2", numero: 2, **attributes, modele: another_modele) }
 
       let(:params) { { manufacturer_ids: [manufacturer.id, another_manufacturer.id] } }
@@ -329,7 +339,12 @@ RSpec.describe ServersProcessor do
 
   describe "when filtering by category_id" do
     let(:category) { Category.create! }
-    let(:modele) { Modele.create!(name: "Mod", description: "Mod desc", category:, manufacturer: Manufacturer.create!, architecture: Architecture.create!) }
+    let(:modele) do
+      Modele.create!(
+        name: "Mod", description: "Mod desc", category:, manufacturer: Manufacturer.create!,
+        architecture: Architecture.create!,
+      )
+    end
     let(:server) { Server.create!(name: "server", numero: 1, **attributes, modele:) }
 
     before do
@@ -345,7 +360,12 @@ RSpec.describe ServersProcessor do
 
     context "with many category_ids" do # rubocop:disable RSpec/MultipleMemoizedHelpers
       let(:another_category) { Category.create! }
-      let(:another_modele) { Modele.create!(name: "Mod2", description: "Mod2 desc", category: another_category, manufacturer: Manufacturer.create!, architecture: Architecture.create!) }
+      let(:another_modele) do
+        Modele.create!(
+          name: "Mod2", description: "Mod2 desc", category: another_category, manufacturer: Manufacturer.create!,
+          architecture: Architecture.create!,
+        )
+      end
       let(:another_server) { Server.create!(name: "server2", numero: 2, **attributes, modele: another_modele) }
 
       let(:params) { { category_ids: [category.id, another_category.id] } }
@@ -401,7 +421,9 @@ RSpec.describe ServersProcessor do
     let(:frame)    { Frame.create!(name: "A1", bay:) }
     let(:category) { Category.create! }
     let(:manufacturer) { Manufacturer.create! }
-    let(:modele)   { Modele.create!(name: "Mod", description: "Mod desc", category:, manufacturer:, architecture: Architecture.create!) }
+    let(:modele) do
+      Modele.create!(name: "Mod", description: "Mod desc", category:, manufacturer:, architecture: Architecture.create!)
+    end
     let(:manager)  { Manager.create!(name: "G1") }
     let(:domain)   { Domain.create!(name: "D1") }
     let(:cluster)  { Cluster.create!(name: "C1") }
@@ -428,9 +450,9 @@ RSpec.describe ServersProcessor do
       context "and sort on #{field}" do # rubocop:disable RSpec/ContextWording, RSpec/MultipleMemoizedHelpers
         let(:params) do
           {
-            q: "wood", frame_ids: frame.id, bay_ids: bay.id, islet_ids: islet.id, room_ids: room.id, modele_ids: modele.id,
-            manager_ids: manager.id, domain_ids: domain.id, cluster_ids: cluster.id, stack_ids: stack.id,
-            category_ids: category.id, sort_by: field,
+            q: "wood", frame_ids: frame.id, bay_ids: bay.id, islet_ids: islet.id, room_ids: room.id,
+            modele_ids: modele.id, manager_ids: manager.id, domain_ids: domain.id, cluster_ids: cluster.id,
+            stack_ids: stack.id, category_ids: category.id, sort_by: field,
           }
         end
 

@@ -101,7 +101,9 @@ RSpec.describe BaysProcessor do
 
     context "with many manufacturer_ids" do
       let(:manufacturer_second) { Manufacturer.create!(name: "M1") }
-      let(:bay_second) { Bay.create!(name: "bay", manufacturer: manufacturer_second, bay_type: bay_types(:one), islet: islets(:one)) }
+      let(:bay_second) do
+        Bay.create!(name: "bay", manufacturer: manufacturer_second, bay_type: bay_types(:one), islet: islets(:one))
+      end
 
       let(:params) { { manufacturer_ids: [manufacturer.id, manufacturer_second.id] } }
 
@@ -124,7 +126,9 @@ RSpec.describe BaysProcessor do
     let(:manufacturer) { Manufacturer.create!(name: "M1") }
 
     let(:bay) do
-      Bay.create!(name: "bay", room:, bay_type: bay_types(:one), islet:, frames: [Frame.build(name: "wood")], manufacturer:)
+      Bay.create!(
+        name: "bay", room:, bay_type: bay_types(:one), islet:, frames: [Frame.build(name: "wood")], manufacturer:,
+      )
     end
 
     let(:params) { { q: "wood", room_ids: room.id, islet_ids: islet.id, manufacturer_ids: manufacturer.id } }
@@ -136,7 +140,9 @@ RSpec.describe BaysProcessor do
 
     described_class::SORTABLE_FIELDS.each do |field|
       context "and sort on #{field}" do # rubocop:disable RSpec/ContextWording
-        let(:params) { { q: "wood", room_ids: room.id, islet_ids: islet.id, manufacturer_ids: manufacturer.id, sort_by: field } }
+        let(:params) do
+          { q: "wood", room_ids: room.id, islet_ids: islet.id, manufacturer_ids: manufacturer.id, sort_by: field }
+        end
 
         it { expect(result.size).to eq(1) }
         it { is_expected.to contain_exactly(bay) }

@@ -22,6 +22,10 @@ RSpec.describe PowerDistributionUnit::Circuit do
     end
 
     it { is_expected.to validate_presence_of(:name) }
-    it { is_expected.to validate_inclusion_of(:max_current).in_array(described_class::ALLOWED_MAX_CURRENT_VALUES).allow_nil }
+
+    it do
+      expect(circuit)
+        .to validate_inclusion_of(:max_current).in_array(described_class::ALLOWED_MAX_CURRENT_VALUES).allow_nil
+    end
   end
 end

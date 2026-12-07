@@ -153,7 +153,9 @@ RSpec.describe CablesProcessor do
       let(:circuit_second) { PowerDistributionUnit::Circuit.create!(record: pdu_second, name: "C2") }
       let(:block_second) { PowerDistributionUnit::Block.create!(record: pdu_second) }
       let(:socket_second) do
-        PowerDistributionUnit::Socket.create!(block: block_second, circuit: circuit_second, port_type: port_types(:one), position: 0, name: "some")
+        PowerDistributionUnit::Socket.create!(
+          block: block_second, circuit: circuit_second, port_type: port_types(:one), position: 0, name: "some",
+        )
       end
 
       let(:params) { { power_distribution_unit_ids: [pdu.id, pdu_second.id] } }

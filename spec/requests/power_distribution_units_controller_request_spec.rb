@@ -18,7 +18,11 @@ RSpec.describe PowerDistributionUnitsController do
     it { expect(response).to render_template(:index) }
     it { expect(response.body).to include(power_distribution_unit.name) }
 
-    it { expect { response }.to have_rubanok_processed(PowerDistributionUnit.all).with(PowerDistributionUnitsProcessor) }
+    it do
+      expect do
+        response
+      end.to have_rubanok_processed(PowerDistributionUnit.all).with(PowerDistributionUnitsProcessor)
+    end
 
     it do
       response

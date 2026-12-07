@@ -10,6 +10,7 @@ RSpec.describe Overview::ShortcutButtonComponent, type: :component do
   let(:component) { described_class.new(id, position, redirection, lane) }
   let(:rendered_component) { render_inline(component).to_html }
 
+  # rubocop:disable Layout/LineLength
   describe "CreateFrameDeleteBayButtonComponent" do
     let(:position) { 2 }
     let(:lane) { nil }
@@ -60,4 +61,5 @@ RSpec.describe Overview::ShortcutButtonComponent, type: :component do
       end
     end
   end
+  # rubocop:enable Layout/LineLength
 end

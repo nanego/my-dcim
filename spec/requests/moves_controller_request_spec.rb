@@ -148,7 +148,12 @@ RSpec.describe MovesController do
         @response # rubocop:disable RSpec/InstanceVariable
       end
 
-      let(:params) { { move: { moveable_id: servers(:two).id, moveable_type: "Server", moves_project_step_id: step.id }, unscoped: "Continue" } }
+      let(:params) do
+        {
+          move: { moveable_id: servers(:two).id, moveable_type: "Server", moves_project_step_id: step.id },
+          unscoped: "Continue",
+        }
+      end
 
       it { expect(response).to have_http_status(:redirect) }
       it { expect(response).to redirect_to(new_moves_project_step_move_path(step, server_id: servers(:two).to_param)) }
@@ -162,7 +167,12 @@ RSpec.describe MovesController do
         @response # rubocop:disable RSpec/InstanceVariable
       end
 
-      let(:params) { { move: { moveable_id: servers(:two).id, moveable_type: "Server", moves_project_step_id: nil }, unscoped: "Continue" } }
+      let(:params) do
+        {
+          move: { moveable_id: servers(:two).id, moveable_type: "Server", moves_project_step_id: nil },
+          unscoped: "Continue",
+        }
+      end
 
       it { expect(response).to have_http_status(:unprocessable_content) }
       it { expect(response).to render_template(:new_unscoped) }

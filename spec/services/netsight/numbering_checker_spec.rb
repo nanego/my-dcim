@@ -15,8 +15,10 @@ RSpec.describe Netsight::NumberingChecker, type: :service do
 
   def build_ports(shift: 0, oper_status: "Up")
     (1..20).to_h do |number|
-      port = Netsight::Client::Port.new(sys_name: "SW", if_name: "2:#{number}", oper_status:, speed: nil, description: nil,
-                                        lag_master_if_index: nil, tagged: [], untagged: [100 + number - shift])
+      port = Netsight::Client::Port.new(
+        sys_name: "SW", if_name: "2:#{number}", oper_status:, speed: nil, description: nil, lag_master_if_index: nil,
+        tagged: [], untagged: [100 + number - shift],
+      )
       [port.if_name, port]
     end
   end

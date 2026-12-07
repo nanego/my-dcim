@@ -35,7 +35,9 @@ RSpec.describe CableDecorator, type: :decorator do
 
   describe "#equipment_connected_with_link" do
     context "with from option to true" do
-      subject(:equipment_connected_with_link) { decorated_cable.equipment_connected_with_link(connections(:one), from: true) }
+      subject(:equipment_connected_with_link) do
+        decorated_cable.equipment_connected_with_link(connections(:one), from: true)
+      end
 
       it do
         is_expected.to have_tag("span.text-body-emphasis.col.overflow-wrap.text-end") do # rubocop:disable RSpec/ImplicitSubject
@@ -135,7 +137,9 @@ RSpec.describe CableDecorator, type: :decorator do
   describe "#description" do
     it do
       expect(decorated_cable.description)
-        .to eq("Connexion entre MyString ServerName1 (port #1) et MyString ServerName1 (port #2) => vlans:123a cablename:cableXYZ couleur:P")
+        .to eq <<~STRING.chomp
+          Connexion entre MyString ServerName1 (port #1) et MyString ServerName1 (port #2) => vlans:123a cablename:cableXYZ couleur:P
+        STRING
     end
   end
 

@@ -31,7 +31,9 @@ RSpec.describe HasManyTurboFrameComponent, type: :component do
   end
 
   context "with new path" do
-    let(:component) { described_class.new("Title", url:, frame_id: :table_islet, new_path: new_bay_path, new_label: "New") }
+    let(:component) do
+      described_class.new("Title", url:, frame_id: :table_islet, new_path: new_bay_path, new_label: "New")
+    end
 
     it do # rubocop:disable RSpec/ExampleLength
       expect(rendered_component.to_html).to have_tag("div.card") do
@@ -48,6 +50,9 @@ RSpec.describe HasManyTurboFrameComponent, type: :component do
       described_class.new("Title", url:, frame_id: :table_islet, id: "custom", type: :secondary, data: { key: :value })
     end
 
-    it { expect(rendered_component.to_html).to have_css("div#custom.card.border-secondary.bg-body-tertiary[data-key=value]") }
+    it do
+      expect(rendered_component.to_html)
+        .to have_css("div#custom.card.border-secondary.bg-body-tertiary[data-key=value]")
+    end
   end
 end

@@ -31,7 +31,9 @@ RSpec.describe PermissionScopeUsersController do
       let(:invalid_attributes) { { user_id: "" } }
 
       it "does not create a new PermissionScope without attributes" do
-        expect { post permission_scope_permission_scope_users_path(permission_scope), params: { permission_scope_user: {} } }
+        expect do
+          post permission_scope_permission_scope_users_path(permission_scope), params: { permission_scope_user: {} }
+        end
           .to raise_error(ActionController::ParameterMissing)
       end
 
@@ -41,7 +43,9 @@ RSpec.describe PermissionScopeUsersController do
       end
 
       it "does not create a new PermissionScope with invalid parameters" do
-        post permission_scope_permission_scope_users_path(permission_scope), params: { permission_scope_user: invalid_attributes }
+        post permission_scope_permission_scope_users_path(permission_scope), params: {
+          permission_scope_user: invalid_attributes,
+        }
 
         expect(response).to redirect_to(permission_scope_path(permission_scope))
       end

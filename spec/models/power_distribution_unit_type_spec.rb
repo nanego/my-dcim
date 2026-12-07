@@ -3,7 +3,9 @@
 require "rails_helper"
 
 RSpec.describe PowerDistributionUnitType do
-  it_behaves_like "changelogable", object: -> { described_class.new(name: "name", manufacturer: manufacturers(:fortinet), current_type: :three_phase) },
+  it_behaves_like "changelogable", object: lambda {
+    described_class.new(name: "name", manufacturer: manufacturers(:fortinet), current_type: :three_phase)
+  },
                                    new_attributes: { name: "new name" }
 
   describe "associations" do

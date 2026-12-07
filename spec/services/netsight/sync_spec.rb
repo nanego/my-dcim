@@ -212,9 +212,11 @@ RSpec.describe Netsight::Sync, type: :service do
     end
   end
 
-  it "replaces the results of the previous synchronization" do
+  it "replaces the results of the previous synchronization" do # rubocop:disable RSpec/ExampleLength
     previous = ExternalAppRequest.create!(user: users(:admin), external_app_name: "netsight", status: :completed)
-    NetsightSyncResult.create!(external_app_request: previous, server: servers(:one), kind: :switch, status: :not_in_netsight)
+    NetsightSyncResult.create!(
+      external_app_request: previous, server: servers(:one), kind: :switch, status: :not_in_netsight,
+    )
 
     sync
 

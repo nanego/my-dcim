@@ -5,7 +5,9 @@ require "rails_helper"
 RSpec.describe PowerDistributionUnitsProcessor do
   subject(:result) { described_class.call(input, params) }
 
-  let(:pdu_attr) { { type_id: 1, frame_id: 3, orientation: :asc, side: :left, comment: "", ipmi_url: "", power_line: :a } }
+  let(:pdu_attr) do
+    { type_id: 1, frame_id: 3, orientation: :asc, side: :left, comment: "", ipmi_url: "", power_line: :a }
+  end
   let(:input) { PowerDistributionUnit.all }
   let(:params) { {} }
 
@@ -26,7 +28,9 @@ RSpec.describe PowerDistributionUnitsProcessor do
     let(:islet) { Islet.create!(name: "I1", room:) }
     let(:bay) { Bay.create!(name: "B1", islet:, bay_type: bay_types(:one)) }
     let(:frame) { Frame.create!(name: "F1", bay:) }
-    let(:power_distribution_unit) { PowerDistributionUnit.create!(name: "PDU 10", serial_number: "10", **pdu_attr, frame:) }
+    let(:power_distribution_unit) do
+      PowerDistributionUnit.create!(name: "PDU 10", serial_number: "10", **pdu_attr, frame:)
+    end
 
     before do
       power_distribution_unit
@@ -106,7 +110,9 @@ RSpec.describe PowerDistributionUnitsProcessor do
   describe "when filtering by bay_ids" do
     let(:bay) { Bay.create!(name: "B1", islet: islets(:one), bay_type: bay_types(:one)) }
     let(:frame) { Frame.create!(name: "F1", bay:) }
-    let(:power_distribution_unit) { PowerDistributionUnit.create!(name: "PDU 10", serial_number: "10", **pdu_attr, frame:) }
+    let(:power_distribution_unit) do
+      PowerDistributionUnit.create!(name: "PDU 10", serial_number: "10", **pdu_attr, frame:)
+    end
 
     before do
       power_distribution_unit
@@ -142,7 +148,9 @@ RSpec.describe PowerDistributionUnitsProcessor do
 
   describe "when filtering by frame_ids" do
     let(:frame) { Frame.create!(name: "F1", bay: bays(:one)) }
-    let(:power_distribution_unit) { PowerDistributionUnit.create!(name: "PDU 10", serial_number: "10", **pdu_attr, frame:) }
+    let(:power_distribution_unit) do
+      PowerDistributionUnit.create!(name: "PDU 10", serial_number: "10", **pdu_attr, frame:)
+    end
 
     before do
       power_distribution_unit
@@ -176,7 +184,9 @@ RSpec.describe PowerDistributionUnitsProcessor do
   end
 
   describe "when filtering by type_ids" do
-    let(:type) { PowerDistributionUnitType.create!(name: "T1", current_type: :three_phase, manufacturer: manufacturers(:fortinet)) }
+    let(:type) do
+      PowerDistributionUnitType.create!(name: "T1", current_type: :three_phase, manufacturer: manufacturers(:fortinet))
+    end
     let(:power_distribution_unit) do
       PowerDistributionUnit.create!(name: "PDU 10", serial_number: "10", **pdu_attr, type:)
     end
@@ -201,8 +211,16 @@ RSpec.describe PowerDistributionUnitsProcessor do
     end
 
     context "with many type_ids" do
-      let(:type_second) { PowerDistributionUnitType.create!(name: "T2", current_type: :three_phase, manufacturer: manufacturers(:fortinet)) }
-      let(:power_distribution_unit_second) { PowerDistributionUnit.create!(name: "PDU 12", serial_number: "12", **pdu_attr, type: type_second, power_line: :b) }
+      let(:type_second) do
+        PowerDistributionUnitType.create!(
+          name: "T2", current_type: :three_phase, manufacturer: manufacturers(:fortinet),
+        )
+      end
+      let(:power_distribution_unit_second) do
+        PowerDistributionUnit.create!(
+          name: "PDU 12", serial_number: "12", **pdu_attr, type: type_second, power_line: :b,
+        )
+      end
 
       let(:params) { { type_ids: [type.id, type_second.id] } }
 
@@ -218,7 +236,9 @@ RSpec.describe PowerDistributionUnitsProcessor do
   describe "when filtering by manufacturer_ids" do
     let(:manufacturer) { Manufacturer.create!(name: "M1") }
     let(:type) { PowerDistributionUnitType.create!(name: "T1", current_type: :three_phase, manufacturer:) }
-    let(:power_distribution_unit) { PowerDistributionUnit.create!(name: "PDU 10", serial_number: "10", **pdu_attr, type:) }
+    let(:power_distribution_unit) do
+      PowerDistributionUnit.create!(name: "PDU 10", serial_number: "10", **pdu_attr, type:)
+    end
 
     before do
       power_distribution_unit
@@ -241,9 +261,13 @@ RSpec.describe PowerDistributionUnitsProcessor do
 
     context "with many manufacturer_ids" do # rubocop:disable RSpec/MultipleMemoizedHelpers
       let(:manufacturer_second) { Manufacturer.create!(name: "M1") }
-      let(:type_second) { PowerDistributionUnitType.create!(name: "T1", current_type: :three_phase, manufacturer: manufacturer_second) }
+      let(:type_second) do
+        PowerDistributionUnitType.create!(name: "T1", current_type: :three_phase, manufacturer: manufacturer_second)
+      end
       let(:power_distribution_unit_second) do
-        PowerDistributionUnit.create!(name: "PDU 12", serial_number: "12", **pdu_attr, type: type_second, power_line: :b)
+        PowerDistributionUnit.create!(
+          name: "PDU 12", serial_number: "12", **pdu_attr, type: type_second, power_line: :b,
+        )
       end
 
       let(:params) { { manufacturer_ids: [manufacturer.id, manufacturer_second.id] } }

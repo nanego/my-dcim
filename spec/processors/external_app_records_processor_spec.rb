@@ -137,7 +137,9 @@ RSpec.describe ExternalAppRecordsProcessor do
     let(:server) { Server.create!(name: "S1", numero: 1, modele:, frame:) }
     let(:record) { ExternalAppRecord.create!(server:, external_serial: "") }
 
-    let(:params) { { frame_ids: frame.id, modele_ids: modele.id, server_name: "S1", external_serial_status: "not_found" } }
+    let(:params) do
+      { frame_ids: frame.id, modele_ids: modele.id, server_name: "S1", external_serial_status: "not_found" }
+    end
 
     before { record }
 
@@ -146,7 +148,12 @@ RSpec.describe ExternalAppRecordsProcessor do
 
     described_class::SORTABLE_FIELDS.each do |field|
       context "and sort on #{field}" do # rubocop:disable RSpec/ContextWording
-        let(:params) { { frame_ids: frame.id, modele_ids: modele.id, server_name: "S1", external_serial_status: "not_found", sort_by: field } }
+        let(:params) do
+          {
+            frame_ids: frame.id, modele_ids: modele.id, server_name: "S1", external_serial_status: "not_found",
+            sort_by: field,
+          }
+        end
 
         it { expect(result.size).to eq(1) }
         it { is_expected.to contain_exactly(record) }

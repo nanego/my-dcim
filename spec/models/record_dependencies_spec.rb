@@ -118,7 +118,8 @@ RSpec.describe RecordDependencies do
       let(:except) { :cards }
 
       # it do
-      #   expect(record_dependencies.send(:association_valid?, record.class.reflect_on_association(:cards))).to be(false)
+      #   expect(record_dependencies.send(:association_valid?, record.class.reflect_on_association(:cards)))
+      #     .to be(false)
       # end
 
       it do
