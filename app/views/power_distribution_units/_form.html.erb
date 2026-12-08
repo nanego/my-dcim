@@ -7,6 +7,24 @@
     <div class="col d-flex flex-column row-gap-4">
       <%= render CardComponent.new(extra_classes: "bg-body-tertiary") do |card| %>
         <% card.with_header do %>
+          <%= t("show.cards.identification") %>
+        <% end %>
+
+        <div class="row row-gap-3">
+          <fieldset class="col-12">
+            <%= f.label :name, class: "form-label" %>
+            <%= f.text_field :name, class: "form-control" %>
+          </fieldset>
+
+          <fieldset class="col-12">
+            <%= f.label :power_line, class: "form-label" %>
+            <%= f.text_field :power_line, class: "form-control" %>
+          </fieldset>
+        </div>
+      <% end %>
+
+      <%= render CardComponent.new(extra_classes: "bg-body-tertiary") do |card| %>
+        <% card.with_header do %>
           <%= PowerDistributionUnitType.model_name.human %>
         <% end %>
 
@@ -20,64 +38,6 @@
         </fieldset>
       <% end %>
 
-      <%= render CardComponent.new(extra_classes: "bg-body-tertiary") do |card| %>
-        <% card.with_header do %>
-          <%= t("show.cards.features") %>
-        <% end %>
-
-        <div class="row row-gap-3">
-          <fieldset class="col-12">
-            <%= f.label :name, class: "form-label" %>
-            <%= f.text_field :name, class: "form-control" %>
-          </fieldset>
-
-          <fieldset class="col-12">
-            <%= f.label :power_line, class: "form-label" %>
-            <%= f.text_field :power_line, class: "form-control" %>
-          </fieldset>
-
-          <fieldset class="col-12">
-            <%= f.label :serial_number, class: "form-label" %>
-            <%= f.text_field :serial_number, class: "form-control" %>
-          </fieldset>
-
-          <fieldset class="col-12">
-            <%= f.label :orientation, class: "form-label" %>
-            <%= f.select :orientation,
-                         PowerDistributionUnitDecorator.orientation_options_for_select,
-                         { prompt: true },
-                         class: "form-select" %>
-          </fieldset>
-
-          <fieldset class="col-12">
-            <%= f.label :color, class: "form-label" %>
-            <%= f.hidden_field :color, class: "form-control", data: {
-                  controller: "form--color-palette",
-                  form__color_palette_colors_value: PowerDistributionUnitDecorator::COLORS_VALUES,
-                } %>
-          </fieldset>
-
-          <fieldset class="col-12">
-            <%= f.label :ipmi_url, class: "form-label" %>
-            <%= f.text_field :ipmi_url, class: "form-control" %>
-          </fieldset>
-
-          <fieldset class="col-12">
-            <%= f.label :grafana_url, class: "form-label" %>
-            <%= f.text_field :grafana_url, class: "form-control" %>
-          </fieldset>
-        </div>
-      <% end %>
-
-      <%= render CardComponent.new(extra_classes: "bg-body-tertiary") do |card| %>
-        <fieldset class="col-12">
-          <%= f.label :comment, class: "form-label" %>
-          <%= f.text_area :comment, class: "form-control" %>
-        </fieldset>
-      <% end %>
-    </div>
-
-    <div class="col d-flex flex-column row-gap-4">
       <%= render CardComponent.new(type: :primary, extra_classes: "bg-body-tertiary") do |card| %>
         <% card.with_header do %>
           <%= t("layouts.sidebar.location.title") %>
@@ -105,9 +65,50 @@
             <%= f.label :position, class: "form-label" %>
             <%= f.number_field :position, class: "form-control", in: 0..20, step: 1 %>
           </fieldset>
+
+          <fieldset class="col-12">
+            <%= f.label :orientation, class: "form-label" %>
+            <%= f.select :orientation,
+                         PowerDistributionUnitDecorator.orientation_options_for_select,
+                         { prompt: true },
+                         class: "form-select" %>
+          </fieldset>
         </div>
       <% end %>
 
+      <%= render CardComponent.new(extra_classes: "bg-body-tertiary") do |card| %>
+        <% card.with_header do %>
+          <%= t("show.cards.features") %>
+        <% end %>
+
+        <div class="row row-gap-3">
+          <fieldset class="col-12">
+            <%= f.label :serial_number, class: "form-label" %>
+            <%= f.text_field :serial_number, class: "form-control" %>
+          </fieldset>
+
+          <fieldset class="col-12">
+            <%= f.label :color, class: "form-label" %>
+            <%= f.hidden_field :color, class: "form-control", data: {
+                  controller: "form--color-palette",
+                  form__color_palette_colors_value: PowerDistributionUnitDecorator::COLORS_VALUES,
+                } %>
+          </fieldset>
+
+          <fieldset class="col-12">
+            <%= f.label :ipmi_url, class: "form-label" %>
+            <%= f.text_field :ipmi_url, class: "form-control" %>
+          </fieldset>
+
+          <fieldset class="col-12">
+            <%= f.label :grafana_url, class: "form-label" %>
+            <%= f.text_field :grafana_url, class: "form-control" %>
+          </fieldset>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="col d-flex flex-column row-gap-4">
       <% if power_distribution_unit.persisted? %>
         <fieldset data-controller="nested-form">
           <%= render CardComponent.new(extra_classes: "bg-body-tertiary") do |card| %>
@@ -132,13 +133,18 @@
               <div data-nested-form-target="target"></div>
             </div>
 
-            <% card.with_footer do %>
-              <span class="mx-auto">
-                <button type="button" class="btn btn-outline-success btn-sm" data-action="nested-form#add">
-                  <span class="bi bi-plus-lg" aria-hidden="true"></span> <%= t(".add_circuit") %>
-                </button>
-              </span>
-            <% end %>
+            <div class="card block-fields border-dashed border-success-subtle">
+              <div class="card-body bg-body-tertiary bg-opacity-50">
+                <div class="d-flex justify-content-center p-3">
+                  <button type="button"
+                          class="btn stretched-link link-success"
+                          data-action="nested-form#add">
+                    <span class="bi bi-plus-lg" aria-hidden="true"></span>
+                    <span><%= t(".add_circuit") %></span>
+                  </button>
+                </div>
+              </div>
+            </div>
           <% end %>
         </fieldset>
 
@@ -149,8 +155,31 @@
             </div>
           <% end %>
 
-          TODO: lien vers édition sockets + cards avec data-confirm
+          <% if power_distribution_unit.persisted? %>
+            <div class="list-group-item bg-body bg-opacity-50 d-flex p-4 justify-content-center border rounded border-dashed border-info-subtle">
+              <%= link_to edit_power_distribution_unit_blocks_path(power_distribution_unit),
+                          class: "btn btn-sm stretched-link link-info",
+                          data: {
+                            confirm: t("power_distribution_unit_types.form.confirm_leaving"),
+                          } do %>
+                <span class="bi bi-pencil small mb-1"></span>
+                <span class="fw-normal"><%= t("power_distribution_unit_types.blocks.edit.title") %></span>
+              <% end %>
+            </div>
+          <% else %>
+          <div class="alert alert-info d-flex align-items-center mb-0">
+            <span class="bi bi-info-circle flex-shrink-0 me-3"></span>
+            <span><%= t(".empty_blocks_and_cards_help_html") %></span>
+          </div>
+          <% end %>
         <% end %>
+      <% end %>
+
+      <%= render CardComponent.new(extra_classes: "bg-body-tertiary") do |card| %>
+        <fieldset class="col-12">
+          <%= f.label :comment, class: "form-label" %>
+          <%= f.text_area :comment, class: "form-control" %>
+        </fieldset>
       <% end %>
     </div>
   </div>

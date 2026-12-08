@@ -1,6 +1,6 @@
 <%# locals: (f:, record:) -%>
 
-<li class="nested-form-wrapper list-group-item bg-body-tertiary"
+<li class="nested-form-wrapper list-group-item bg-body-tertiary pt-2 pb-3"
     data-new-record="<%= f.object.new_record? %>">
 
   <div class="d-flex align-items-center justify-content-between column-gap-2">
@@ -49,7 +49,7 @@
       </fieldset>
     </div>
 
-    <fieldset class="align-self-xxl-end mb-xxl-1">
+    <fieldset class="align-self-xxl-end mb-xxl-1 mt-4 mt-sm-0">
       <%= f.hidden_field :_destroy %>
       <button type="button"
               data-action="nested-form#remove"
