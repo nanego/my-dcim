@@ -143,9 +143,9 @@
               <dd class="mb-0 pb-2 ps-3 d-flex flex-column flex-sm-row flex-lg-column flex-xxl-row row-gap-2 column-gap-4">
                 <span class="d-flex flex-column row-gap-2">
                   <% %i[
-                        meter_global meter_per_socket meter_per_circuit socket_control socket_lock ip_snmp ip_modbus ip_ssh
-                        ip_webui rs485_modbus
-                      ].each.with_index do |attribute_name, i| %>
+                       meter_global meter_per_socket meter_per_circuit socket_control socket_lock ip_snmp ip_modbus ip_ssh
+                       ip_webui rs485_modbus
+                     ].each.with_index do |attribute_name, i| %>
                       <% if i == 5 %>
                         </span><span class="d-flex flex-column row-gap-2">
                       <% end %>

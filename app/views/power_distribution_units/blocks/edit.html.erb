@@ -22,7 +22,7 @@
 
             <template data-nested-form-target="template">
               <%= f.fields_for :blocks, f.object.blocks.klass.new,
-                                child_index: "__NEW_RECORD__" do |block_fields| %>
+                               child_index: "__NEW_RECORD__" do |block_fields| %>
                 <%= render partial: "power_distribution_units/block_fields", locals: { f: block_fields, record: f.object } %>
               <% end %>
             </template>

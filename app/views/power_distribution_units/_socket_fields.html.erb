@@ -35,16 +35,16 @@
         <%= f.label :circuit_id, class: "col-form-label col-form-label-sm col-sm-3 col-xxl-12 text-sm-end text-xxl-start" %>
         <div class="col-sm-9 col-xxl-12 flex-fill">
           <%= f.select :circuit_id,
-                      PowerDistributionUnit::CircuitDecorator.options_for_select(record.circuits),
-                      { prompt: true },
-                      {
-                        class: "form-select form-select-sm",
-                        data: {
-                          controller: :select,
-                          select_clear_button_title_value: t("action.clear_all"),
-                          placeholder: " ",
-                        },
-                      } %>
+                       PowerDistributionUnit::CircuitDecorator.options_for_select(record.circuits),
+                       { prompt: true },
+                       {
+                         class: "form-select form-select-sm",
+                         data: {
+                           controller: :select,
+                           select_clear_button_title_value: t("action.clear_all"),
+                           placeholder: " ",
+                         },
+                       } %>
         </div>
       </fieldset>
     </div>
