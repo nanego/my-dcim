@@ -2,7 +2,7 @@
 
 <div class="d-flex pdu-preview mx-auto">
   <span class="d-flex align-items-center mx-auto flex-column gap-2">
-    <table class="slots mx-auto <%= power_distribution_unit.try(:color) %>">
+    <table class="slots mx-auto" style="--color: <%= power_distribution_unit.decorated.try(:color_value) %>;">
       <tbody>
         <% power_distribution_unit.blocks.each do |block| %>
           <tr><td><%= sockets_by_block(block:, selected_port:) %></td></tr>

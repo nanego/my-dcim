@@ -23,7 +23,7 @@ RSpec.describe PowerDistributionUnit do
     it { is_expected.to belong_to(:type) }
     it { is_expected.to belong_to(:frame) }
 
-    it { is_expected.to have_many(:circuits).dependent(:destroy) }
+    it { is_expected.to have_many(:circuits).dependent(:destroy).inverse_of(:record) }
     it { is_expected.to have_many(:blocks).dependent(:destroy) }
     it { is_expected.to have_many(:sockets).through(:blocks) }
     it { is_expected.to have_many(:cards).dependent(:destroy) }

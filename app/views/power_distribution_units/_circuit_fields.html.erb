@@ -24,6 +24,23 @@
         <%= f.label :name, class: "form-label" %>
         <%= f.text_field :name, class: "form-control" %>
       </fieldset>
+
+      <fieldset>
+        <%= f.label :max_current, class: "form-label" %>
+        <%= f.select :max_current, PowerDistributionUnit::Circuit::ALLOWED_MAX_CURRENT_VALUES, { include_blank: true }, class: "form-control" %>
+      </fieldset>
+
+      <fieldset>
+        <%= f.label :phase, class: "form-label" %>
+        <%= f.select :phase, PowerDistributionUnit::Circuit.phases.keys, { include_blank: true }, class: "form-control" %>
+      </fieldset>
+
+      <fieldset>
+        <%= f.label :color, class: "form-label" %>
+        <%= f.hidden_field :color, class: "form-control", data: {
+              controller: "form--color-palette", form__color_palette_colors_value: PowerDistributionUnit::CircuitDecorator::COLORS_VALUES,
+            } %>
+      </fieldset>
     </div>
   </div>
 </div>

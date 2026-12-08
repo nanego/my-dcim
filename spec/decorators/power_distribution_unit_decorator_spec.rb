@@ -108,4 +108,20 @@ RSpec.describe PowerDistributionUnitDecorator, type: :decorator do
   describe "#in_frame_location" do
     it { expect(decorated_pdu.in_frame_location).to eq("MyFrame1 - G") }
   end
+
+  describe "#color_value" do
+    let(:pdu) { PowerDistributionUnit.new(color:) }
+
+    context "with nil color" do
+      let(:color) { nil }
+
+      it { expect(decorated_pdu.color_value).to be_nil }
+    end
+
+    context "with color" do
+      let(:color) { described_class::COLORS_VALUES.keys.first }
+
+      it { expect(decorated_pdu.color_value).to eq(described_class::COLORS_VALUES.values.first) }
+    end
+  end
 end
