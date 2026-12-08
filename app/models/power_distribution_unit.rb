@@ -12,7 +12,7 @@ class PowerDistributionUnit < ApplicationRecord
   belongs_to :type, class_name: "PowerDistributionUnitType"
   belongs_to :frame
 
-  has_many :circuits, as: :record, class_name: "PowerDistributionUnit::Circuit", dependent: :destroy
+  has_many :circuits, -> { order(:name) }, as: :record, class_name: "PowerDistributionUnit::Circuit", dependent: :destroy, inverse_of: :record
   has_many :blocks, as: :record, class_name: "PowerDistributionUnit::Block", dependent: :destroy
   has_many :sockets, ->(pdu) { order(position: pdu.orientation.presence || :asc) }, class_name: "PowerDistributionUnit::Socket", through: :blocks
   has_many :cards, -> { order(created_at: :asc) }, as: :record, class_name: "PowerDistributionUnit::Card", inverse_of: :record, dependent: :destroy

@@ -6,6 +6,12 @@ class PowerDistributionUnitDecorator < ApplicationDecorator
     b: :primary,
   }.freeze
 
+  COLORS_VALUES = {
+    black: "#000000",
+    yellow: "#FFDD00",
+    blue: "#4876ff",
+  }.freeze
+
   class << self
     def options_for_select
       PowerDistributionUnit.pluck(:name, :id)
@@ -58,5 +64,9 @@ class PowerDistributionUnitDecorator < ApplicationDecorator
 
   def in_frame_location
     [frame, PowerDistributionUnit.human_attribute_name("side.#{side}").first].compact_blank.join(" - ")
+  end
+
+  def color_value
+    COLORS_VALUES[color&.to_sym]
   end
 end

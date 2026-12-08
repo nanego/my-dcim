@@ -12,6 +12,7 @@ fr:
     square_meter: m²
     mm: mm
     inches: pouces
+    ampere: A
   form:
     submit: Valider
   action:
