@@ -20,7 +20,7 @@ RSpec.describe PowerDistributionUnit::CircuitDecorator, type: :decorator do
     context "with nil color" do
       let(:color) { nil }
 
-      it { expect(decorated_circuit.color_value).to eq(nil) }
+      it { expect(decorated_circuit.color_value).to be_nil }
     end
 
     context "with color" do
@@ -36,7 +36,7 @@ RSpec.describe PowerDistributionUnit::CircuitDecorator, type: :decorator do
     context "with nil max_current" do
       let(:max_current) { nil }
 
-      it { expect(decorated_circuit.humanized_max_current).to eq(nil) }
+      it { expect(decorated_circuit.humanized_max_current).to be_nil }
     end
 
     context "with max_current" do

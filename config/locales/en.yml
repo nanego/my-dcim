@@ -700,6 +700,7 @@ en:
     square_meter: m²
     mm: mm
     inches: inches
+    ampere: A
 
   users:
     my_account:

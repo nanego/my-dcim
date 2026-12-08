@@ -2,6 +2,8 @@
 
 class PowerDistributionUnit
   class CircuitDecorator < ApplicationDecorator
+    include ApplicationHelper
+
     COLORS_VALUES = {
       orange: "#FABF8F",
       green: "#C2D69B",
@@ -23,9 +25,7 @@ class PowerDistributionUnit
     end
 
     def humanized_max_current
-      return if max_current.blank?
-
-      "#{max_current} A"
+      value_with_unit(max_current, :ampere)
     end
   end
 end

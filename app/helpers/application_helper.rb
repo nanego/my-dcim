@@ -16,7 +16,7 @@ module ApplicationHelper
   def value_with_unit(value, unit)
     return if value.blank?
 
-    "#{value} #{t("unit.#{unit}")}"
+    "#{value} #{I18n.t("unit.#{unit}")}"
   end
 
   def surface_area_with_suffix(surface_area)

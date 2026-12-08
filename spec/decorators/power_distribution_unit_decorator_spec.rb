@@ -115,7 +115,7 @@ RSpec.describe PowerDistributionUnitDecorator, type: :decorator do
     context "with nil color" do
       let(:color) { nil }
 
-      it { expect(decorated_pdu.color_value).to eq(nil) }
+      it { expect(decorated_pdu.color_value).to be_nil }
     end
 
     context "with color" do
