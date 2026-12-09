@@ -1,6 +1,6 @@
 <%# locals: (f:, record:) -%>
 
-<li class="nested-form-wrapper list-group-item bg-body-tertiary"
+<li class="nested-form-wrapper list-group-item bg-body-tertiary pt-2 pb-3"
     data-new-record="<%= f.object.new_record? %>">
 
   <div class="d-flex align-items-center justify-content-between column-gap-2">
@@ -35,21 +35,21 @@
         <%= f.label :circuit_id, class: "col-form-label col-form-label-sm col-sm-3 col-xxl-12 text-sm-end text-xxl-start" %>
         <div class="col-sm-9 col-xxl-12 flex-fill">
           <%= f.select :circuit_id,
-                      PowerDistributionUnit::CircuitDecorator.options_for_select(record.circuits),
-                      { prompt: true },
-                      {
-                        class: "form-select form-select-sm",
-                        data: {
-                          controller: :select,
-                          select_clear_button_title_value: t("action.clear_all"),
-                          placeholder: " ",
-                        },
-                      } %>
+                       PowerDistributionUnit::CircuitDecorator.options_for_select(record.circuits),
+                       { prompt: true },
+                       {
+                         class: "form-select form-select-sm",
+                         data: {
+                           controller: :select,
+                           select_clear_button_title_value: t("action.clear_all"),
+                           placeholder: " ",
+                         },
+                       } %>
         </div>
       </fieldset>
     </div>
 
-    <fieldset class="align-self-xxl-end mb-xxl-1">
+    <fieldset class="align-self-xxl-end mb-xxl-1 mt-4 mt-sm-0">
       <%= f.hidden_field :_destroy %>
       <button type="button"
               data-action="nested-form#remove"

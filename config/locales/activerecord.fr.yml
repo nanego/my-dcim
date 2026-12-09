@@ -540,10 +540,10 @@ fr:
         serial_number_short: s/n
         side: Côté
         orientation: Orientation
-        ipmi_url: URL IPMI
+        ipmi_url: IPMI
         comment: Commentaire
         power_line: Voie
-        grafana_url: URL Grafana
+        grafana_url: URL supervision
       power_distribution_unit/side:
         left: Gauche
         right: Droite

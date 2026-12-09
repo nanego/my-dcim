@@ -238,10 +238,10 @@ en:
         serial_number_short: s/n
         side: Side
         orientation: Orientation
-        ipmi_url: IPMI URL
+        ipmi_url: IPMI
         comment: Comment
         power_line: Power line
-        grafana_url: Grafana URL
+        grafana_url: Monitoring URL
       power_distribution_unit/side:
         left: Left
         right: Right

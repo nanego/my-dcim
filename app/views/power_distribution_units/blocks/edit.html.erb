@@ -1,4 +1,4 @@
-<% breadcrumb.add_step(t("action.edit")) %>
+<% breadcrumb.add_step(t("power_distribution_unit_types.blocks.edit.title")) %>
 
 <%= render Page::HeadingEditComponent.new(resource: @power_distribution_unit, title: t(".title"), breadcrumb:) %>
 
@@ -22,7 +22,7 @@
 
             <template data-nested-form-target="template">
               <%= f.fields_for :blocks, f.object.blocks.klass.new,
-                                child_index: "__NEW_RECORD__" do |block_fields| %>
+                               child_index: "__NEW_RECORD__" do |block_fields| %>
                 <%= render partial: "power_distribution_units/block_fields", locals: { f: block_fields, record: f.object } %>
               <% end %>
             </template>
@@ -35,13 +35,18 @@
               <div data-nested-form-target="target"></div>
             </div>
 
-            <% card.with_footer do %>
-              <span class="mx-auto">
-                <button type="button" class="btn btn-outline-success btn-sm" data-action="nested-form#add">
-                  <span class="bi bi-plus-lg" aria-hidden="true"></span> <%= t(".add_block") %>
-                </button>
-              </span>
-            <% end %>
+            <div class="card block-fields border-dashed border-success-subtle">
+              <div class="card-body bg-body-tertiary bg-opacity-50">
+                <div class="d-flex justify-content-center p-3">
+                  <button type="button"
+                          class="btn stretched-link link-success"
+                          data-action="nested-form#add">
+                    <span class="bi bi-plus-lg" aria-hidden="true"></span>
+                    <span><%= t(".add_block") %></span>
+                  </button>
+                </div>
+              </div>
+            </div>
           <% end %>
         </fieldset>
       </div>
