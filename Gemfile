@@ -35,7 +35,7 @@ gem "puma"
 gem "bootsnap", require: false
 
 # Use ActiveStorage variant
-gem "image_processing", "~> 2.2"
+gem "image_processing", "~> 2.3"
 gem "ruby-vips", "~> 2.0"
 
 group :development do
@@ -115,8 +115,8 @@ gem "requestjs-rails", "~> 0.0.12"
 gem "rubanok", "~> 0.5"
 gem "scenic", "~> 1.8"
 gem "stimulus-rails", "~> 1.2"
-gem "store_attribute", "~> 2.2"
+gem "store_attribute", "~> 2.3"
 gem "turbo-rails", "~> 2.0"
 gem "view_component", "~> 4"
 
-gem "json", "~> 3.1"
+gem "json", "~> 3.2"

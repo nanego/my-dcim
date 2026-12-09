@@ -20,8 +20,10 @@ class RenameNumberAndAddNameToSocket < ActiveRecord::Migration[8.1]
     end
 
     up_only do
+      MigrationBlock.reset_column_information
+      MigrationSocket.reset_column_information
       MigrationBlock.find_each do |block|
-        block.sockets.each.with_index(1) do |socket, index|
+        block.sockets.find_each.with_index(1) do |socket, index|
           socket.update!(name: socket.position, position: index)
         end
       end
