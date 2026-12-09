@@ -61,7 +61,9 @@
             <%= t("show.cards.preview") %>
 
             <% if allowed_to?(:update?, @power_distribution_unit) %>
-              <%= link_to t("action.edit"), edit_power_distribution_unit_blocks_path(@power_distribution_unit), class: "btn btn-outline-success btn-sm" %>
+              <%= link_to t("action.edit"),
+                          edit_power_distribution_unit_blocks_path(@power_distribution_unit),
+                          class: "btn btn-outline-success btn-sm" %>
             <% end %>
           </div>
         <% end %>
@@ -268,7 +270,7 @@
               </dd>
 
               <dt><%= PowerDistributionUnit.human_attribute_name(:side) %> :</dt>
-              <dd class="mb-0 ps-3 d-flex justify-content-between">
+              <dd class="mb-0 ps-3 d-flex">
                 <span class="w-50">
                   <%= PowerDistributionUnit.human_attribute_name("side.#{@power_distribution_unit.side}") %>
                 </span>

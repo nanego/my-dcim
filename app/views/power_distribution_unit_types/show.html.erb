@@ -65,15 +65,26 @@
           <dt class="pb-2"><%= PowerDistributionUnitType.human_attribute_name(:max_current) %> :</dt>
           <dd class="mb-0 pb-2 ps-3"><%= value_or_nc(@power_distribution_unit_type.max_current) %></dd>
 
-          <% %i[
-               meter_global meter_per_socket meter_per_circuit socket_control socket_lock ip_snmp ip_modbus ip_ssh
-               ip_webui rs485_modbus
-             ].each do |attribute_name| %>
-            <dt class="pb-2"><%= PowerDistributionUnitType.human_attribute_name(attribute_name) %> :</dt>
-            <dd class="mb-0 pb-2 ps-3">
-              <%= render boolean_to_badge_component(@power_distribution_unit_type.public_send(attribute_name)) %>
-            </dd>
-          <% end %>
+          <dt class="pb-2"><%= t("show.cards.features") %></dt>
+          <dd class="mb-0 pb-2 ps-3 d-flex flex-column flex-sm-row flex-lg-column flex-xxl-row row-gap-2 column-gap-4">
+            <span class="d-flex flex-column row-gap-2">
+              <% %i[
+                   meter_global meter_per_socket meter_per_circuit socket_control socket_lock ip_snmp ip_modbus ip_ssh
+                   ip_webui rs485_modbus
+                 ].each.with_index do |attribute_name, i| %>
+                  <% if i == 5 %>
+                    </span><span class="d-flex flex-column row-gap-2">
+                  <% end %>
+
+                  <span class="d-flex justify-content-sm-between justify-content-lg-start justify-content-xxl-between align-items-start">
+                    <span class="text-wrap small"><%= PowerDistributionUnitType.human_attribute_name(attribute_name) %> :</span>
+                    <span class="ms-3">
+                      <%= render boolean_to_badge_component(@power_distribution_unit_type.public_send(attribute_name)) %>
+                    </span>
+                  </span>
+              <% end %>
+            </span>
+          </dd>
 
           <dt><%= PowerDistributionUnitType.human_attribute_name(:documentation_url) %> :</dt>
           <dd class="mb-0 ps-3">
@@ -85,24 +96,6 @@
             <% end %>
           </dd>
         </dl>
-      <% end %>
-    </div>
-
-    <div class="col">
-      <%= render CardComponent.new do |card| %>
-        <% card.with_header do %>
-          <div class="d-flex justify-content-between align-items-center">
-            <%= t("show.cards.preview") %>
-            <% if allowed_to?(:update?, @power_distribution_unit_type) %>
-              <%= link_to t("action.edit"), edit_power_distribution_unit_type_blocks_path(@power_distribution_unit_type), class: "btn btn-outline-success btn-sm" %>
-            <% end %>
-          </div>
-        <% end %>
-
-        <div id="pdu-vizualisation-<%= @power_distribution_unit_type.id %>" class="pe-none">
-          <%= render partial: "power_distribution_units/visualization",
-                     locals: { power_distribution_unit: @power_distribution_unit_type } %>
-        </div>
       <% end %>
 
       <%= render CardComponent.new(extra_classes: "mt-4") do |card| %>
@@ -123,6 +116,28 @@
             </dd>
           <% end %>
         </dl>
+      <% end %>
+    </div>
+
+    <div class="col">
+      <%= render CardComponent.new do |card| %>
+        <% card.with_header do %>
+          <div class="d-flex justify-content-between align-items-center">
+            <%= t("show.cards.preview") %>
+            <% if allowed_to?(:update?, @power_distribution_unit_type) %>
+              <%= link_to edit_power_distribution_unit_type_blocks_path(@power_distribution_unit_type),
+                          class: "small icon-link link-info link-offset-2 link-underline-opacity-0 link-underline-opacity-50-hover" do %>
+                <span class="bi bi-pencil small mb-1"></span>
+                <span class="fw-normal"><%= t("power_distribution_unit_types.blocks.edit.title") %></span>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+
+        <div id="pdu-vizualisation-<%= @power_distribution_unit_type.id %>" class="pe-none">
+          <%= render partial: "power_distribution_units/visualization",
+                     locals: { power_distribution_unit: @power_distribution_unit_type } %>
+        </div>
       <% end %>
     </div>
   </div>

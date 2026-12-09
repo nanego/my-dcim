@@ -1,14 +1,14 @@
 <%# locals: (f:, record:) -%>
 
-<div class="nested-form-wrapper col-12 col-md-6 col-lg-6 col-xxl-6"
+<div class="nested-form-wrapper col-12"
      data-new-record="<%= f.object.new_record? %>"
      data-sortable-item>
   <%= f.hidden_field :position, data: { sortable_field: true } %>
 
-  <div class="card">
+  <div class="card block-fields">
     <div class="card-header d-flex justify-content-between align-items-center">
       <h6 class="mb-0">
-        <span class="bi bi-list ui-sortable-handle text-body-tertiary"></span>
+        <span class="bi bi-list ui-sortable-handle text-body-tertiary me-2"></span>
 
         <%= if f.object.position.present?
               "#{PowerDistributionUnit::Block.model_name.human} #{f.object.position}"
@@ -20,8 +20,8 @@
       <span>
         <%= f.hidden_field :_destroy %>
 
-        <button type="button" data-action="nested-form#remove" class="btn text-danger btn-sm ms-4">
-          <span class="bi bi-trash" title="<%= t("action.delete") %>"></span>
+        <button type="button" data-action="nested-form#remove" class="btn btn-sm btn-outline-danger border-0">
+          <span class="bi bi-trash" title="<%= t(".delete") %>"></span>
         </button>
       </span>
     </div>
@@ -36,19 +36,22 @@
       </template>
 
       <div class="card-body">
-        <ul class="list-group">
+        <ul class="list-group nested-form-list">
           <%= f.fields_for :sockets do |socket_fields| %>
             <%= render partial: "power_distribution_units/socket_fields", locals: { f: socket_fields, record: } %>
           <% end %>
 
-          <li class="list-group-item bg-transparent" data-nested-form-target="target"></li>
+          <li class="list-group-item bg-body-tertiary" data-nested-form-target="target"></li>
+
+          <li class="list-group-item bg-body-tertiary bg-opacity-50 border-dashed border-success-subtle d-flex p-2">
+            <button type="button"
+                    class="btn btn-sm stretched-link link-success mx-auto my-2"
+                    data-action="nested-form#add">
+              <span class="bi bi-plus-lg"></span>
+              <span><%= t(".add_socket") %></span>
+            </button>
+          </li>
         </ul>
-      </div>
-      <div class="card-footer d-flex">
-        <button type="button" class="btn btn-outline-success btn-sm mx-auto" data-action="nested-form#add">
-          <span class="bi bi-plus-lg"></span>
-          <span><%= t(".add_socket") %></span>
-        </button>
       </div>
     </div>
   </div>
