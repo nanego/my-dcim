@@ -11,8 +11,16 @@ class PortTypeDecorator < ApplicationDecorator
       "portRJ"
     when "FC", "SC"
       "portFC"
-    when "ALIM"
-      "portALIM"
+    when "C13"
+      "portC13"
+    when "C14"
+      "portC14"
+    when "C19"
+      "portC19"
+    when "C20"
+      "portC20"
+    when "C39"
+      "portC39"
     else
       "portSCSI"
     end

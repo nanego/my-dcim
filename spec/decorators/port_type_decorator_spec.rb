@@ -9,7 +9,7 @@ RSpec.describe PortTypeDecorator, type: :decorator do
   describe ".options_for_select" do
     it do
       expect(described_class.options_for_select)
-        .to contain_exactly(["ALIM", 4], ["FC", 1], ["Five", 5], ["IPMI", 3], ["RJ", 2], ["Six", 6])
+        .to contain_exactly(["C14", 4], ["FC", 1], ["Five", 5], ["IPMI", 3], ["RJ", 2], ["Six", 6])
     end
   end
 
@@ -38,10 +38,10 @@ RSpec.describe PortTypeDecorator, type: :decorator do
       it { is_expected.to eq("portRJ") }
     end
 
-    context "with port type is ALIM" do
-      before { port_type.name = "ALIM" }
+    context "with port type is C14" do
+      before { port_type.name = "C14" }
 
-      it { is_expected.to eq("portALIM") }
+      it { is_expected.to eq("portC14") }
     end
 
     context "with port type is SCSI" do

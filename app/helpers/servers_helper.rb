@@ -194,7 +194,7 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
                       edit_port_path(id: 0, position: position, attachable_id: card.to_gid)
                     end
 
-    port_class = if %w[RJ XRJ FC ALIM].include? type
+    port_class = if %w[RJ XRJ FC C13 C14 C19 C20 C39].include? type
                    type
                  else
                    "SCSI"
