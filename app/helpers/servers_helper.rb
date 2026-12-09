@@ -143,8 +143,8 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
     html = ""
 
     block.sockets.each do |socket|
-      html_content = link_to_port_by_type(
-        socket.name, socket.port_type.name, socket.port, socket.position, socket, socket.port&.id,
+      html_content = link_to_port(
+        socket.position, socket.port, socket.port_type, socket, socket.port&.id, socket.name,
       )
 
       html += content_tag(:span,
@@ -164,6 +164,10 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
                        "RJ"
                      when "FC", "SC"
                        "FC"
+                     when "C13", "C14"
+                       "C13"
+                     when "C19", "C20"
+                       "C19"
                      else
                        port_type.name
                      end
@@ -176,6 +180,12 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
     case port_type.name
     when "RJ", "XRJ"
       port_type_name = "RJ"
+    when "C13", "C14"
+      port_type_name = "C13"
+    when "C19", "C20"
+      port_type_name = "C19"
+    when "C39"
+      port_type_name = "C39"
     when "FC", "SC"
       port_type_name = "FC"
       cable_name = position.to_s.rjust(2, "0") if cable_name.blank?
@@ -194,7 +204,7 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
                       edit_port_path(id: 0, position: position, attachable_id: card.to_gid)
                     end
 
-    port_class = if %w[RJ XRJ FC C13 C14 C19 C20 C39].include? type
+    port_class = if %w[RJ XRJ FC C13 C19 C39].include? type
                    type
                  else
                    "SCSI"

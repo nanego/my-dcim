@@ -127,14 +127,7 @@ table.card_layout {
   }
 }
 
-.portRJ,
-.portFC,
-.portSCSI,
-.portC13,
-.portC14,
-.portC19,
-.portC20,
-.portC39 {
+.port {
   position: relative;
   font-size: 10px;
   display: inline-block;
@@ -149,14 +142,7 @@ table.card_layout {
 }
 
 .badge,
-.portRJ,
-.portFC,
-.portSCSI,
-.portC13,
-.portC14,
-.portC19,
-.portC20,
-.portC39,
+.port,
 .cable {
   // Colors are !important so we can print them
   &.R {
@@ -216,7 +202,6 @@ table.card_layout {
 }
 
 .portSCSI {
-  /* background-color: #DDD; */
   padding: 1px 2px;
 }
 
@@ -228,26 +213,26 @@ table.card_layout {
   border-radius: 10px;
 }
 
-.portC13, .portC14 {
-  padding: 1px 2px;
-  border-radius: 4px 4px 8px 8px;
+.portC13,
+.portC19,
+.portC39 {
   min-width: 30px;
+  padding: 1px 2px;
 }
 
-.portC19, .portC20 {
-  padding: 1px 2px;
+.portC13 {
+  border-radius: 4px 4px 8px 8px;
+}
+
+.portC19 {
   border-radius: 2px;
-  min-width: 30px;
 }
 
 .portC39 {
-  padding: 1px 2px;
   border-radius: 8px 2px 8px 2px;
-  min-width: 30px;
 }
 
 .blank-card, .blank_card {
-  // border:1px solid #999999;
   padding: 10px;
   background-color: lightgrey;
   padding: 10px;

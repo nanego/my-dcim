@@ -38,10 +38,34 @@ RSpec.describe PortTypeDecorator, type: :decorator do
       it { is_expected.to eq("portRJ") }
     end
 
+    context "with port type is C13" do
+      before { port_type.name = "C13" }
+
+      it { is_expected.to eq("portC13") }
+    end
+
     context "with port type is C14" do
       before { port_type.name = "C14" }
 
-      it { is_expected.to eq("portC14") }
+      it { is_expected.to eq("portC13") }
+    end
+
+    context "with port type is C19" do
+      before { port_type.name = "C19" }
+
+      it { is_expected.to eq("portC19") }
+    end
+
+    context "with port type is C20" do
+      before { port_type.name = "C20" }
+
+      it { is_expected.to eq("portC19") }
+    end
+
+    context "with port type is C39" do
+      before { port_type.name = "C39" }
+
+      it { is_expected.to eq("portC39") }
     end
 
     context "with port type is SCSI" do
