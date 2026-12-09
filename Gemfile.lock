@@ -150,9 +150,9 @@ GEM
       base64
       ssrf_filter (~> 1.5)
     csv (3.3.7)
-    cuprite (0.20.1)
+    cuprite (1.0)
       capybara (~> 3.0)
-      ferrum (~> 0.20.1)
+      ferrum (~> 1.0)
     dalli (5.4.0)
       logger
     dartsass-sprockets (3.2.1)
@@ -236,14 +236,14 @@ GEM
       faraday (>= 1, < 3)
     faraday-net_http (3.5.0)
       net-http (~> 0.5)
-    ferrum (0.20.2)
-      addressable (~> 2.5)
+    ferrum (1.0.0)
+      addressable (~> 2.10)
       base64 (~> 0.2)
-      concurrent-ruby (~> 1.1)
-      websocket-driver (~> 0.7)
-    ferrum_pdf (3.2.1)
+      concurrent-ruby (~> 1.3, >= 1.3.7)
+      websocket-driver (~> 0.9, >= 0.9.1)
+    ferrum_pdf (3.2.2)
       actionpack (>= 6.0.0)
-      ferrum (~> 0.15)
+      ferrum (>= 0.15, < 2)
     ffi (1.17.4)
     ffi (1.17.4-arm64-darwin)
     ffi (1.17.4-x86_64-darwin)
@@ -823,7 +823,7 @@ CHECKSUMS
   crass (1.0.8) sha256=7a0145c7a2c59f8e7923b3a69ce819c444823a00a5127d805298fea13be24efe
   css_parser (3.4.0) sha256=0df3355c4e53fb872dd4cb46b10969c8722a010bc0fa38deb6589cd7e0387d15
   csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
-  cuprite (0.20.1) sha256=98694e0ca7be79f066db4dcdb46fada42fb058c2c38aafd9c1d1567bc4b08994
+  cuprite (1.0) sha256=f885cd18364a120374766da4a5fa19b33aaddd520728c1b907e9c8d4f0e7224d
   dalli (5.4.0) sha256=8b014bc2557d8868d0362144329bc060d32925e0e7a999430d6f8bb7e57d54f7
   dartsass-sprockets (3.2.1) sha256=5163c59d155bfb834e2554bec00e2ff9ab97ad3ea82545cbacf650cf0469f3c3
   datagrid (1.8.2) sha256=85612612761b449116dc6c941031762cc9f5d8831c1b8ad3df53bd338c31e3a7
@@ -851,8 +851,8 @@ CHECKSUMS
   faraday (2.15.1) sha256=8708154deda739c5e86cc42b74960e23e8491fce0eba9e11639a6a34b1ac288f
   faraday-follow_redirects (0.5.0) sha256=5cde93c894b30943a5d2b93c2fe9284216a6b756f7af406a1e55f211d97d10ad
   faraday-net_http (3.5.0) sha256=2e7094c34e38754ee048cc3df47376f8657005d9375f8473bce1c3b526a22e36
-  ferrum (0.20.2) sha256=0bfa34ca95cf81800092c7dafaf8f6fdf75cd24e973300c653ac0669a1c42068
-  ferrum_pdf (3.2.1) sha256=57711506d317505cd0918495dac16f7085b9900c2702035976ccc64680c271ac
+  ferrum (1.0.0) sha256=9bbb859c5ba5d95995e99de71f0744d355f23e1cd7ba81a380988891d5e9d707
+  ferrum_pdf (3.2.2) sha256=733f09f93dc94b5dd8c14a25016752b6abc52d45bc6303a30a241a28d3744722
   ffi (1.17.4) sha256=bcd1642e06f0d16fc9e09ac6d49c3a7298b9789bcb58127302f934e437d60acf
   ffi (1.17.4-arm64-darwin) sha256=19071aaf1419251b0a46852abf960e77330a3b334d13a4ab51d58b31a937001b
   ffi (1.17.4-x86_64-darwin) sha256=aa70390523cf3235096cf64962b709b4cfbd5c082a2cb2ae714eb0fe2ccda496
