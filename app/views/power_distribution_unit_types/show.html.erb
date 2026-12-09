@@ -141,28 +141,6 @@
         </dl>
       <% end %>
     </div>
-
-    <div class="col">
-      <%= render CardComponent.new do |card| %>
-        <% card.with_header do %>
-          <div class="d-flex justify-content-between align-items-center">
-            <%= t("show.cards.preview") %>
-            <% if allowed_to?(:update?, @power_distribution_unit_type) %>
-              <%= link_to edit_power_distribution_unit_type_blocks_path(@power_distribution_unit_type),
-                          class: "small icon-link link-info link-offset-2 link-underline-opacity-0 link-underline-opacity-50-hover" do %>
-                <span class="bi bi-pencil small mb-1"></span>
-                <span class="fw-normal"><%= t("power_distribution_unit_types.blocks.edit.title") %></span>
-              <% end %>
-            <% end %>
-          </div>
-        <% end %>
-
-        <div id="pdu-vizualisation-<%= @power_distribution_unit_type.id %>" class="pe-none">
-          <%= render partial: "power_distribution_units/visualization",
-                     locals: { power_distribution_unit: @power_distribution_unit_type } %>
-        </div>
-      <% end %>
-    </div>
   </div>
 
   <%= render HasManyTurboFrameComponent.new(
