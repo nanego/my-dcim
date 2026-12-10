@@ -37,7 +37,7 @@
 
       <div class="card-body">
         <ul class="list-group nested-form-list" data-controller="sortable" data-sortable-target="container">
-          <%= f.fields_for :sockets do |socket_fields| %>
+          <%= f.fields_for :sockets, f.object.sockets.sort_by { |s| s.position || Float::INFINITY } do |socket_fields| %>
             <%= render partial: "power_distribution_units/socket_fields", locals: { f: socket_fields, record: } %>
           <% end %>
 
