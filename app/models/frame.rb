@@ -132,9 +132,9 @@ class Frame < ApplicationRecord # rubocop:disable Metrics/ClassLength
       puts "ERROR: #{composant}" unless composant.valid?
     end
 
-    port_type = PortType.find_by_name("ALIM")
+    port_type = PortType.find_by_name("C14")
     puts "ERROR: #{port_type}" unless port_type.valid?
-    card_type = CardType.find_or_create_by(name: "6ALIM",
+    card_type = CardType.find_or_create_by(name: "6C14",
                                            port_quantity: 6,
                                            port_type: port_type)
     puts "ERROR: #{card_type}" unless card_type.valid?

@@ -9,51 +9,31 @@ RSpec.describe PortTypeDecorator, type: :decorator do
   describe ".options_for_select" do
     it do
       expect(described_class.options_for_select)
-        .to contain_exactly(["ALIM", 4], ["FC", 1], ["Five", 5], ["IPMI", 3], ["RJ", 2], ["Six", 6])
+        .to contain_exactly(["C14", 4], ["FC", 1], ["Five", 5], ["IPMI", 3], ["RJ", 2], ["Six", 6])
     end
   end
 
   describe "#css_class_name" do
     subject(:css_class_name) { decorated_port_type.css_class_name }
 
-    context "with port type is FC" do
-      it { is_expected.to eq("portFC") }
-    end
+    {
+      FC: "portFC",
+      SC: "portFC",
+      RJ: "portRJ",
+      XRJ: "portRJ",
+      C13: "portC13",
+      C14: "portC13",
+      C19: "portC19",
+      C20: "portC19",
+      C39: "portC39",
+      SCSI: "portSCSI",
+      anything_else: "portSCSI",
+    }.each do |pt, port_type_class|
+      context "with port type is #{pt}" do
+        before { port_type.name = pt }
 
-    context "with port type is SC" do
-      before { port_type.name = "SC" }
-
-      it { is_expected.to eq("portFC") }
-    end
-
-    context "with port type is RJ" do
-      before { port_type.name = "RJ" }
-
-      it { is_expected.to eq("portRJ") }
-    end
-
-    context "with port type is XRJ" do
-      before { port_type.name = "XRJ" }
-
-      it { is_expected.to eq("portRJ") }
-    end
-
-    context "with port type is ALIM" do
-      before { port_type.name = "ALIM" }
-
-      it { is_expected.to eq("portALIM") }
-    end
-
-    context "with port type is SCSI" do
-      before { port_type.name = "SCSI" }
-
-      it { is_expected.to eq("portSCSI") }
-    end
-
-    context "with port type is Anything_else" do
-      before { port_type.name = "Anything_else" }
-
-      it { is_expected.to eq("portSCSI") }
+        it { is_expected.to eq(port_type_class) }
+      end
     end
   end
 end

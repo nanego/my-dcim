@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe PortType do
-  subject(:port_type) { described_class.new(name: "ALIM") }
+  subject(:port_type) { described_class.new(name: "C14") }
 
   it_behaves_like "changelogable", new_attributes: { name: "New name" }
 

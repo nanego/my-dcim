@@ -84,7 +84,7 @@ class ImportEquipmentByCsv # rubocop:disable Metrics/ClassLength
                                    name: "SL#{i + 1}")
     end
     composant_slot_alim = Composant.find_or_create_by!(enclosure_id: enclosure.id,
-                                                       name: "ALIM")
+                                                       name: "C14")
     composant_slot_cm = Composant.find_or_create_by!(enclosure_id: enclosure.id,
                                                      name: "CM")
     composant_slot_ipmi = Composant.find_or_create_by!(enclosure_id: enclosure.id,
@@ -124,7 +124,7 @@ class ImportEquipmentByCsv # rubocop:disable Metrics/ClassLength
     Card.find_or_create_by!(card_type: card_ipmi, server: server, composant: composant_slot_ipmi)
 
     # SLOTS ALIM
-    valeur = "ALIM"
+    valeur = "C14"
     nb_ports = data["Alim"].to_s.gsub(valeur, "").to_i
     port_type = PortType.find_or_create_by!(name: valeur, is_power: true)
     card_alim = CardType.find_or_create_by!(name: "#{nb_ports}#{valeur}", port_quantity: nb_ports, port_type: port_type)

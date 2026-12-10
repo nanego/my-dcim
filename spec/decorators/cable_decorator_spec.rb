@@ -129,7 +129,7 @@ RSpec.describe CableDecorator, type: :decorator do
       let(:connection) { connections(:seven) }
       let(:cable) { cables(:six) }
 
-      it { is_expected.to have_tag("span.me-0.J.port.portALIM", text: "n/c") }
+      it { is_expected.to have_tag("span.me-0.J.port.portC13", text: "n/c") }
       it { is_expected.not_to have_tag("span.badge.empty", text: "n/c") }
     end
   end
