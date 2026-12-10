@@ -28,7 +28,7 @@
             </template>
 
             <div class="row g-3" data-controller="sortable" data-sortable-target="container">
-              <%= f.fields_for :blocks do |block_fields| %>
+              <%= f.fields_for :blocks, f.object.blocks.sort_by { |b| b.position || Float::INFINITY } do |block_fields| %>
                 <%= render partial: "power_distribution_units/block_fields", locals: { f: block_fields, record: f.object } %>
               <% end %>
 

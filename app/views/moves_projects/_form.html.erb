@@ -23,7 +23,7 @@
         </template>
 
         <ul class="list-group nested-form-list p-0 m-0" data-controller="sortable" data-sortable-target="container">
-          <%= f.fields_for :steps do |step_fields| %>
+          <%= f.fields_for :steps, f.object.steps.sort_by { |s| s.position || Float::INFINITY } do |step_fields| %>
             <%= render partial: "step_fields", locals: { f: step_fields } %>
           <% end %>
 
