@@ -251,6 +251,13 @@ en:
       power_distribution_unit/circuit:
         phase: Phase
         max_current: Max current (A)
+      power_distribution_unit/circuit/color:
+        orange: Orange
+        green: Green
+        blue: Blue
+        light_orange: Light orange
+        light_green: Light green
+        light_blue: Light blue
       power_distribution_unit/socket:
         port_type: Port type
         port_type_id: Port type

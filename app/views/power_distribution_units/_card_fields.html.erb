@@ -18,12 +18,12 @@
 
     <% card.with_body(extra_classes: "bg-body-tertiary rounded-bottom") do %>
       <div class="row gy-2 gx-4 align-items-center">
-        <span class="col-12 col-sm-6 col-lg-12 col-xxl-6">
+        <fieldset class="col-12 col-sm-6 col-lg-12 col-xxl-6">
           <%= f.label :name, class: "form-label form-label-sm" %>
           <%= f.text_field :name, class: "form-control form-control-sm" %>
-        </span>
+        </fieldset>
 
-        <span class="col-12 col-sm-6 col-lg-12 col-xxl-6">
+        <fieldset class="col-12 col-sm-6 col-lg-12 col-xxl-6">
           <%= f.label :card_type_id,
                       PowerDistributionUnit::Card.human_attribute_name(:card_type_id),
                       class: "form-label form-label-sm" %>
@@ -37,11 +37,11 @@
                          },
                          class: "form-select form-select-sm",
                        } %>
-        </span>
+        </fieldset>
       </div>
 
       <div class="row gy-2 gx-4 mt-2">
-        <span class="col-12 col-sm-6 col-lg-12 col-xxl-6">
+        <fieldset class="col-12 col-sm-6 col-lg-12 col-xxl-6">
           <%= f.label :orientation,
                       PowerDistributionUnit::Card.human_attribute_name(:orientation),
                       class: "form-label form-label-sm" %>
@@ -51,12 +51,12 @@
                        },
                        {},
                        { class: "form-select form-select-sm" } %>
-        </span>
+        </fieldset>
 
-        <span class="col-12 col-sm-6 col-lg-12 col-xxl-6">
+        <fieldset class="col-12 col-sm-6 col-lg-12 col-xxl-6">
           <%= f.label :first_position, class: "form-label form-label-sm" %>
           <%= f.select :first_position, [0, 1], {}, class: "form-select form-select-sm" %>
-        </span>
+        </fieldset>
       </div>
     <% end %>
   <% end %>

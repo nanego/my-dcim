@@ -1,4 +1,4 @@
-<div class="nested-form-wrapper col-12 col-md-6 col-lg-12 col-xxl-6"
+<div class="nested-form-wrapper col-12"
      data-new-record="<%= f.object.new_record? %>">
   <div class="card enclosure-fields">
     <div class="card-header d-flex justify-content-between align-items-center">
@@ -19,28 +19,39 @@
       </span>
     </div>
 
-    <div class="card-body">
-      <fieldset>
-        <%= f.label :name, class: "form-label" %>
-        <%= f.text_field :name, class: "form-control" %>
-      </fieldset>
+    <div class="card-body bg-body-tertiary rounded-bottom">
+      <div class="row row-gap-3">
+        <fieldset>
+          <%= f.label :name, class: "form-label form-label-sm" %>
+          <%= f.text_field :name, class: "form-control form-control-sm" %>
+        </fieldset>
 
-      <fieldset>
-        <%= f.label :max_current, class: "form-label" %>
-        <%= f.select :max_current, PowerDistributionUnit::Circuit::ALLOWED_MAX_CURRENT_VALUES, { include_blank: true }, class: "form-control" %>
-      </fieldset>
+        <fieldset class="col-6">
+          <%= f.label :max_current, class: "form-label form-label-sm" %>
+          <%= f.select :max_current,
+                       PowerDistributionUnit::Circuit::ALLOWED_MAX_CURRENT_VALUES,
+                       { include_blank: true },
+                       class: "form-select form-select-sm" %>
+        </fieldset>
 
-      <fieldset>
-        <%= f.label :phase, class: "form-label" %>
-        <%= f.select :phase, PowerDistributionUnit::Circuit.phases.keys, { include_blank: true }, class: "form-control" %>
-      </fieldset>
+        <fieldset class="col-6">
+          <%= f.label :phase, class: "form-label form-label-sm" %>
+          <%= f.select :phase,
+                       PowerDistributionUnit::Circuit.phases.keys,
+                       { include_blank: true },
+                       class: "form-select form-select-sm" %>
+        </fieldset>
 
-      <fieldset>
-        <%= f.label :color, class: "form-label" %>
-        <%= f.hidden_field :color, class: "form-control", data: {
-              controller: "form--color-palette", form__color_palette_colors_value: PowerDistributionUnit::CircuitDecorator::COLORS_VALUES,
-            } %>
-      </fieldset>
+        <fieldset class="mb-2">
+          <%= f.label :color, class: "form-label form-label-sm" %>
+          <%= f.hidden_field :color,
+                             class: "form-control form-control-sm",
+                             data: {
+                               controller: "form--color-palette",
+                               form__color_palette_colors_value: PowerDistributionUnit::CircuitDecorator::COLORS_VALUES,
+                             } %>
+        </fieldset>
+      </div>
     </div>
   </div>
 </div>

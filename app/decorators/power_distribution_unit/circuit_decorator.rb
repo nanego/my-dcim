@@ -5,13 +5,13 @@ class PowerDistributionUnit
     include ApplicationHelper
 
     COLORS_VALUES = {
-      orange: "#FABF8F",
-      green: "#C2D69B",
-      blue: "#A5B6CA",
+      orange: "#F68931",
+      green: "#9ABB5A",
+      blue: "#6B87A8",
 
-      light_orange: "#FDE9D9",
-      light_green: "#EAF1DD",
-      light_blue: "#D2DAE4",
+      light_orange: "#FABF8F",
+      light_green: "#C2D69B",
+      light_blue: "#A5B6CA",
     }.freeze
 
     class << self
