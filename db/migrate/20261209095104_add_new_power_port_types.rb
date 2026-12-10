@@ -14,11 +14,11 @@ class AddNewPowerPortTypes < ActiveRecord::Migration[8.1]
   def up
     MigrationPortType.reset_column_information
 
-    MigrationPortType.find_by(name: "ALIM").update!(name: "C14")
-    MigrationPortType.find_or_create_by!(name: "C13") do { |pt| pt.is_power = true }
-    MigrationPortType.find_or_create_by!(name: "C19") do { |pt| pt.is_power = true }
-    MigrationPortType.find_or_create_by!(name: "C20") do { |pt| pt.is_power = true }
-    MigrationPortType.find_or_create_by!(name: "C39") do { |pt| pt.is_power = true }
+    MigrationPortType.find_by(name: "ALIM")&.update!(name: "C14")
+    MigrationPortType.find_or_create_by!(name: "C13") { |pt| pt.is_power = true }
+    MigrationPortType.find_or_create_by!(name: "C19") { |pt| pt.is_power = true }
+    MigrationPortType.find_or_create_by!(name: "C20") { |pt| pt.is_power = true }
+    MigrationPortType.find_or_create_by!(name: "C39") { |pt| pt.is_power = true }
 
     MigrationCardType.reset_column_information
 
