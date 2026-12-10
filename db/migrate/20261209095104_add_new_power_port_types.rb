@@ -6,6 +6,8 @@ end
 
 class MigrationCardType < ActiveRecord::Base
   self.table_name = :card_types
+
+  belongs_to :port_type, class_name: "MigrationPortType"
 end
 
 class AddNewPowerPortTypes < ActiveRecord::Migration[8.1]
@@ -13,10 +15,10 @@ class AddNewPowerPortTypes < ActiveRecord::Migration[8.1]
     MigrationPortType.reset_column_information
 
     MigrationPortType.find_by(name: "ALIM").update!(name: "C14")
-    MigrationPortType.create!(name: "C13", is_power: true)
-    MigrationPortType.create!(name: "C19", is_power: true)
-    MigrationPortType.create!(name: "C20", is_power: true)
-    MigrationPortType.create!(name: "C39", is_power: true)
+    MigrationPortType.find_or_create_by!(name: "C13") do { |pt| pt.is_power = true }
+    MigrationPortType.find_or_create_by!(name: "C19") do { |pt| pt.is_power = true }
+    MigrationPortType.find_or_create_by!(name: "C20") do { |pt| pt.is_power = true }
+    MigrationPortType.find_or_create_by!(name: "C39") do { |pt| pt.is_power = true }
 
     MigrationCardType.reset_column_information
 
