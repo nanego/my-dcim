@@ -3,12 +3,15 @@ import Sortable from "sortablejs"
 
 export default class SortableController extends Controller {
   static targets = ["container"]
+  static values = {
+    handleSelector: { type: String, default: ".ui-sortable-handle" },
+  }
 
   connect() {
     this.sortable = Sortable.create(this.containerTarget, {
       animation: 150,
       onEnd: this.reorder.bind(this),
-      handle: ".ui-sortable-handle"
+      handle: this.handleSelectorValue,
     })
   }
 

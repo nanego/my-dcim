@@ -1,7 +1,9 @@
 <%# locals: (f:, record:) -%>
 
 <li class="nested-form-wrapper list-group-item bg-body-tertiary pt-2 pb-3"
-    data-new-record="<%= f.object.new_record? %>">
+    data-new-record="<%= f.object.new_record? %>"
+    data-sortable-item>
+ <%= f.hidden_field :position, data: { sortable_field: true } %>
 
   <div class="d-flex align-items-center justify-content-between column-gap-2">
     <span class="bi bi-list ui-sortable-handle text-body-tertiary me-2"></span>
