@@ -400,7 +400,13 @@ en:
         placed: placed
         unplaced: to place
         choose_slot: "Place in the drawn area (%{size}):"
-        no_slot: No named slot.
+        or: or
+        new_slot: New slot
+        create_slot: Create and place
+        msg_created: "Slot %{name} created and placed."
+        err_new_slot_empty: Enter the name of the new slot.
+        err_new_slot_invalid: "This name cannot be used in a grid: letters, digits, - and _ only, not starting with a digit."
+        err_new_slot_taken: A slot already has this name.
         cancel: Cancel
         msg_placed: "%{name} placed."
         msg_covered: "To place again (area covered): %{names}."

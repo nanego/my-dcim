@@ -110,7 +110,8 @@
           </div>
 
           <ul class="list-group bg-body-tertiary enclosure-slots" data-enclosure-fields-target="container">
-            <% composants = f.object.composants.ordered %>
+            <%# Sorted in memory: after a failed save, unsaved composants must still be shown, in their order %>
+            <% composants = f.object.composants.sort_by.with_index { |c, i| [c.position || Float::INFINITY, i] } %>
             <%= f.fields_for :composants, composants do |composant_fields| %>
               <%= render partial: "composant_fields", locals: { f: composant_fields } %>
             <% end %>

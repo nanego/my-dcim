@@ -211,7 +211,7 @@ export default class extends Controller {
     return keys.map((k) => this.nameOf(k)).join(", ")
   }
 
-  paint(rect, key) {
+  paint(rect, key, placedMessage = null) {
     const cells = this.cells.map((r) => r.map((v) => (v === key ? null : v)))
     const covered = new Set()
     for (let r = rect.r1; r <= rect.r2; r++) {
@@ -221,7 +221,7 @@ export default class extends Controller {
       }
     }
     covered.forEach((k) => this.clearKey(cells, k))
-    let message = this.t("msg_placed", { name: this.nameOf(key) })
+    let message = placedMessage || this.t("msg_placed", { name: this.nameOf(key) })
     if (covered.size) message += ` ${this.t("msg_covered", { names: this.names([...covered]) })}`
     this.commit(cells, message)
   }
@@ -337,6 +337,48 @@ export default class extends Controller {
     this.render()
   }
 
+  pendingNameChanged(event) {
+    this.pendingName = event.target.value
+  }
+
+  createSlot(event) {
+    event.preventDefault() // Enter in the name field must not submit the modele form
+    if (!this.pending) return
+
+    const name = (this.pendingName || "").trim()
+    this.pendingError = this.newSlotError(name)
+    if (this.pendingError) {
+      this.renderChooser()
+      this.chooserTarget.querySelector("input")?.focus()
+      return
+    }
+
+    const li = this.addComposant(name)
+    if (!li) return
+    this.syncSlots()
+    this.pendingName = ""
+    this.paint(this.pending, li.dataset.gridKey, this.t("msg_created", { name }))
+  }
+
+  newSlotError(name) {
+    if (!name) return this.t("err_new_slot_empty")
+    if (!IDENT.test(name)) return this.t("err_new_slot_invalid")
+    if (this.slots.some((s) => s.name === name)) return this.t("err_new_slot_taken")
+    return null
+  }
+
+  // Goes through the enclosure's nested form, so the composant is saved like one added by hand
+  addComposant(name) {
+    const form = this.element.closest("[data-controller~='nested-form']")
+    const nestedForm = form && this.application.getControllerForElementAndIdentifier(form, "nested-form")
+    if (!nestedForm) return null
+
+    nestedForm.add(new Event("click"))
+    const li = this.slotItems().at(-1)
+    this.nameInput(li).value = name
+    return li
+  }
+
   // ----- Pointer drawing -----
 
   cellFromPoint(event) {
@@ -379,6 +421,8 @@ export default class extends Controller {
     else if (slot?.name) this.paint(rect, slot.key)
     else {
       this.pending = rect
+      this.pendingName = ""
+      this.pendingError = null
       this.message = null
       this.render()
     }
@@ -498,7 +542,8 @@ export default class extends Controller {
     }
     const addColumn = this.iconButton("insertColumn", C, this.t("add_column"), "bi-plus-lg", C >= MAX_COLS)
     addColumn.className = "btn btn-sm btn-outline-success grid-editor-add"
-    addColumn.style.setProperty("grid-row", "1")
+    // Spans the cell rows, like the add-row button spans the cell columns
+    addColumn.style.setProperty("grid-row", `2 / ${R + 2}`)
     addColumn.style.setProperty("grid-column", `${C + 2}`)
     board.append(addColumn)
 
@@ -588,14 +633,36 @@ export default class extends Controller {
       }, s.name)
       buttons.append(button)
     })
-    if (!named.length) buttons.append(this.el("span", { className: "text-body-secondary" }, this.t("no_slot")))
+    // The new slot field and its button wrap together, after the existing slots
+    const create = this.el("div", { className: `d-flex align-items-center gap-2${named.length ? " ms-2" : ""}` })
+    const input = this.el("input", {
+      type: "text",
+      className: "form-control form-control-sm font-monospace grid-editor-new-slot",
+      placeholder: this.t("new_slot"),
+      "aria-label": this.t("new_slot"),
+      "data-action": "input->grid-editor#pendingNameChanged keydown.enter->grid-editor#createSlot",
+    })
+    input.value = this.pendingName || ""
+    if (this.pendingError) input.classList.add("is-invalid")
+    const createButton = this.el("button", {
+      type: "button",
+      className: "btn btn-sm btn-outline-success",
+      "data-action": "grid-editor#createSlot",
+    })
+    createButton.append(this.el("span", { className: "bi bi-plus-lg me-1", "aria-hidden": "true" }), this.t("create_slot"))
+    // "or" only makes sense after existing slots to choose from
+    if (named.length) create.append(this.el("span", { className: "text-body-secondary" }, this.t("or")))
+    create.append(input, createButton)
+
     const cancel = this.el("button", {
       type: "button",
       className: "btn btn-sm btn-outline-secondary ms-auto",
       "data-action": "grid-editor#cancelPending",
     }, this.t("cancel"))
-    buttons.append(cancel)
+    buttons.append(create, cancel)
     chooser.append(buttons)
+
+    if (this.pendingError) chooser.append(this.el("div", { className: "invalid-feedback d-block" }, this.pendingError))
   }
 
   renderChecks() {

@@ -250,6 +250,10 @@ li.composant[data-grid-active="true"] .form-control {
   background: var(--bs-primary-bg-subtle);
 }
 
+.grid-editor-new-slot {
+  width: 12rem;
+}
+
 .grid-editor-choice {
   border: 2px solid var(--slot-color);
   background: color-mix(in srgb, var(--slot-color) 22%, var(--bs-body-bg));

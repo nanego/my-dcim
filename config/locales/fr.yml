@@ -408,7 +408,13 @@ fr:
         placed: placé
         unplaced: à placer
         choose_slot: "Placer dans la zone tracée (%{size}) :"
-        no_slot: Aucun slot nommé.
+        or: ou
+        new_slot: Nouveau slot
+        create_slot: Créer et placer
+        msg_created: "Slot %{name} créé et placé."
+        err_new_slot_empty: Saisissez le nom du nouveau slot.
+        err_new_slot_invalid: "Ce nom ne peut pas être utilisé dans une grille : lettres, chiffres, - et _ uniquement, sans chiffre au début."
+        err_new_slot_taken: Un slot porte déjà ce nom.
         cancel: Annuler
         msg_placed: "%{name} placé."
         msg_covered: "À replacer (zone recouverte) : %{names}."

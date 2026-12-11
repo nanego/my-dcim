@@ -45,6 +45,77 @@ RSpec.describe "Modeles::GridEditor", :js do
     expect(enclosure.composants.pluck(:name)).to contain_exactly("SL5", "SL6")
   end
 
+  describe "creating a slot from a drawn area" do
+    def update_modele
+      click_on I18n.t("helpers.submit.update", model: Modele.model_name.human(locale: user.locale), locale: user.locale)
+    end
+
+    before do
+      within(grid_card) do
+        find("button[aria-label='#{editor_t(:add_column)}']").click
+        find(".grid-editor-cell[data-r='0'][data-c='1']").click
+      end
+    end
+
+    it "creates the slot, places it and saves both", :aggregate_failures do
+      within(grid_card) do
+        fill_in editor_t(:new_slot), with: "SL6"
+        click_on editor_t(:create_slot)
+
+        expect(page).to have_css(".grid-editor-area", text: "SL6")
+        expect(all("li.composant input[type='text']").map(&:value)).to include("SL6")
+      end
+      update_modele
+
+      expect(page).to have_no_css(".enclosure-grid-mode")
+      expect(enclosure.reload.grid_areas).to eq("SL5 SL6")
+      expect(enclosure.composants.pluck(:name)).to contain_exactly("SL5", "SL6")
+    end
+
+    it "creates the slot with Enter without submitting the form", :aggregate_failures do
+      # stillHere disappears if the page changes, submitted is set as soon as the form submits
+      page.execute_script(<<~JS)
+        window.stillHere = true
+        document.querySelector("form").addEventListener("submit", () => { window.submitted = true })
+      JS
+
+      within(grid_card) do
+        fill_in(editor_t(:new_slot), with: "SL6").send_keys(:enter)
+
+        expect(page).to have_css(".grid-editor-area", text: "SL6")
+      end
+      expect(page.evaluate_script("[window.stillHere, window.submitted ?? false]")).to eq([true, false])
+    end
+
+    it "refuses a name already used", :aggregate_failures do
+      within(grid_card) do
+        fill_in editor_t(:new_slot), with: "SL5"
+        click_on editor_t(:create_slot)
+
+        expect(page).to have_css(".invalid-feedback", text: editor_t(:err_new_slot_taken))
+        expect(page).to have_no_css(".grid-editor-area", text: "SL6")
+      end
+    end
+  end
+
+  it "keeps the slots of a new enclosure when saving fails", :aggregate_failures do
+    click_on I18n.t("modeles.form.add_enclosure", locale: user.locale)
+    new_card = all(".enclosure-fields").last
+    new_card.find("label", text: Enclosure.human_attribute_name("display.grid", locale: user.locale)).click
+
+    within(new_card) do
+      find(".grid-editor-cell[data-r='0'][data-c='0']").click
+      expect(find(".grid-editor-chooser")).to have_no_text(/\b#{editor_t(:or)}\b/)
+      fill_in(editor_t(:new_slot), with: "N1").send_keys(:enter)
+      click_on I18n.t("modeles.enclosure_fields.add_slot", locale: user.locale)
+      all("li.composant input[type='text']").last.fill_in(with: "N2")
+    end
+    click_on I18n.t("helpers.submit.update", model: Modele.model_name.human(locale: user.locale), locale: user.locale)
+
+    expect(page).to have_css(".alert-danger", text: "N2")
+    expect(all(".enclosure-fields").last.all("li.composant input[type='text']").map(&:value)).to eq(%w[N1 N2])
+  end
+
   it "clears the selection with its own button", :aggregate_failures do
     within(grid_card) do
       first(".grid-editor-swatch").click
