@@ -5,9 +5,11 @@ one:
   position: 1
   record_id: 1
   record_type: "PowerDistributionUnit"
+  location: top
 
 two:
   id: 2
   position: 2
   record_id: 1
   record_type: "PowerDistributionUnitType"
+  location: top
