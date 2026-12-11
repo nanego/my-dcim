@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_095104) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_162650) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -493,6 +493,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_095104) do
     t.integer "position"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "location", null: false
     t.index ["record_type", "record_id"], name: "index_power_distribution_unit_blocks_on_record"
   end
 

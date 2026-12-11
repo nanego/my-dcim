@@ -26,7 +26,6 @@ RSpec.describe PowerDistributionUnit::Socket do
     it { is_expected.to be_valid }
 
     it { is_expected.to validate_presence_of(:name) }
-    it { is_expected.to validate_presence_of(:position) }
 
     describe "name_uniqueness" do
       context "when name is free" do

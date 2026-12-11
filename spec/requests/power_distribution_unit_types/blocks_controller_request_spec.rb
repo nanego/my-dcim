@@ -27,10 +27,12 @@ RSpec.describe PowerDistributionUnitTypes::BlocksController do
 
     let(:attributes) do
       {
-        blocks_attributes: [
+        top_blocks_attributes: [
           { position: 2 },
           { position: 3, sockets_attributes: [{ position: 999, name: "some", port_type_id: 1, circuit_id: 1 }] },
         ],
+        middle_blocks_attributes: [],
+        bottom_blocks_attributes: [],
         cards_attributes: [
           { name: "card1", card_type_id: 1, first_position: 1, orientation: "lr-td" },
         ],

@@ -14,6 +14,9 @@ RSpec.describe PowerDistributionUnitType do
     it { is_expected.to have_many(:power_distribution_units).dependent(:restrict_with_error) }
     it { is_expected.to have_many(:circuits).dependent(:destroy).inverse_of(:record) }
     it { is_expected.to have_many(:blocks).dependent(:destroy) }
+    it { is_expected.to have_many(:top_blocks).dependent(:destroy).inverse_of(:record) }
+    it { is_expected.to have_many(:middle_blocks).dependent(:destroy).inverse_of(:record) }
+    it { is_expected.to have_many(:bottom_blocks).dependent(:destroy).inverse_of(:record) }
     it { is_expected.to have_many(:sockets).through(:blocks) }
     it { is_expected.to have_many(:cards).dependent(:destroy) }
   end
@@ -30,7 +33,9 @@ RSpec.describe PowerDistributionUnitType do
 
   describe "nested attributes" do
     it { is_expected.to accept_nested_attributes_for(:circuits) }
-    it { is_expected.to accept_nested_attributes_for(:blocks) }
+    it { is_expected.to accept_nested_attributes_for(:top_blocks) }
+    it { is_expected.to accept_nested_attributes_for(:middle_blocks) }
+    it { is_expected.to accept_nested_attributes_for(:bottom_blocks) }
     it { is_expected.to accept_nested_attributes_for(:cards) }
   end
 

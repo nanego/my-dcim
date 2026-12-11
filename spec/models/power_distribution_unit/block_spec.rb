@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe PowerDistributionUnit::Block do
-  subject(:block) { described_class.new(position: 3, record: power_distribution_units(:one)) }
+  subject(:block) { described_class.new(position: 3, record: power_distribution_units(:one), location: :top) }
 
   it_behaves_like "changelogable", object: -> { block }, new_attributes: { position: 4 }
 
