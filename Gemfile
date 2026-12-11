@@ -113,6 +113,7 @@ gem "jquery-rails", "~> 4.6"
 gem "jquery-ui-rails", "~> 8.0"
 gem "requestjs-rails", "~> 0.0.12"
 gem "rubanok", "~> 0.5"
+gem "ruby-lsp", "~> 0.26.11", require: false, group: :development
 gem "scenic", "~> 1.8"
 gem "stimulus-rails", "~> 1.2"
 gem "store_attribute", "~> 2.3"
