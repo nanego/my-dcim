@@ -22,14 +22,7 @@
           <%= f.select :port_type_id,
                        PowerDistributionUnit::SocketDecorator.port_types_options_for_select,
                        { prompt: true },
-                       {
-                         class: "form-select form-select-sm",
-                         data: {
-                           controller: :select,
-                           select_clear_button_title_value: t("action.clear_all"),
-                           placeholder: " ",
-                         },
-                       } %>
+                       { class: "form-select form-select-sm" } %>
         </div>
       </fieldset>
 
@@ -39,14 +32,7 @@
           <%= f.select :circuit_id,
                        PowerDistributionUnit::CircuitDecorator.options_for_select(record.circuits),
                        { prompt: true },
-                       {
-                         class: "form-select form-select-sm",
-                         data: {
-                           controller: :select,
-                           select_clear_button_title_value: t("action.clear_all"),
-                           placeholder: " ",
-                         },
-                       } %>
+                       { class: "form-select form-select-sm" } %>
         </div>
       </fieldset>
     </div>
