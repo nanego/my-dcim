@@ -210,12 +210,24 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
                    "SCSI"
                  end
 
+    if card.is_a?(PowerDistributionUnit::Socket) && card.circuit.color.present?
+      circuit_class = "circuit"
+      circuit_style = "--circuit-color: #{card.circuit.decorated.color_value};"
+    end
+
+    title = if card.is_a?(PowerDistributionUnit::Socket)
+              [card.circuit.name, card.circuit.phase].compact.join(" - ")
+            else
+              port_data&.vlans.presence
+            end
+
     link_to label.to_s,
             edit_port_url,
             id: port_id,
-            title: (port_data.present? ? port_data.vlans.to_s : ""),
-            class: "border border-secondary port port#{port_class} #{port_data.try(:cable_color) || "empty"}",
-            data: { url: edit_port_url, position:, type:, controller: "tooltip", bs_placement: "top" },
+            title:,
+            class: "border border-secondary port port#{port_class} #{port_data.try(:cable_color) || "empty"} #{circuit_class.presence}",
+            style: circuit_style.presence,
+            data: { url: edit_port_url, position:, type:, controller: "tooltip", bs_trigger: "hover" },
             target: :_top
   end
 

@@ -234,6 +234,11 @@ table.card_layout {
   border-radius: 8px 2px 8px 2px;
 }
 
+.circuit {
+  box-shadow: 0 0 0 2px var(--circuit-color);
+  margin: 2px;
+}
+
 .blank-card, .blank_card {
   padding: 10px;
   background-color: lightgrey;

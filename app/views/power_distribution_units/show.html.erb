@@ -70,7 +70,7 @@
 
                 <% if allowed_to?(:update?, @power_distribution_unit) %>
                   <%= link_to edit_power_distribution_unit_blocks_path(@power_distribution_unit),
-                              class: "small icon-link link-info link-offset-2 link-underline-opacity-0 link-underline-opacity-50-hover" do %>
+                              class: "small icon-link link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-50-hover" do %>
                     <span class="bi bi-pencil small mb-1"></span>
                     <span class="fw-normal"><%= t("power_distribution_unit_types.blocks.edit.title") %></span>
                   <% end %>
@@ -322,15 +322,24 @@
             <% end %>
 
             <dl class="show-page_dl d-grid row-gap-2 mb-0">
-              <% decorate(@power_distribution_unit.circuits).each do |circuit| %>
-                <dt><%= circuit.name %></dt>
-                <dd class="mb-0 pb-2 ps-3">
-                  <%# TODO: color and phase info %>
-                  <%= circuit.phase %>
-                  -
-                  <%= circuit.humanized_max_current %>
-                  -
-                  <%= circuit.color %>
+              <% decorate(@power_distribution_unit.circuits).each.with_index(1) do |circuit, i| %>
+                <dt class="<%= class_names("d-flex align-items-center justify-content-center",
+                                           "pb-2": i != @power_distribution_unit.circuits.count) %>">
+                  <span class="<%= class_names(
+                                     "badge fs-6 text-black", "border text-dark-emphasis": circuit.color.blank?,
+                                   ) %>"
+                        style="background-color: <%= circuit.color_value %> !important;">
+                    <%= circuit.name %>
+                  </span>
+                </dt>
+                <dd class="<%= class_names("mb-0 ps-3", "pb-2": i != @power_distribution_unit.circuits.count) %>">
+                  <dl class="show-page_dl d-grid row-gap-2 mb-0">
+                    <dt class="pb-2"><%= PowerDistributionUnit::Circuit.human_attribute_name(:phase) %></dt>
+                    <dd class="mb-0 pb-2 ps-3"><%= value_or_nc(circuit.phase) %></dd>
+
+                    <dt><%= PowerDistributionUnit::Circuit.human_attribute_name(:max_current) %></dt>
+                    <dd class="mb-0 ps-3"><%= value_or_nc(circuit.humanized_max_current) %></dd>
+                  </dl>
                 </dd>
               <% end %>
             </dl>
