@@ -570,12 +570,20 @@ fr:
         enclosure:
           attributes:
             grid_areas:
+              format: "%{message}"
               missing_composants:
                 one: "Enclosure %{position} : le slot %{names} n'est pas placé sur la grille."
                 other: "Enclosure %{position} : les slots %{names} ne sont pas placés sur la grille."
               unknown_composants:
                 one: "Enclosure %{position} : la grille contient %{names}, qui ne correspond à aucun slot."
                 other: "Enclosure %{position} : la grille contient %{names}, qui ne correspondent à aucun slot."
+              uneven_rows: "Enclosure %{position} : toutes les lignes de la grille doivent avoir le même nombre de cases (%{counts})."
+              not_rectangular:
+                one: "Enclosure %{position} : la zone de %{names} doit former un rectangle."
+                other: "Enclosure %{position} : les zones de %{names} doivent chacune former un rectangle."
+              invalid_names:
+                one: "Enclosure %{position} : le nom %{names} ne peut pas être utilisé dans une grille (lettres, chiffres, - et _ uniquement, sans chiffre au début)."
+                other: "Enclosure %{position} : les noms %{names} ne peuvent pas être utilisés dans une grille (lettres, chiffres, - et _ uniquement, sans chiffre au début)."
 
         # Grid errors are full sentences, shown without the "Enclosures grid areas" prefix
         modele/enclosures:

@@ -91,6 +91,49 @@ RSpec.describe Enclosure do
     end
   end
 
+  describe "#grid_areas_well_formed" do
+    subject(:enclosure) { enclosures(:grid) }
+
+    before do
+      enclosure.composants.build(name: "SL6")
+      enclosure.grid_areas = grid_areas
+      enclosure.valid?
+    end
+
+    context "with a well formed grid" do
+      let(:grid_areas) { "SL5 SL5 .\nSL5 SL5 SL6" }
+
+      it { expect(enclosure.errors[:grid_areas]).to be_empty }
+    end
+
+    context "with rows of different lengths" do
+      let(:grid_areas) { "SL5 SL6\nSL5" }
+
+      it { expect(enclosure.errors.where(:grid_areas, :uneven_rows).count).to eq(1) }
+      it { expect(enclosure.errors.where(:grid_areas, :not_rectangular).count).to eq(0) }
+    end
+
+    context "with an area that is not a rectangle" do
+      let(:grid_areas) { "SL5 SL5\nSL5 SL6" }
+
+      it { expect(enclosure.errors.where(:grid_areas, :not_rectangular).first&.options).to include(names: "SL5") }
+    end
+
+    context "with a name that is not a CSS identifier" do
+      let(:grid_areas) { "SL5 SL6 1G" }
+
+      it { expect(enclosure.errors.where(:grid_areas, :invalid_names).first&.options).to include(names: "1G") }
+    end
+
+    context "when not displayed as a grid" do
+      let(:grid_areas) { "SL5 SL6\nSL5" }
+
+      before { enclosure.display = "vertical" }
+
+      it { expect(enclosure).to be_valid }
+    end
+  end
+
   describe ".with_composants" do
     subject(:with_composants) { modele.enclosures.with_composants }
 

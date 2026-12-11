@@ -350,12 +350,20 @@ en:
         enclosure:
           attributes:
             grid_areas:
+              format: "%{message}"
               missing_composants:
                 one: "Enclosure %{position}: slot %{names} is not placed on the grid."
                 other: "Enclosure %{position}: slots %{names} are not placed on the grid."
               unknown_composants:
                 one: "Enclosure %{position}: the grid contains %{names}, which matches no slot."
                 other: "Enclosure %{position}: the grid contains %{names}, which match no slot."
+              uneven_rows: "Enclosure %{position}: every row of the grid must have the same number of cells (%{counts})."
+              not_rectangular:
+                one: "Enclosure %{position}: the area of %{names} must be a rectangle."
+                other: "Enclosure %{position}: the areas of %{names} must each be a rectangle."
+              invalid_names:
+                one: "Enclosure %{position}: the name %{names} cannot be used in a grid (letters, digits, - and _ only, not starting with a digit)."
+                other: "Enclosure %{position}: the names %{names} cannot be used in a grid (letters, digits, - and _ only, not starting with a digit)."
 
         # Grid errors are full sentences, shown without the "Enclosures grid areas" prefix
         modele/enclosures:
