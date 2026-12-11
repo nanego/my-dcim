@@ -1,4 +1,4 @@
-<div class="nested-form-wrapper col-12 col-md-6 col-lg-12 col-xxl-6"
+<div class="nested-form-wrapper col-12 col-md-6 col-xxl-4"
      data-new-record="<%= f.object.new_record? %>">
   <div class="card enclosure-fields">
     <div class="card-header d-flex justify-content-between align-items-center">
@@ -23,50 +23,101 @@
         <% end %>
       </template>
 
-      <div class="card-body">
-        <ul class="list-group bg-body-tertiary"
-            data-controller="enclosure-fields"
-            data-enclosure-fields-target="container">
-          <li class="list-group-item bg-transparent filtered">
-            <fieldset>
-              <%= f.label :display, class: "form-check-label" %>
+      <div class="card-body"
+           data-controller="enclosure-fields grid-editor"
+           data-grid-editor-labels-value="<%= t(".grid_editor").to_json %>">
+        <fieldset class="mb-3">
+          <%= f.label :display, class: "form-check-label" %>
 
-              <div class="btn-group btn-group-sm w-100 my-2"
-                   role="group"
-                   aria-label="Display attribute radio toggle button group"
-                   data-enclosure-fields-target="display-radios">
-                <% Enclosure.displays.keys.each do |display| %>
-                  <%= f.radio_button :display,
-                                     display,
-                                     class: "btn-check",
-                                     data: {
-                                       action: "change->enclosure-fields#displayValueChange",
-                                       "enclosure-fields-target": "displayRadioButton",
-                                     } %>
-                  <%= f.label :display, value: display, class: "btn btn-outline-secondary" do %>
-                    <i class="<%= class_names("bi",
-                                              "bi-layout-three-columns": display == "vertical",
-                                              "bi-layout-three-columns icon-rotated": display == "horizontal",
-                                              "bi-columns-gap": display == "grid") %>"></i>
-                    <%= Enclosure.human_attribute_name("display.#{display}") %>
-                  <% end %>
-                <% end %>
+          <div class="btn-group btn-group-sm w-100 my-2"
+               role="group"
+               aria-label="Display attribute radio toggle button group"
+               data-enclosure-fields-target="display-radios">
+            <% Enclosure.displays.keys.each do |display| %>
+              <%= f.radio_button :display,
+                                 display,
+                                 class: "btn-check",
+                                 data: {
+                                   action: "change->enclosure-fields#displayValueChange",
+                                   "enclosure-fields-target": "displayRadioButton",
+                                 } %>
+              <%= f.label :display, value: display, class: "btn btn-outline-secondary" do %>
+                <i class="<%= class_names("bi",
+                                          "bi-layout-three-columns": display == "vertical",
+                                          "bi-layout-three-columns icon-rotated": display == "horizontal",
+                                          "bi-columns-gap": display == "grid") %>"></i>
+                <%= Enclosure.human_attribute_name("display.#{display}") %>
+              <% end %>
+            <% end %>
+          </div>
+        </fieldset>
+
+        <div class="enclosure-layout">
+          <div class="grid-editor" data-enclosure-fields-target="gridArea" hidden>
+            <div data-grid-editor-target="editor">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                <span class="d-flex align-items-center gap-2 small">
+                  <span class="text-body-secondary"><%= t(".grid_editor.tool") %></span>
+                  <span class="grid-editor-tool" data-grid-editor-target="tool"></span>
+                  <button type="button" class="btn btn-sm grid-editor-icon grid-editor-clear"
+                          data-grid-editor-target="clear"
+                          data-action="grid-editor#clearTool"
+                          aria-label="<%= t(".grid_editor.clear_selection") %>"
+                          title="<%= t(".grid_editor.clear_selection") %>"
+                          hidden>
+                    <span class="bi bi-x-lg" aria-hidden="true"></span>
+                  </button>
+                </span>
+                <span class="d-flex gap-2">
+                  <button type="button" class="btn btn-sm grid-editor-undo"
+                          data-grid-editor-target="undo"
+                          data-action="grid-editor#undo">
+                    <span class="bi bi-arrow-counterclockwise" aria-hidden="true"></span> <%= t(".grid_editor.undo") %>
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-danger grid-editor-eraser"
+                          aria-pressed="false"
+                          data-grid-editor-target="eraser"
+                          data-action="grid-editor#toggleEraser">
+                    <span class="bi bi-eraser" aria-hidden="true"></span> <%= t(".grid_editor.eraser") %>
+                  </button>
+                </span>
               </div>
-            </fieldset>
-          </li>
-          <li class="list-group-item bg-transparent filtered" data-enclosure-fields-target="gridArea" hidden>
-            <fieldset>
-              <%= f.label :grid_areas, class: "form-label" %>
-              <%= f.text_area :grid_areas, class: "font-monospace form-control", style: "height:110px;" %>
-            </fieldset>
-          </li>
-          <% composants = f.object.composants.ordered %>
-          <%= f.fields_for :composants, composants do |composant_fields| %>
-            <%= render partial: "composant_fields", locals: { f: composant_fields } %>
-          <% end %>
+              <p class="form-text mt-0 mb-2" data-grid-editor-target="hint"></p>
 
-          <li class="list-group-item bg-transparent" data-nested-form-target="target"></li>
-        </ul>
+              <div class="grid-editor-board"
+                   data-grid-editor-target="board"
+                   data-action="pointerdown->grid-editor#pointerDown pointermove->grid-editor#pointerMove pointerup->grid-editor#pointerUp pointercancel->grid-editor#pointerCancel"></div>
+
+              <div class="grid-editor-chooser mt-2" data-grid-editor-target="chooser" hidden></div>
+              <div class="grid-editor-message mt-2" role="status" data-grid-editor-target="message" hidden></div>
+              <ul class="grid-editor-checks mt-2" data-grid-editor-target="checks"></ul>
+            </div>
+
+            <div class="alert alert-warning py-2 small" role="alert" data-grid-editor-target="invalid" hidden></div>
+
+            <details class="grid-editor-advanced" data-grid-editor-target="advanced">
+              <summary class="small text-body-secondary"><%= t(".grid_editor.advanced") %></summary>
+              <fieldset class="mt-2">
+                <%= f.label :grid_areas, class: "form-label" %>
+                <%= f.text_area :grid_areas,
+                                class: "font-monospace form-control",
+                                rows: 4,
+                                spellcheck: false,
+                                data: { "grid-editor-target": "input" } %>
+                <div class="form-text"><%= t(".grid_editor.text_help") %></div>
+              </fieldset>
+            </details>
+          </div>
+
+          <ul class="list-group bg-body-tertiary enclosure-slots" data-enclosure-fields-target="container">
+            <% composants = f.object.composants.ordered %>
+            <%= f.fields_for :composants, composants do |composant_fields| %>
+              <%= render partial: "composant_fields", locals: { f: composant_fields } %>
+            <% end %>
+
+            <li class="list-group-item bg-transparent" data-nested-form-target="target"></li>
+          </ul>
+        </div>
       </div>
       <div class="card-footer d-flex">
         <button type="button" class="btn btn-outline-success btn-sm mx-auto" data-action="nested-form#add">

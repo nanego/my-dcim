@@ -388,6 +388,53 @@ fr:
       enclosure_position: Enclosure %{position}
       new_enclosure: Nouvelle enclosure
       add_slot: Ajouter un slot
+      grid_editor:
+        tool: "Sélection :"
+        no_tool: aucun slot choisi
+        clear_selection: Désélectionner
+        eraser: Gomme
+        undo: Annuler
+        hint_slot: Glissez sur la grille pour tracer la zone de %{name}. Son ancienne position est libérée.
+        hint_eraser: Glissez sur les cases à vider. Un slot qui ne forme plus un rectangle est retiré de la grille.
+        column: C%{n}
+        row: L%{n}
+        insert_column: Insérer une colonne avant C%{n}
+        remove_column: Supprimer la colonne C%{n}
+        insert_row: Insérer une ligne avant L%{n}
+        remove_row: Supprimer la ligne L%{n}
+        add_column: Ajouter une colonne
+        add_row: Ajouter une ligne
+        pick_slot: Choisir %{name} pour tracer sa zone
+        placed: placé
+        unplaced: à placer
+        choose_slot: "Placer dans la zone tracée (%{size}) :"
+        no_slot: Aucun slot nommé.
+        cancel: Annuler
+        msg_placed: "%{name} placé."
+        msg_covered: "À replacer (zone recouverte) : %{names}."
+        msg_erased: Cases vidées.
+        msg_not_rect: "À replacer (zone devenue non rectangulaire) : %{names}."
+        msg_to_place: "À replacer : %{names}."
+        msg_column_inserted: Colonne insérée en position %{n}.
+        msg_column_removed: Colonne %{n} supprimée.
+        msg_row_inserted: Ligne insérée en position %{n}.
+        msg_row_removed: Ligne %{n} supprimée.
+        msg_undone: Dernière action annulée.
+        msg_name_first: Donnez d'abord un nom à ce slot
+        check_size: "Grille de %{rows} × %{cols} cases"
+        check_all_placed: Tous les slots sont placés
+        check_unplaced: "À placer : %{names}. L'enregistrement sera refusé tant qu'ils ne sont pas sur la grille."
+        check_invalid_names: "Noms à corriger : %{names}. Un nom ne contient que des lettres, chiffres, - et _, et ne commence pas par un chiffre ; deux slots ne peuvent pas avoir le même nom."
+        check_unnamed: Un slot placé n'a pas de nom.
+        check_orphans: "Noms de la grille sans slot correspondant : %{names}."
+        check_empty: "Cases vides : %{count}"
+        check_no_empty: Aucune case vide
+        err_columns: "Toutes les lignes doivent avoir le même nombre de colonnes (%{counts})."
+        err_name: "« %{name} » n'est pas un nom valide."
+        err_rect: "%{name} ne forme pas un rectangle."
+        invalid: "Ce texte ne peut pas être affiché en grille : %{error} Corrigez-le en mode avancé."
+        advanced: "Mode avancé : texte grid-template-areas"
+        text_help: Ce texte est ce qui est enregistré. Il suit la grille, et la grille suit vos modifications ici.
     index:
       new_modele: Ajouter un modèle
     new:

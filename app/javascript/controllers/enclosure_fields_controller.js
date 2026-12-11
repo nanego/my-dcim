@@ -6,12 +6,6 @@ export default class EnclosureFields extends SortableController {
   connect(){
     super.connect()
 
-    this.sortable.options.filter = ".filtered"
-    this.sortable.options.preventOnFilter = false
-    this.sortable.options.onMove = function (evt) {
-      return evt.related.className.indexOf("filtered") === -1;
-    }
-
     // Show grid area on page load
     this.displayRadioButtonTargets.forEach((radio) => {
       if (radio.checked) this.toggleGridTextArea(radio)
@@ -23,8 +17,13 @@ export default class EnclosureFields extends SortableController {
   }
 
   toggleGridTextArea(target) {
-    this.gridAreaTarget.hidden = true
+    const grid = target.value == "grid"
+    this.gridAreaTarget.hidden = !grid
 
-    if (target.value == "grid") this.gridAreaTarget.hidden = false
+    // The grid editor needs room: the enclosure card takes the full width in grid mode.
+    const wrapper = this.element.closest(".nested-form-wrapper")
+    wrapper?.classList.toggle("enclosure-grid-mode", grid)
+    wrapper?.classList.toggle("col-md-6", !grid)
+    wrapper?.classList.toggle("col-xxl-4", !grid)
   }
 }

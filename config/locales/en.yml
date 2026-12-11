@@ -379,6 +379,54 @@ en:
 
   modeles:
     add_new: Add a model
+    enclosure_fields:
+      grid_editor:
+        tool: "Selection:"
+        no_tool: no slot selected
+        clear_selection: Clear selection
+        eraser: Eraser
+        undo: Undo
+        hint_slot: Drag over the grid to draw the area of %{name}. Its previous position is freed.
+        hint_eraser: Drag over the cells to clear. A slot that is no longer a rectangle is removed from the grid.
+        column: C%{n}
+        row: R%{n}
+        insert_column: Insert a column before C%{n}
+        remove_column: Delete column C%{n}
+        insert_row: Insert a row before R%{n}
+        remove_row: Delete row R%{n}
+        add_column: Add a column
+        add_row: Add a row
+        pick_slot: Choose %{name} to draw its area
+        placed: placed
+        unplaced: to place
+        choose_slot: "Place in the drawn area (%{size}):"
+        no_slot: No named slot.
+        cancel: Cancel
+        msg_placed: "%{name} placed."
+        msg_covered: "To place again (area covered): %{names}."
+        msg_erased: Cells cleared.
+        msg_not_rect: "To place again (area no longer rectangular): %{names}."
+        msg_to_place: "To place again: %{names}."
+        msg_column_inserted: Column inserted at position %{n}.
+        msg_column_removed: Column %{n} deleted.
+        msg_row_inserted: Row inserted at position %{n}.
+        msg_row_removed: Row %{n} deleted.
+        msg_undone: Last action undone.
+        msg_name_first: Name this slot first.
+        check_size: "Grid of %{rows} × %{cols} cells."
+        check_all_placed: All slots are placed.
+        check_unplaced: "To place: %{names}. Saving will be refused until they are on the grid."
+        check_invalid_names: "Names to fix: %{names}. A name only holds letters, digits, - and _, does not start with a digit, and two slots cannot share it."
+        check_unnamed: A placed slot has no name.
+        check_orphans: "Names in the grid without a matching slot: %{names}."
+        check_empty: "Empty cells: %{count}."
+        check_no_empty: No empty cell.
+        err_columns: "Every row must have the same number of columns (%{counts})."
+        err_name: "\"%{name}\" is not a valid name."
+        err_rect: "%{name} is not a rectangle."
+        invalid: "This text cannot be shown as a grid: %{error} Fix it in advanced mode."
+        advanced: "Advanced mode: grid-template-areas text"
+        text_help: This text is what gets saved. It follows the grid, and the grid follows your changes here.
     destroy:
       title: Delete the modele
     preview:

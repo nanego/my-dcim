@@ -40,6 +40,46 @@ RSpec.describe Enclosure do
       it { expect(enclosure.errors.where(:grid_areas, :unknown_composants).count).to eq(1) }
     end
 
+    context "with empty cells" do
+      before do
+        enclosure.grid_areas = "SL5 .\n... ."
+        enclosure.valid?
+      end
+
+      it { expect(enclosure.errors.where(:grid_areas, :missing_composants).count).to eq(0) }
+      it { expect(enclosure.errors.where(:grid_areas, :unknown_composants).count).to eq(0) }
+    end
+
+    context "when the missing composant is removed in the same form" do
+      before do
+        enclosure.grid_areas = ""
+        enclosure.composants.each(&:mark_for_destruction)
+        enclosure.valid?
+      end
+
+      it { expect(enclosure.errors.where(:grid_areas, :missing_composants).count).to eq(0) }
+    end
+
+    context "with the full message shown on the modele" do
+      subject(:messages) { modele.errors.full_messages }
+
+      let(:modele) { enclosure.modele }
+
+      before do
+        modele.assign_attributes(enclosures_attributes: [{ id: enclosure.id, grid_areas: "unknown other" }])
+        modele.valid?
+      end
+
+      def error_t(type, **) = I18n.t("activerecord.errors.models.enclosure.attributes.grid_areas.#{type}", **)
+
+      it { is_expected.to include(error_t(:missing_composants, count: 1, names: "SL5", position: enclosure.position)) }
+
+      it do
+        expect(messages).to include(error_t(:unknown_composants, count: 2, names: "unknown, other",
+                                                                 position: enclosure.position))
+      end
+    end
+
     context "when unknown composant and a composant missing" do
       before do
         enclosure.grid_areas = "unknown"

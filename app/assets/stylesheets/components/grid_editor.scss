@@ -1,0 +1,293 @@
+// Visual editor for an enclosure in grid display (grid_editor_controller.js)
+
+// In grid mode, the editor and the slot list sit side by side, then stack on narrow screens
+.enclosure-grid-mode .enclosure-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem;
+
+  .grid-editor {
+    flex: 999 1 32rem;
+    min-width: 0;
+  }
+
+  .enclosure-slots {
+    flex: 1 1 18rem;
+    min-width: 0;
+  }
+}
+
+.grid-only {
+  display: none !important;
+}
+
+.enclosure-grid-mode .grid-only {
+  display: flex !important;
+}
+
+.grid-editor-swatch {
+  width: 2.25rem;
+  border: 2px solid var(--slot-color, var(--bs-secondary));
+  background: color-mix(in srgb, var(--slot-color, var(--bs-secondary)) 30%, var(--bs-body-bg));
+
+  &:hover {
+    border-color: var(--slot-color, var(--bs-secondary));
+    background: color-mix(in srgb, var(--slot-color, var(--bs-secondary)) 55%, var(--bs-body-bg));
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--slot-color);
+    box-shadow: 0 0 0 2px var(--bs-body-color);
+  }
+}
+
+.enclosure-fields ul li .input-group-text.grid-editor-status {
+  cursor: default;
+  font-size: .75rem;
+  color: var(--bs-warning-text-emphasis);
+  background: var(--bs-warning-bg-subtle);
+
+  &.is-placed {
+    color: var(--bs-success-text-emphasis);
+    background: var(--bs-success-bg-subtle);
+  }
+}
+
+li.composant[data-grid-active="true"] .form-control {
+  border-color: var(--slot-color);
+}
+
+.grid-editor-tool {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0 .6rem;
+  border-radius: var(--bs-border-radius);
+  border: 1px solid var(--bs-border-color);
+  background: var(--bs-tertiary-bg);
+  font-family: var(--bs-font-monospace);
+  font-weight: 600;
+
+  &[data-tool="slot"] {
+    border-color: var(--slot-color);
+    background: color-mix(in srgb, var(--slot-color) 30%, var(--bs-body-bg));
+  }
+
+  &[data-tool="eraser"] {
+    border-color: var(--bs-danger);
+    color: var(--bs-danger-text-emphasis);
+    background: var(--bs-danger-bg-subtle);
+  }
+
+  &[data-tool="none"] {
+    font-family: inherit;
+    font-weight: normal;
+    color: var(--bs-secondary-color);
+  }
+}
+
+// Neutral button that reads clearly in both themes; disabled stays visibly dimmer
+.grid-editor-undo {
+  --bs-btn-color: var(--bs-emphasis-color);
+  --bs-btn-border-color: var(--bs-emphasis-color);
+  --bs-btn-hover-color: var(--bs-body-bg);
+  --bs-btn-hover-bg: var(--bs-emphasis-color);
+  --bs-btn-hover-border-color: var(--bs-emphasis-color);
+  --bs-btn-active-color: var(--bs-body-bg);
+  --bs-btn-active-bg: var(--bs-emphasis-color);
+  --bs-btn-active-border-color: var(--bs-emphasis-color);
+  --bs-btn-disabled-color: var(--bs-secondary-color);
+  --bs-btn-disabled-border-color: var(--bs-border-color);
+}
+
+.grid-editor-clear {
+  --bs-btn-color: var(--bs-secondary-color);
+  --bs-btn-hover-color: var(--bs-emphasis-color);
+}
+
+.grid-editor-eraser[aria-pressed="true"] {
+  color: var(--bs-white);
+  background: var(--bs-danger);
+}
+
+.grid-editor-board {
+  display: grid;
+  gap: .375rem;
+  touch-action: none;
+  user-select: none;
+}
+
+.grid-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--bs-border-radius);
+  background: var(--bs-tertiary-bg);
+  font-size: .75rem;
+  color: var(--bs-secondary-color);
+}
+
+.grid-editor-row-head {
+  flex-direction: column;
+  gap: .125rem;
+}
+
+// Column heads hold their label and two buttons; narrow columns stack the buttons instead.
+.grid-editor-col-head {
+  container-type: inline-size;
+}
+
+@container (max-width: 4rem) {
+  .grid-editor-col-head-content {
+    flex-direction: column;
+    gap: .125rem;
+    padding: .125rem 0;
+
+    .grid-editor-col-label {
+      display: none;
+    }
+  }
+}
+
+.grid-editor-col-head-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  height: 100%;
+}
+
+.grid-editor-icon {
+  --bs-btn-padding-x: 0;
+  --bs-btn-padding-y: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  line-height: 1;
+
+  // Icon font glyphs ignore font-weight: a stroke thickens them instead
+  .bi {
+    -webkit-text-stroke: .75px;
+  }
+}
+
+.grid-editor-add {
+  border-style: dashed;
+  --bs-btn-padding-x: 0;
+}
+
+.grid-editor-cell {
+  border: 1px dashed var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  cursor: crosshair;
+
+  &:hover {
+    background: var(--bs-tertiary-bg);
+  }
+}
+
+.grid-editor-area {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  pointer-events: none;
+  border: 2px solid var(--slot-color);
+  border-radius: var(--bs-border-radius);
+  background: color-mix(in srgb, var(--slot-color) 30%, var(--bs-body-bg));
+  color: var(--bs-emphasis-color);
+
+  span {
+    overflow: hidden;
+    padding: 0 .375rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 600 .8125rem var(--bs-font-monospace);
+  }
+
+  @container (max-width: 3.5rem) {
+    span {
+      padding: 0 .125rem;
+      font-size: .6875rem;
+    }
+  }
+
+  &.is-active {
+    box-shadow: 0 0 0 3px var(--bs-body-color);
+  }
+
+  &.is-orphan {
+    border-style: dashed;
+  }
+}
+
+.grid-editor-selection {
+  --selection-color: var(--bs-primary);
+  z-index: 2;
+  pointer-events: none;
+  border: 2px dashed var(--selection-color);
+  border-radius: var(--bs-border-radius);
+  background: color-mix(in srgb, var(--selection-color) 18%, transparent);
+
+  &[data-tool="slot"] {
+    --selection-color: var(--slot-color);
+  }
+
+  &[data-tool="eraser"] {
+    --selection-color: var(--bs-danger);
+  }
+}
+
+.grid-editor-chooser {
+  padding: .75rem;
+  border: 1px solid var(--bs-primary-border-subtle);
+  border-radius: var(--bs-border-radius);
+  background: var(--bs-primary-bg-subtle);
+}
+
+.grid-editor-choice {
+  border: 2px solid var(--slot-color);
+  background: color-mix(in srgb, var(--slot-color) 22%, var(--bs-body-bg));
+}
+
+.grid-editor-message {
+  padding: .375rem .75rem;
+  border-radius: var(--bs-border-radius);
+  background: var(--bs-tertiary-bg);
+  font-size: .875rem;
+}
+
+.grid-editor-checks {
+  margin-bottom: .5rem;
+  padding: 0;
+  list-style: none;
+  font-size: .875rem;
+}
+
+.grid-editor-check {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+
+  &::before {
+    content: "";
+    flex: none;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--bs-secondary);
+  }
+
+  &.is-ok::before {
+    background: var(--bs-success);
+  }
+
+  &.is-ko::before {
+    background: var(--bs-danger);
+  }
+}

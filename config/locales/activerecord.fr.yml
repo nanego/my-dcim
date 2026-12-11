@@ -570,8 +570,18 @@ fr:
         enclosure:
           attributes:
             grid_areas:
-              missing_composants: n'inclue pas certains composants
-              unknown_composants: comprend des composants inconnus
+              missing_composants:
+                one: "Enclosure %{position} : le slot %{names} n'est pas placé sur la grille."
+                other: "Enclosure %{position} : les slots %{names} ne sont pas placés sur la grille."
+              unknown_composants:
+                one: "Enclosure %{position} : la grille contient %{names}, qui ne correspond à aucun slot."
+                other: "Enclosure %{position} : la grille contient %{names}, qui ne correspondent à aucun slot."
+
+        # Grid errors are full sentences, shown without the "Enclosures grid areas" prefix
+        modele/enclosures:
+          attributes:
+            grid_areas:
+              format: "%{message}"
 
         move:
           attributes:

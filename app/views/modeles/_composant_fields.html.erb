@@ -10,7 +10,15 @@
       </span>
     <% end %>
 
+    <button type="button"
+            class="btn grid-only grid-editor-swatch"
+            aria-pressed="false"
+            aria-label="<%= t("modeles.enclosure_fields.grid_editor.pick_slot", name: f.object.name) %>"
+            data-action="grid-editor#pick"></button>
+
     <%= f.text_field :name, { class: "form-control", placeholder: true } %>
+
+    <span class="input-group-text grid-only grid-editor-status"></span>
 
     <%= f.hidden_field :_destroy %>
     <button type="button" data-action="nested-form#remove" class="btn btn-danger" id="input-group-delete-btn">

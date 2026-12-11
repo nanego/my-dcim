@@ -28,10 +28,25 @@ class Enclosure < ApplicationRecord
   def grid_areas_match_composants
     return unless grid?
 
-    text_set = grid_areas.split.to_set
-    composants_set = composants.filter_map { |c| c.name.presence }.to_set
+    # A run of dots is an empty cell in CSS grid-template-areas, not a composant
+    text_set = grid_areas.to_s.split.grep_v(/\A\.+\z/).to_set
+    # Composants removed in the same form no longer need a place on the grid
+    composants_set = composants.reject(&:marked_for_destruction?).filter_map { |c| c.name.presence }.to_set
 
-    errors.add(:grid_areas, :missing_composants) unless (composants_set - text_set).empty?
-    errors.add(:grid_areas, :unknown_composants) unless (text_set - composants_set).empty?
+    add_grid_areas_error(:missing_composants, composants_set - text_set)
+    add_grid_areas_error(:unknown_composants, text_set - composants_set)
+  end
+
+  def add_grid_areas_error(type, names)
+    return if names.empty?
+
+    errors.add(:grid_areas, type, names: names.to_a.join(", "), count: names.size, position: position_label)
+  end
+
+  # New enclosures get their position from acts_as_list after validation
+  def position_label
+    return position if position
+
+    modele.enclosures.target.index(self)&.succ if modele
   end
 end
