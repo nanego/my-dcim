@@ -78,7 +78,11 @@ class PowerDistributionUnit < ApplicationRecord
   private
 
   def type_cannot_change_if_connections_present
-    return unless connections.present? && will_save_change_to_type?
+    has_sockets_connections = Connection.where(port: sockets_ports).any?
+    has_cards_connections = Connection.where(port: cards_ports).any?
+    has_connections = has_sockets_connections || has_cards_connections
+
+    return unless has_connections && will_save_change_to_type?
 
     errors.add(:type, :cannot_change_if_connections_present)
   end
