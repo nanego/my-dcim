@@ -75,16 +75,19 @@ class PowerDistributionUnit < ApplicationRecord
     circuits.size / phases_count
   end
 
+  def connection?
+    has_sockets_connections = Connection.where(port: sockets_ports).any?
+    has_cards_connections = Connection.where(port: cards_ports).any?
+    has_sockets_connections || has_cards_connections
+  end
+
   private
 
   def type_cannot_change_if_connections_present
-    has_sockets_connections = Connection.where(port: sockets_ports).any?
-    has_cards_connections = Connection.where(port: cards_ports).any?
-    has_connections = has_sockets_connections || has_cards_connections
+    return if new_record?
+    return unless will_save_change_to_type_id?
 
-    return unless has_connections && will_save_change_to_type?
-
-    errors.add(:type, :cannot_change_if_connections_present)
+    errors.add(:type, :cannot_change_if_connections_present) if connection?
   end
 
   def slug_candidates

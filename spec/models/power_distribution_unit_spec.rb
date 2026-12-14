@@ -121,6 +121,56 @@ RSpec.describe PowerDistributionUnit do
     end
   end
 
+  describe "connections?" do
+    let(:power_distribution_unit) do
+      described_class.create!(
+        **power_distribution_units(:one).attributes,
+        id: nil,
+        name: "uniq name",
+        serial_number: "999",
+      )
+    end
+  end
+
+  describe "#type_cannot_change_if_connections_present" do
+    let(:power_distribution_unit) do
+      described_class.create!(
+        **power_distribution_units(:one).attributes,
+        id: nil,
+        name: "uniq name",
+        serial_number: "999",
+      )
+    end
+
+    before do
+      power_distribution_unit.type = power_distribution_unit_types(:two)
+    end
+
+    context "when connection exists on socket" do
+      before do
+        block = power_distribution_unit_blocks(:one)
+        block.record = power_distribution_unit
+        block.save!
+      end
+
+      it { expect(power_distribution_unit.errors.where(:type, :cannot_change_if_connections_present).count).to eq(1) }
+    end
+
+    context "when connection exists on cards" do
+      before do
+        card = power_distribution_unit_cards(:one)
+        card.record = power_distribution_unit
+        card.save!
+      end
+
+      it { expect(power_distribution_unit.errors.where(:type, :cannot_change_if_connections_present).count).to eq(1) }
+    end
+
+    context "when no connection exists" do
+      it { expect(power_distribution_unit.errors.where(:type, :cannot_change_if_connections_present).count).to eq(0) }
+    end
+  end
+
   describe "#build_associations_from_type" do
     let!(:power_distribution_unit) do
       described_class.create!(
