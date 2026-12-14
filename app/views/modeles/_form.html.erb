@@ -123,19 +123,25 @@
 
             <div data-nested-form-target="target"></div>
           </div>
+
+          <div class="card border-dashed border-success-subtle mt-3">
+            <div class="card-body bg-body-tertiary bg-opacity-50">
+              <div class="d-flex justify-content-center p-3">
+                <button type="button"
+                        class="btn stretched-link link-success"
+                        data-action="nested-form#add">
+                  <span class="bi bi-plus-lg" aria-hidden="true"></span>
+                  <span><%= t(".add_enclosure") %></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
           <div class="modal fade" tabindex="-1" id="previewModal">
             <div class="modal-dialog modal-dialog-centered">
               <div class="modal-content" id="ts_modele_form_preview"></div>
             </div>
           </div>
-
-          <% card.with_footer do %>
-            <span class="mx-auto">
-              <button type="button" class="btn btn-outline-success btn-sm" data-action="nested-form#add">
-                <span class="bi bi-plus-lg" aria-hidden="true"></span> <%= t(".add_enclosure") %>
-              </button>
-            </span>
-          <% end %>
         <% end %>
       </fieldset>
     </div>

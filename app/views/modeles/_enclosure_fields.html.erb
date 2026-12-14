@@ -8,7 +8,7 @@
       <span>
         <%= f.hidden_field :_destroy %>
 
-        <button type="button" data-action="nested-form#remove" class="btn btn-danger btn-sm ms-4">
+        <button type="button" data-action="nested-form#remove" class="btn btn-sm btn-outline-danger border-0">
           <span class="bi bi-trash" title="<%= t("action.delete") %>"></span>
         </button>
       </span>
@@ -59,7 +59,7 @@
                 <span class="d-flex align-items-center gap-2 small">
                   <span class="text-body-secondary"><%= t(".grid_editor.tool") %></span>
                   <span class="grid-editor-tool" data-grid-editor-target="tool"></span>
-                  <button type="button" class="btn btn-sm grid-editor-icon grid-editor-clear"
+                  <button type="button" class="btn btn-sm border-0 text-body-secondary grid-editor-icon"
                           data-grid-editor-target="clear"
                           data-action="grid-editor#clearTool"
                           aria-label="<%= t(".grid_editor.clear_selection") %>"
@@ -69,12 +69,12 @@
                   </button>
                 </span>
                 <span class="d-flex gap-2">
-                  <button type="button" class="btn btn-sm grid-editor-undo"
+                  <button type="button" class="btn btn-sm btn-outline-secondary"
                           data-grid-editor-target="undo"
                           data-action="grid-editor#undo">
                     <span class="bi bi-arrow-counterclockwise" aria-hidden="true"></span> <%= t(".grid_editor.undo") %>
                   </button>
-                  <button type="button" class="btn btn-sm btn-outline-danger grid-editor-eraser"
+                  <button type="button" class="btn btn-sm btn-outline-secondary"
                           aria-pressed="false"
                           data-grid-editor-target="eraser"
                           data-action="grid-editor#toggleEraser">
@@ -88,9 +88,9 @@
                    data-grid-editor-target="board"
                    data-action="pointerdown->grid-editor#pointerDown pointermove->grid-editor#pointerMove pointerup->grid-editor#pointerUp pointercancel->grid-editor#pointerCancel"></div>
 
-              <div class="grid-editor-chooser mt-2" data-grid-editor-target="chooser" hidden></div>
-              <div class="grid-editor-message mt-2" role="status" data-grid-editor-target="message" hidden></div>
-              <ul class="grid-editor-checks mt-2" data-grid-editor-target="checks"></ul>
+              <div class="card bg-body-tertiary grid-editor-chooser mt-2" data-grid-editor-target="chooser" hidden></div>
+              <div class="form-text mt-2" role="status" data-grid-editor-target="message" hidden></div>
+              <ul class="list-unstyled small mt-2 mb-2" data-grid-editor-target="checks"></ul>
             </div>
 
             <div class="alert alert-warning py-2 small" role="alert" data-grid-editor-target="invalid" hidden></div>
@@ -109,22 +109,25 @@
             </details>
           </div>
 
-          <ul class="list-group bg-body-tertiary enclosure-slots" data-enclosure-fields-target="container">
+          <ul class="list-group nested-form-list enclosure-slots" data-enclosure-fields-target="container">
             <%# Sorted in memory: after a failed save, unsaved composants must still be shown, in their order %>
             <% composants = f.object.composants.sort_by.with_index { |c, i| [c.position || Float::INFINITY, i] } %>
             <%= f.fields_for :composants, composants do |composant_fields| %>
               <%= render partial: "composant_fields", locals: { f: composant_fields } %>
             <% end %>
 
-            <li class="list-group-item bg-transparent" data-nested-form-target="target"></li>
+            <li class="list-group-item bg-body-tertiary" data-nested-form-target="target"></li>
+
+            <li class="list-group-item bg-body-tertiary bg-opacity-50 border-dashed border-success-subtle d-flex p-2">
+              <button type="button"
+                      class="btn btn-sm stretched-link link-success mx-auto my-3"
+                      data-action="nested-form#add">
+                <span class="bi bi-plus-lg" aria-hidden="true"></span>
+                <span><%= t(".add_slot") %></span>
+              </button>
+            </li>
           </ul>
         </div>
-      </div>
-      <div class="card-footer d-flex">
-        <button type="button" class="btn btn-outline-success btn-sm mx-auto" data-action="nested-form#add">
-          <span class="bi bi-plus-lg" aria-hidden="true"></span>
-          <span><%= t(".add_slot") %></span>
-        </button>
       </div>
     </div>
   </div>

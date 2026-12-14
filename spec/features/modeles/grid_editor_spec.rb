@@ -45,6 +45,65 @@ RSpec.describe "Modeles::GridEditor", :js do
     expect(enclosure.composants.pluck(:name)).to contain_exactly("SL5", "SL6")
   end
 
+  it "flags only the slots that are not placed yet", :aggregate_failures do
+    within(grid_card) do
+      expect(page).to have_no_css(".grid-editor-status")
+
+      find("button[aria-label='#{editor_t(:add_column)}']").click
+      click_on I18n.t("modeles.enclosure_fields.add_slot", locale: user.locale)
+      all("li.composant input[type='text']").last.fill_in(with: "SL6")
+      expect(page).to have_css(".grid-editor-status", text: editor_t(:unplaced), count: 1)
+
+      all(".grid-editor-swatch").last.click
+      find(".grid-editor-cell[data-r='0'][data-c='1']").click
+      expect(page).to have_no_css(".grid-editor-status")
+    end
+  end
+
+  it "does not flag slots outside of the grid display", :aggregate_failures do
+    within(grid_card) do
+      click_on I18n.t("modeles.enclosure_fields.add_slot", locale: user.locale)
+      expect(page).to have_css(".grid-editor-status", count: 1)
+
+      find("label", text: Enclosure.human_attribute_name("display.vertical", locale: user.locale)).click
+    end
+
+    expect(page).to have_no_css(".grid-editor-status")
+  end
+
+  it "shows the eraser as active while it is selected", :aggregate_failures do
+    within(grid_card) do
+      click_on editor_t(:eraser)
+      expect(page).to have_css("button.active[aria-pressed='true']", text: editor_t(:eraser))
+
+      click_on editor_t(:eraser)
+      expect(page).to have_css("button[aria-pressed='false']:not(.active)", text: editor_t(:eraser))
+    end
+  end
+
+  it "erases a placed slot and keeps the eraser selected", :aggregate_failures do
+    within(grid_card) do
+      click_on editor_t(:eraser)
+      find(".grid-editor-cell[data-r='0'][data-c='0']").click
+
+      expect(page).to have_no_css(".grid-editor-area")
+      expect(page).to have_css("button.active[aria-pressed='true']", text: editor_t(:eraser))
+      expect(page).to have_no_css(".grid-editor-chooser")
+    end
+  end
+
+  it "leaves the eraser and offers to place a slot when clicking an empty cell", :aggregate_failures do
+    within(grid_card) do
+      find("button[aria-label='#{editor_t(:add_column)}']").click
+      click_on editor_t(:eraser)
+      find(".grid-editor-cell[data-r='0'][data-c='1']").click
+
+      expect(page).to have_css(".grid-editor-chooser", text: editor_t(:choose_slot, size: "1 × 1"))
+      expect(page).to have_css("button[aria-pressed='false']:not(.active)", text: editor_t(:eraser))
+      expect(page).to have_css(".grid-editor-area", text: "SL5")
+    end
+  end
+
   describe "creating a slot from a drawn area" do
     def update_modele
       click_on I18n.t("helpers.submit.update", model: Modele.model_name.human(locale: user.locale), locale: user.locale)

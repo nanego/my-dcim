@@ -10,6 +10,7 @@ export default class SortableController extends Controller {
   connect() {
     this.sortable = Sortable.create(this.containerTarget, {
       animation: 150,
+      draggable: ">[data-sortable-item]",
       onEnd: this.reorder.bind(this),
       handle: this.handleSelectorValue,
     })

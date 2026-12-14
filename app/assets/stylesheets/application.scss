@@ -574,10 +574,6 @@ body {
     .block-fields {
      	ul {
     		li {
-     			.input-group-text {
-        		cursor: move;
-     			}
-
           &:nth-last-of-type(2) {
             border-bottom-left-radius: var(--bs-border-radius);
             border-bottom-right-radius: var(--bs-border-radius);
@@ -1034,6 +1030,13 @@ body {
 
     .list-group-item:not(:first-child) {
       border-top-width: 0;
+    }
+
+    /* Sorting or removing items can leave hidden elements before the first visible one */
+    :nth-child(1 of .list-group-item:not(:empty, .d-none)) {
+      border-top-width: var(--bs-list-group-border-width);
+      border-top-right-radius: inherit;
+      border-top-left-radius: inherit;
     }
 
     .list-group-item {

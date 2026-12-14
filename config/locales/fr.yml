@@ -405,7 +405,6 @@ fr:
         add_column: Ajouter une colonne
         add_row: Ajouter une ligne
         pick_slot: Choisir %{name} pour tracer sa zone
-        placed: placé
         unplaced: à placer
         choose_slot: "Placer dans la zone tracée (%{size}) :"
         or: ou

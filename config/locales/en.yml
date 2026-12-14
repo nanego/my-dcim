@@ -397,7 +397,6 @@ en:
         add_column: Add a column
         add_row: Add a row
         pick_slot: Choose %{name} to draw its area
-        placed: placed
         unplaced: to place
         choose_slot: "Place in the drawn area (%{size}):"
         or: or

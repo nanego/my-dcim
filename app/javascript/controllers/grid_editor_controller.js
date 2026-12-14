@@ -10,6 +10,11 @@ const ORPHAN = "orphan:"
 const MAX_ROWS = 10
 const MAX_COLS = 12
 const HISTORY_SIZE = 50
+const CHECK_ICONS = {
+  ok: "bi-check-circle text-success",
+  ko: "bi-exclamation-triangle text-danger",
+  info: "bi-info-circle text-body-secondary",
+}
 
 export default class extends Controller {
   static targets = ["input", "editor", "invalid", "advanced", "board", "tool", "clear", "hint",
@@ -183,6 +188,10 @@ export default class extends Controller {
     if (!list.length) return true
     const b = this.bbox(list)
     return list.length === (b.r2 - b.r1 + 1) * (b.c2 - b.c1 + 1)
+  }
+
+  isEmpty(rect) {
+    return this.cells.slice(rect.r1, rect.r2 + 1).every((row) => row.slice(rect.c1, rect.c2 + 1).every((v) => !v))
   }
 
   get rows() { return this.cells.length }
@@ -415,6 +424,8 @@ export default class extends Controller {
     if (!this.drag) return
     const rect = this.rectOf(this.drag)
     this.drag = null
+    // Nothing to erase there: the user most likely wants to place a slot instead
+    if (this.tool === "eraser" && this.isEmpty(rect)) this.tool = null
     const slot = this.tool && this.tool !== "eraser" ? this.slot(this.tool) : null
 
     if (this.tool === "eraser") this.erase(rect)
@@ -451,6 +462,10 @@ export default class extends Controller {
     return node
   }
 
+  icon(classes) {
+    return this.el("span", { className: `bi ${classes}`, "aria-hidden": "true" })
+  }
+
   render() {
     if (this.tool && this.tool !== "eraser" && !this.slot(this.tool)?.name) this.tool = null
 
@@ -465,7 +480,7 @@ export default class extends Controller {
     this.renderBoard()
     this.renderChooser()
     this.messageTarget.hidden = !this.message
-    this.messageTarget.textContent = this.message || ""
+    this.messageTarget.replaceChildren(...(this.message ? [this.icon("bi-info-circle me-1"), this.message] : []))
     this.renderChecks()
   }
 
@@ -482,11 +497,7 @@ export default class extends Controller {
         swatch.setAttribute("aria-label", this.t("pick_slot", { name: s.name || "?" }))
         swatch.title = swatch.getAttribute("aria-label")
       }
-      if (status) {
-        const isPlaced = placed.has(s.key)
-        status.textContent = this.t(isPlaced ? "placed" : "unplaced")
-        status.classList.toggle("is-placed", isPlaced)
-      }
+      if (status) status.hidden = !!this.error || placed.has(s.key)
     })
   }
 
@@ -497,6 +508,7 @@ export default class extends Controller {
     this.toolTarget.dataset.tool = this.tool === "eraser" ? "eraser" : slot ? "slot" : "none"
     this.clearTarget.hidden = !this.tool
     this.eraserTarget.setAttribute("aria-pressed", this.tool === "eraser")
+    this.eraserTarget.classList.toggle("active", this.tool === "eraser")
     this.undoTarget.disabled = this.history.length === 0
 
     // A hint only explains the active tool
@@ -510,13 +522,13 @@ export default class extends Controller {
   iconButton(action, index, label, symbol, disabled) {
     const button = this.el("button", {
       type: "button",
-      className: "btn btn-sm btn-outline-secondary grid-editor-icon",
+      className: "btn btn-sm border-0 text-body-secondary grid-editor-icon",
       "data-action": `grid-editor#${action}`,
       "data-grid-editor-index-param": index,
       "aria-label": label,
       title: label,
     })
-    button.append(this.el("span", { className: `bi ${symbol}`, "aria-hidden": "true" }))
+    button.append(this.icon(symbol))
     button.disabled = disabled
     return button
   }
@@ -541,7 +553,7 @@ export default class extends Controller {
       board.append(head)
     }
     const addColumn = this.iconButton("insertColumn", C, this.t("add_column"), "bi-plus-lg", C >= MAX_COLS)
-    addColumn.className = "btn btn-sm btn-outline-success grid-editor-add"
+    addColumn.className = "btn btn-sm border-dashed border-success-subtle link-success grid-editor-add"
     // Spans the cell rows, like the add-row button spans the cell columns
     addColumn.style.setProperty("grid-row", `2 / ${R + 2}`)
     addColumn.style.setProperty("grid-column", `${C + 2}`)
@@ -569,12 +581,12 @@ export default class extends Controller {
 
     const addRow = this.el("button", {
       type: "button",
-      className: "btn btn-sm btn-outline-success grid-editor-add",
+      className: "btn btn-sm border-dashed border-success-subtle link-success grid-editor-add",
       "data-action": "grid-editor#insertRow",
       "data-grid-editor-index-param": R,
       style: { "grid-row": `${R + 2}`, "grid-column": `2 / ${C + 2}` },
     })
-    addRow.append(this.el("span", { className: "bi bi-plus-lg me-1", "aria-hidden": "true" }), this.t("add_row"))
+    addRow.append(this.icon("bi-plus-lg me-1"), this.t("add_row"))
     addRow.disabled = R >= MAX_ROWS
     board.append(addRow)
 
@@ -618,15 +630,17 @@ export default class extends Controller {
     chooser.replaceChildren()
     if (!this.pending) return
 
+    const body = this.el("div", { className: "card-body" })
+    chooser.append(body)
     const h = this.pending.r2 - this.pending.r1 + 1
     const w = this.pending.c2 - this.pending.c1 + 1
-    chooser.append(this.el("div", { className: "fw-semibold mb-2" }, this.t("choose_slot", { size: `${h} × ${w}` })))
+    body.append(this.el("div", { className: "fw-semibold mb-2" }, this.t("choose_slot", { size: `${h} × ${w}` })))
     const buttons = this.el("div", { className: "d-flex flex-wrap gap-2" })
     const named = this.slots.filter((s) => s.name)
     named.forEach((s) => {
       const button = this.el("button", {
         type: "button",
-        className: "btn btn-sm grid-editor-choice font-monospace",
+        className: "btn btn-sm grid-editor-choice",
         "data-action": "grid-editor#assign",
         "data-grid-editor-key-param": s.key,
         style: { "--slot-color": s.color },
@@ -637,7 +651,7 @@ export default class extends Controller {
     const create = this.el("div", { className: `d-flex align-items-center gap-2${named.length ? " ms-2" : ""}` })
     const input = this.el("input", {
       type: "text",
-      className: "form-control form-control-sm font-monospace grid-editor-new-slot",
+      className: "form-control form-control-sm grid-editor-new-slot",
       placeholder: this.t("new_slot"),
       "aria-label": this.t("new_slot"),
       "data-action": "input->grid-editor#pendingNameChanged keydown.enter->grid-editor#createSlot",
@@ -649,7 +663,7 @@ export default class extends Controller {
       className: "btn btn-sm btn-outline-success",
       "data-action": "grid-editor#createSlot",
     })
-    createButton.append(this.el("span", { className: "bi bi-plus-lg me-1", "aria-hidden": "true" }), this.t("create_slot"))
+    createButton.append(this.icon("bi-plus-lg me-1"), this.t("create_slot"))
     // "or" only makes sense after existing slots to choose from
     if (named.length) create.append(this.el("span", { className: "text-body-secondary" }, this.t("or")))
     create.append(input, createButton)
@@ -660,9 +674,9 @@ export default class extends Controller {
       "data-action": "grid-editor#cancelPending",
     }, this.t("cancel"))
     buttons.append(create, cancel)
-    chooser.append(buttons)
+    body.append(buttons)
 
-    if (this.pendingError) chooser.append(this.el("div", { className: "invalid-feedback d-block" }, this.pendingError))
+    if (this.pendingError) body.append(this.el("div", { className: "invalid-feedback d-block" }, this.pendingError))
   }
 
   renderChecks() {
@@ -686,7 +700,9 @@ export default class extends Controller {
 
     this.checksTarget.replaceChildren(...checks.map(([ok, text]) => {
       const state = ok === true ? "ok" : ok === false ? "ko" : "info"
-      return this.el("li", { className: `grid-editor-check is-${state}` }, text)
+      const item = this.el("li", { className: `grid-editor-check is-${state}` })
+      item.append(this.icon(`${CHECK_ICONS[state]} me-2`), text)
+      return item
     }))
   }
 }

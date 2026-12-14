@@ -1,28 +1,26 @@
-<li class="nested-form-wrapper composant list-group-item d-flex align-items-center border-top-0 bg-transparent"
+<li class="nested-form-wrapper composant list-group-item bg-body-tertiary d-flex align-items-center column-gap-2"
     data-new-record="<%= f.object.new_record? %>"
     data-sortable-item>
   <%= f.hidden_field :position, data: { sortable_field: true } %>
 
-  <span class="input-group input-group-sm">
-    <% if f.object.enclosure&.persisted? %>
-      <span class="input-group-text ui-sortable-handle">
-        <span class="handle bi bi-list"></span>
-      </span>
-    <% end %>
+  <% if f.object.enclosure&.persisted? %>
+    <span class="bi bi-list ui-sortable-handle text-body-tertiary"></span>
+  <% end %>
 
-    <button type="button"
-            class="btn grid-only grid-editor-swatch"
-            aria-pressed="false"
-            aria-label="<%= t("modeles.enclosure_fields.grid_editor.pick_slot", name: f.object.name) %>"
-            data-action="grid-editor#pick"></button>
+  <button type="button"
+          class="btn btn-sm grid-only grid-editor-swatch"
+          aria-pressed="false"
+          aria-label="<%= t("modeles.enclosure_fields.grid_editor.pick_slot", name: f.object.name) %>"
+          data-action="grid-editor#pick"></button>
 
-    <%= f.text_field :name, { class: "form-control", placeholder: true } %>
+  <%= f.text_field :name, { class: "form-control form-control-sm", placeholder: true } %>
 
-    <span class="input-group-text grid-only grid-editor-status"></span>
-
-    <%= f.hidden_field :_destroy %>
-    <button type="button" data-action="nested-form#remove" class="btn btn-danger" id="input-group-delete-btn">
-      <span class="bi bi-trash" title="<%= t("action.delete") %>"></span>
-    </button>
+  <span class="badge text-warning-emphasis bg-warning-subtle border border-warning-subtle grid-only grid-editor-status" hidden>
+    <%= t("modeles.enclosure_fields.grid_editor.unplaced") %>
   </span>
+
+  <%= f.hidden_field :_destroy %>
+  <button type="button" data-action="nested-form#remove" class="btn btn-sm btn-outline-danger border-0">
+    <span class="bi bi-trash" title="<%= t("action.delete") %>"></span>
+  </button>
 </li>
