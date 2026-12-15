@@ -122,28 +122,12 @@ RSpec.describe PowerDistributionUnit do
   end
 
   describe "connections?" do
-    let(:power_distribution_unit) do
-      described_class.create!(
-        **power_distribution_units(:one).attributes,
-        id: nil,
-        name: "uniq name",
-        serial_number: "999",
-      )
-    end
-  end
+    subject(:connection?) { power_distribution_unit.connection? }
 
-  describe "#type_cannot_change_if_connections_present" do
-    let(:power_distribution_unit) do
-      described_class.create!(
-        **power_distribution_units(:one).attributes,
-        id: nil,
-        name: "uniq name",
-        serial_number: "999",
-      )
-    end
+    let(:power_distribution_unit) { power_distribution_units(:two) }
 
-    before do
-      power_distribution_unit.type = power_distribution_unit_types(:two)
+    context "when no connection exists" do
+      it { expect(connection?).to be(false) }
     end
 
     context "when connection exists on socket" do
@@ -153,7 +137,7 @@ RSpec.describe PowerDistributionUnit do
         block.save!
       end
 
-      it { expect(power_distribution_unit.errors.where(:type, :cannot_change_if_connections_present).count).to eq(1) }
+      it { expect(connection?).to be(true) }
     end
 
     context "when connection exists on cards" do
@@ -163,11 +147,28 @@ RSpec.describe PowerDistributionUnit do
         card.save!
       end
 
-      it { expect(power_distribution_unit.errors.where(:type, :cannot_change_if_connections_present).count).to eq(1) }
+      it { expect(connection?).to be(true) }
+    end
+  end
+
+  describe "#type_cannot_change_if_connections_present" do
+    subject(:errors) { power_distribution_unit.errors }
+
+    before do
+      power_distribution_unit.type = power_distribution_unit_types(:two)
+      power_distribution_unit.valid?
     end
 
-    context "when no connection exists" do
-      it { expect(power_distribution_unit.errors.where(:type, :cannot_change_if_connections_present).count).to eq(0) }
+    context "when connections exists" do
+      let(:power_distribution_unit) { power_distribution_units(:one) }
+
+      it { expect(errors.where(:type, :cannot_change_if_connections_present).count).to eq(1) }
+    end
+
+    context "when connections deosn't exists" do
+      let(:power_distribution_unit) { power_distribution_units(:two) }
+
+      it { expect(errors.where(:type, :cannot_change_if_connections_present).count).to eq(0) }
     end
   end
 

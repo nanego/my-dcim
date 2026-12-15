@@ -76,9 +76,7 @@ class PowerDistributionUnit < ApplicationRecord
   end
 
   def connection?
-    has_sockets_connections = Connection.where(port: sockets_ports).any?
-    has_cards_connections = Connection.where(port: cards_ports).any?
-    has_sockets_connections || has_cards_connections
+    Connection.where(port: sockets_ports).any? || Connection.where(port: cards_ports).any?
   end
 
   private
