@@ -19,8 +19,8 @@ class PowerDistributionUnit
     def deep_dup
       copy = dup
 
-      copy.tap do |circuit|
-        circuit.sockets = sockets.map(&:dup)
+      copy.tap do |block|
+        block.sockets = sockets.map(&:dup)
       end
     end
   end
