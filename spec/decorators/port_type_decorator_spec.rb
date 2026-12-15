@@ -21,6 +21,7 @@ RSpec.describe PortTypeDecorator, type: :decorator do
       SC: "portFC",
       RJ: "portRJ",
       XRJ: "portRJ",
+      RJ12: "portRJ12",
       C13: "portC13",
       C14: "portC13",
       C19: "portC19",

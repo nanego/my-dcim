@@ -79,7 +79,7 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
           html_content = link_to_port(
             position, port_data, type, card, port_id, (position - 1 + card.first_port_position).to_s.rjust(2, "0"),
           )
-          if %w[RJ XRJ].include?(type.to_s) && (2..10).cover?(card_type.port_quantity)
+          if %w[RJ XRJ RJ12].include?(type.to_s) && (2..10).cover?(card_type.port_quantity)
             html_content += content_tag(:small,
                                         position - 1 + card.first_port_position,
                                         class: class_names("ms-1": is_vertical_card))
@@ -119,7 +119,7 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
 
       html_content = link_to_port(index + 1, port_data, port_type, card, port_id)
 
-      if %w[RJ XRJ].include?(port_type.to_s) && (2..10).cover?(port_quantity)
+      if %w[RJ XRJ RJ12].include?(port_type.to_s) && (2..10).cover?(port_quantity)
         html_content += content_tag(:small,
                                     index + 1,
                                     class: class_names("ms-1": is_vertical_card))
@@ -164,6 +164,8 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
     port_type_name = case port_type.name
                      when "RJ", "XRJ"
                        "RJ"
+                     when "RJ12"
+                       "RJ12"
                      when "FC", "SC"
                        "FC"
                      when "C13", "C14"
@@ -182,6 +184,8 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
     case port_type.name
     when "RJ", "XRJ"
       port_type_name = "RJ"
+    when "RJ12"
+      port_type_name = "RJ12"
     when "C13", "C14"
       port_type_name = "C13"
     when "C19", "C20"
@@ -206,7 +210,7 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
                       edit_port_path(id: 0, position: position, attachable_id: card.to_gid)
                     end
 
-    port_class = if %w[RJ XRJ FC C13 C19 C39].include? type
+    port_class = if %w[RJ XRJ RJ12 FC C13 C19 C39].include? type
                    type
                  else
                    "SCSI"
