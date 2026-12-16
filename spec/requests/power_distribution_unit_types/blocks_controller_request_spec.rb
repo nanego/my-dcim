@@ -34,7 +34,7 @@ RSpec.describe PowerDistributionUnitTypes::BlocksController do
         middle_blocks_attributes: [],
         bottom_blocks_attributes: [],
         cards_attributes: [
-          { name: "card1", card_type_id: 1, first_position: 1, orientation: "lr-td" },
+          { name: "card1", card_type_id: 1, first_position: 1, orientation: "lr-td", location: "top" },
         ],
       }
     end

@@ -228,6 +228,10 @@ en:
         comment: Comment
         power_line: Power line
         grafana_url: Monitoring URL
+      power_distribution_unit/card/location:
+        top: Top blocks
+        middle: Middle blocks
+        bottom: Bottom blocks
       power_distribution_unit/block/location:
         top: Top blocks
         middle: Middle blocks

@@ -54,6 +54,18 @@
         </fieldset>
 
         <fieldset class="col-12 col-sm-6 col-lg-12 col-xxl-6">
+          <%= f.label :location,
+                      PowerDistributionUnit::Card.human_attribute_name(:location),
+                      class: "form-label form-label-sm" %>
+          <%= f.select :location,
+                       PowerDistributionUnit::Card::LOCATIONS.map { |o|
+                         [PowerDistributionUnit::Card.human_attribute_name("location.#{o}"), o]
+                       },
+                       {},
+                       { class: "form-select form-select-sm" } %>
+        </fieldset>
+
+        <fieldset class="col-12 col-sm-6 col-lg-12 col-xxl-6">
           <%= f.label :first_position, class: "form-label form-label-sm" %>
           <%= f.select :first_position, [0, 1], {}, class: "form-select form-select-sm" %>
         </fieldset>

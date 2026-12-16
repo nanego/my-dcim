@@ -2,7 +2,11 @@
 
 class PowerDistributionUnit
   class Card < CardAbstract
+    LOCATIONS = %w[top middle bottom].freeze
+
     belongs_to :record, polymorphic: true
+
+    enum :location, LOCATIONS.index_by(&:itself), suffix: true
 
     def to_s
       "#{model_name.human} #{record} / #{card_type}"
