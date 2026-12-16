@@ -9,7 +9,7 @@ class PortTypeDecorator < ApplicationDecorator
     case name
     when "RJ", "XRJ"
       "portRJ"
-    when "RJ12",
+    when "RJ12"
       "portRJ12"
     when "FC", "SC"
       "portFC"
