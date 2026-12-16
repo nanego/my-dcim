@@ -310,6 +310,15 @@ en:
       memories_total: RAM total
       cpus: CPUs
 
+  helpers:
+    placeholder:
+      composant:
+        name: Name
+    submit:
+      create: Create
+      update: Update
+      submit: Submit
+
   managers:
     destroy:
       title: Delete the manager
@@ -583,6 +592,7 @@ en:
           updated: PDU composition have been updated.
 
   power_distribution_unit_types:
+    add_new: Create a PDU type
     index:
       new_power_distribution_unit_type: New PDU type
     new:

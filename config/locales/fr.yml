@@ -1084,6 +1084,7 @@ fr:
         destroyed: L'utilisateur a bien été retiré de cette permission.
 
   power_distribution_unit_types:
+    add_new: Ajouter un modèle de PDU
     index:
       new_power_distribution_unit_type: Nouveau modèle de PDU
     new:
