@@ -14,7 +14,7 @@ module Servers
     private
 
     def set_server
-      authorize! @server = Server.no_pdus.friendly_find_by_numero_or_name(params[:server_id])
+      authorize! @server = Server.friendly_find_by_numero_or_name(params[:server_id])
     end
   end
 end

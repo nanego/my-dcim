@@ -13,7 +13,7 @@ class Frame < ApplicationRecord # rubocop:disable Metrics/ClassLength
 
   has_many :materials, -> { order("servers.position desc") }, class_name: "Server", dependent: :restrict_with_error
   has_many :servers,
-           -> { no_pdus.order("servers.position desc") },
+           -> { order("servers.position desc") },
            class_name: "Server",
            dependent: :restrict_with_error
 

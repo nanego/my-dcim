@@ -12,7 +12,7 @@
 
 <% servers_ids = servers.map(&:id) %>
 <% highlighted_servers_ids = if highlighted_servers.nil?
-                               current_user.can_access_all_domains? ? servers_ids : authorized_scope(Server.no_pdus).ids
+                               current_user.can_access_all_domains? ? servers_ids : authorized_scope(Server.all).ids
                              else
                                highlighted_servers.map(&:id)
                              end %>

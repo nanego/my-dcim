@@ -138,7 +138,7 @@
         <div>
           <fieldset class="form-floating">
             <%= f.collection_select(:modele_ids,
-                                    Modele.no_pdus.sorted,
+                                    Modele.sorted,
                                     :id,
                                     :name,
                                     { prompt: true, multiple: true },

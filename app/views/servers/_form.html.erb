@@ -7,7 +7,7 @@
   <%= tag.div class: "row row-cols-1 row-cols-lg-2 row-gap-4",
               data: {
                 controller: "rack-position",
-                rack_position_heights_value: Modele.no_pdus.pluck(:id, :u).to_h.to_json,
+                rack_position_heights_value: Modele.pluck(:id, :u).to_h.to_json,
                 rack_position_hint_value: t(".rack_units_hint"),
                 rack_position_empty_hint_value: t(".rack_units_empty_hint"),
               } do %>
@@ -34,7 +34,7 @@
           <fieldset class="col-md-6 col-12">
             <%= f.label :modele_id, class: "form-label" %>
             <%= f.collection_select(:modele_id,
-                                    Modele.no_pdus.all_sorted,
+                                    Modele.all_sorted,
                                     :id,
                                     :name_with_brand,
                                     { prompt: true, include_blank: false },

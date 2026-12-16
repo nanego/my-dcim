@@ -10,7 +10,7 @@ RSpec.describe ServerPolicy, type: :policy do
   describe "relation scope" do
     subject { policy.apply_scope(target, type: :active_record_relation) }
 
-    let(:target) { Server.no_pdus }
+    let(:target) { Server.all }
 
     context "with admin" do
       let(:user) { users(:admin) }

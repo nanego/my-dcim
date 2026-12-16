@@ -2,8 +2,6 @@
 
 class ServerPolicy < ApplicationPolicy
   relation_scope do |relation|
-    relation = relation.no_pdus
-
     return relation if user.admin? || user.can_access_all_domains?
 
     relation.where(domain: user.permitted_domains)

@@ -39,7 +39,7 @@ module Bulk
     private
 
     def scoped_servers
-      authorized_scope(Server.no_pdus)
+      authorized_scope(Server.all)
     end
 
     def set_servers

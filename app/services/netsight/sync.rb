@@ -30,7 +30,7 @@ module Netsight
     private
 
     def candidate_servers
-      @candidate_servers ||= Server.no_pdus.includes(:modele).to_a
+      @candidate_servers ||= Server.includes(:modele).to_a
     end
 
     def matches
