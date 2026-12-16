@@ -645,7 +645,7 @@ fr:
         power_distribution_unit:
           attributes:
             type:
-              cannot_change_if_connections_present: ne peut pas être changé s'il y a des connections
+              cannot_change_if_connections_present: ne peut pas être changé s'il y a des connexions
 
       messages:
         contains_unpermitted_values: "contient des valeurs non autorisées : %{wrong_values}"
