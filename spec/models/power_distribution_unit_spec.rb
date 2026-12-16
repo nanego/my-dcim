@@ -122,32 +122,24 @@ RSpec.describe PowerDistributionUnit do
   end
 
   describe "connections?" do
-    subject(:connection?) { power_distribution_unit.connection? }
+    subject(:connection_present?) { power_distribution_unit.connection_present? }
 
     let(:power_distribution_unit) { power_distribution_units(:two) }
 
     context "when no connection exists" do
-      it { expect(connection?).to be(false) }
+      it { expect(connection_present?).to be(false) }
     end
 
     context "when connection exists on socket" do
-      before do
-        block = power_distribution_unit_blocks(:one)
-        block.record = power_distribution_unit
-        block.save!
-      end
+      before { power_distribution_unit_blocks(:one).update!(record: power_distribution_unit) }
 
-      it { expect(connection?).to be(true) }
+      it { expect(connection_present?).to be(true) }
     end
 
     context "when connection exists on cards" do
-      before do
-        card = power_distribution_unit_cards(:one)
-        card.record = power_distribution_unit
-        card.save!
-      end
+      before { power_distribution_unit_cards(:one).update!(record: power_distribution_unit) }
 
-      it { expect(connection?).to be(true) }
+      it { expect(connection_present?).to be(true) }
     end
   end
 
