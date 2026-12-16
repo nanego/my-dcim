@@ -1091,7 +1091,7 @@ fr:
     form:
       add_circuit: Nouveau circuit
       blocks_and_cards: Blocs, prises et cartes
-      empty_blocks_and_cards_help_html: Pour ajouter des blocs de prises et des cartes réseaux, il faut d'abord finaliser la <b>création</b> du modèle de PDU.
+      empty_blocks_and_cards_help_html: Pour ajouter des blocs de prises et des cartes réseaux, il faut d'abord <b>finaliser la création</b> du modèle de PDU.
       confirm_leaving: "En quittant ce formulaire vous perdrez tous changements non sauvegardés. \n\nConfirmez-vous vouloir changer de page ?"
     create:
       flashes:

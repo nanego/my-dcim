@@ -2,6 +2,7 @@
 
 <li class="nested-form-wrapper list-group-item bg-body-tertiary pt-2 pb-3"
     data-new-record="<%= f.object.new_record? %>"
+    data-controller="form--socket-autofill"
     data-sortable-item>
  <%= f.hidden_field :position, data: { sortable_field: true } %>
 
@@ -21,7 +22,7 @@
         <div class="col-sm-9 col-xxl-12 flex-fill">
           <%= f.select :port_type_id,
                        PowerDistributionUnit::SocketDecorator.port_types_options_for_select,
-                       { prompt: true },
+                       { include_blank: false, prompt: false },
                        { class: "form-select form-select-sm" } %>
         </div>
       </fieldset>
@@ -31,7 +32,7 @@
         <div class="col-sm-9 col-xxl-12 flex-fill">
           <%= f.select :circuit_id,
                        PowerDistributionUnit::CircuitDecorator.options_for_select(record.circuits),
-                       { prompt: true },
+                       { include_blank: false, prompt: true },
                        { class: "form-select form-select-sm" } %>
         </div>
       </fieldset>

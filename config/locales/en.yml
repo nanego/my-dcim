@@ -590,7 +590,7 @@ en:
     form:
       add_circuit: Add a circuit
       blocks_and_cards: Blocks, sockets and cards
-      empty_blocks_and_cards_help_html: To add power outlet blocks and network cards, you must first complete PDU type <b>creation</b>.
+      empty_blocks_and_cards_help_html: To add power outlet blocks and network cards, you must first <b>complete PDU type creation</b>.
       confirm_leaving: “If you leave this form, you will lose any unsaved changes. \n\nAre you sure you want to go to another page?”
     create:
       flashes:
