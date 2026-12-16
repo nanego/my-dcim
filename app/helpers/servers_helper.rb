@@ -164,6 +164,8 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
     port_type_name = case port_type.name
                      when "RJ", "XRJ"
                        "RJ"
+                     when "RJ12"
+                       "RJ12"
                      when "FC", "SC"
                        "FC"
                      when "C13", "C14"
@@ -182,6 +184,8 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
     case port_type.name
     when "RJ", "XRJ"
       port_type_name = "RJ"
+    when "RJ12"
+      port_type_name = "RJ12"
     when "C13", "C14"
       port_type_name = "C13"
     when "C19", "C20"
@@ -206,7 +210,7 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
                       edit_port_path(id: 0, position: position, attachable_id: card.to_gid)
                     end
 
-    port_class = if %w[RJ XRJ FC C13 C19 C39].include? type
+    port_class = if %w[RJ XRJ RJ12 FC C13 C19 C39].include? type
                    type
                  else
                    "SCSI"
