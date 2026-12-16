@@ -34,7 +34,15 @@ module PowerDistributionUnitTypes
       params.expect(
         power_distribution_unit_type: [
           {
-            blocks_attributes: [[
+            top_blocks_attributes: [[
+              :id, :position, :_destroy,
+              { sockets_attributes: [%i[id position name port_type_id circuit_id _destroy]] },
+            ]],
+            middle_blocks_attributes: [[
+              :id, :position, :_destroy,
+              { sockets_attributes: [%i[id position name port_type_id circuit_id _destroy]] },
+            ]],
+            bottom_blocks_attributes: [[
               :id, :position, :_destroy,
               { sockets_attributes: [%i[id position name port_type_id circuit_id _destroy]] },
             ]],
