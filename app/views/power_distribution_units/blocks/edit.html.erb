@@ -11,14 +11,15 @@
     <%= render FormErrorsComponent.new(@power_distribution_unit) %>
 
     <div class="row row-cols-1 row-cols-lg-2 row-gap-4">
-      <% PowerDistributionUnit::Block::LOCATIONS.each do |location| %>
-        <% field_name = :"#{location}_blocks" %>
-        <div class="col d-flex flex-column row-gap-4">
+      <div class="col d-flex flex-column row-gap-4">
+        <% PowerDistributionUnit::Block::LOCATIONS.each do |location| %>
+          <% field_name = :"#{location}_blocks" %>
+
           <fieldset data-controller="nested-form">
             <%= render CardComponent.new(extra_classes: "bg-body-tertiary") do |card| %>
               <% card.with_header do %>
                 <div class="d-flex justify-content-between align-items-center">
-                  <%= location %> <%= PowerDistributionUnit::Block.model_name.human.pluralize %>
+                  <%= PowerDistributionUnit::Block.human_attribute_name("location.#{location}") %>
                 </div>
               <% end %>
 
@@ -30,7 +31,7 @@
               </template>
 
               <div class="row g-3" data-controller="sortable" data-sortable-target="container">
-                <%= f.fields_for field_name, f.object.public_send(field_name).sort_by { |b| b.position || Float::INFINITY } do |block_fields| %>
+                <%= f.fields_for(field_name, f.object.public_send(field_name).sort_by { |b| b.position || Float::INFINITY }) do |block_fields| %>
                   <%= render partial: "power_distribution_units/block_fields", locals: { f: block_fields, record: f.object } %>
                 <% end %>
 
@@ -51,8 +52,8 @@
               </div>
             <% end %>
           </fieldset>
-        </div>
-      <% end %>
+        <% end %>
+      </div>
 
       <div class="col d-flex flex-column row-gap-4">
         <%= render partial: "power_distribution_units/card_nested_fieldset", locals: { f: } %>

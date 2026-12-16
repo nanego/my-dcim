@@ -212,6 +212,49 @@ en:
         name: Name
         is_power: Power
         usage: Usage
+      power_distribution_unit:
+        type_id: PDU Type
+        frame_id: Frame
+        serial_number: Serial number
+        serial_number_short: s/n
+        side: Side
+        orientation: Orientation
+        ipmi_url: IPMI
+        comment: Comment
+        power_line: Power line
+        grafana_url: Monitoring URL
+      power_distribution_unit/block/location:
+        top: Top blocks
+        middle: Middle blocks
+        bottom: Bottom blocks
+      power_distribution_unit/card:
+        first_position: First port position
+        card_type_id: Card type
+      power_distribution_unit/card/orientation:
+        lr-td: Left to right, top to bottom
+        rl-td: Right to Left, top to bottom
+        dt-lr: Bottom to top, left to right
+        td-lr: Top to bottom, left to right
+      power_distribution_unit/circuit:
+        phase: Phase
+        max_current: Max current (A)
+      power_distribution_unit/circuit/color:
+        orange: Orange
+        green: Green
+        blue: Blue
+        light_orange: Light orange
+        light_green: Light green
+        light_blue: Light blue
+      power_distribution_unit/orientation:
+        asc: Ascendant
+        desc: Descendant
+      power_distribution_unit/side:
+        left: Left
+        right: Right
+      power_distribution_unit/socket:
+        port_type: Port type
+        port_type_id: Port type
+        circuit_id: Circuit
       power_distribution_unit_type:
         current_type: Current type
         documentation_url: Documentation
@@ -231,45 +274,6 @@ en:
       power_distribution_unit_type/current_type:
         single_phase: Single-phase
         three_phase: Three-phase
-      power_distribution_unit:
-        type_id: PDU Type
-        frame_id: Frame
-        serial_number: Serial number
-        serial_number_short: s/n
-        side: Side
-        orientation: Orientation
-        ipmi_url: IPMI
-        comment: Comment
-        power_line: Power line
-        grafana_url: Monitoring URL
-      power_distribution_unit/side:
-        left: Left
-        right: Right
-      power_distribution_unit/orientation:
-        asc: Ascendant
-        desc: Descendant
-      power_distribution_unit/circuit:
-        phase: Phase
-        max_current: Max current (A)
-      power_distribution_unit/circuit/color:
-        orange: Orange
-        green: Green
-        blue: Blue
-        light_orange: Light orange
-        light_green: Light green
-        light_blue: Light blue
-      power_distribution_unit/socket:
-        port_type: Port type
-        port_type_id: Port type
-        circuit_id: Circuit
-      power_distribution_unit/card:
-        first_position: First port position
-        card_type_id: Card type
-      power_distribution_unit/card/orientation:
-        lr-td: Left to right, top to bottom
-        rl-td: Right to Left, top to bottom
-        dt-lr: Bottom to top, left to right
-        td-lr: Top to bottom, left to right
       room:
         access_control: Access control
         name: Name

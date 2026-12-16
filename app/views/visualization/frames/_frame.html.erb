@@ -62,7 +62,7 @@
               <% u_disponibles -= 1 %>
             <% end %>
 
-            <% bgModeleColor = define_background_color(server: server, mode: params["bg"]) %>
+            <% bg_modele_color = define_background_color(server: server, mode: params["bg"]) %>
             <% u_server = server.modele.try(:u).to_i.positive? ? server.modele.u : 1 %>
             <% data = {
                  u: u_server,
@@ -73,7 +73,7 @@
               <%= content_tag_for :li, server,
                                   class: class_names("list-group-item truncate server_back #{server.modele.try(:category).try(:name).try(:parameterize)}",
                                                      relegated: highlighted_servers_ids.exclude?(server.id) || (params[:bg] == "wiring" && action_name == "print"),
-                                                     colorized_background: bgModeleColor.present?),
+                                                     colorized_background: bg_modele_color.present?),
                                   style: "min-height: #{settings[:min_height] * (server.modele.try(:u).to_i.positive? ? server.modele.u : 1)}px;padding: 3px 3px 3px 20px;",
                                   data: data do %>
                 <% u_server.times do |i| %>
@@ -91,8 +91,8 @@
               <%= content_tag_for :li, server,
                                   class: class_names("list-group-item truncate #{server.modele.try(:category).try(:name).try(:parameterize)}",
                                                      relegated: highlighted_servers_ids.exclude?(server.id) || (params[:bg] == "wiring" && action_name == "print"),
-                                                     colorized_background: bgModeleColor.present?),
-                                  style: "min-height: #{(settings[:min_height] * u_server) - (u_server - 1)}px;background-color:#{bgModeleColor} !important;",
+                                                     colorized_background: bg_modele_color.present?),
+                                  style: "min-height: #{(settings[:min_height] * u_server) - (u_server - 1)}px;background-color:#{bg_modele_color} !important;",
                                   data: data do %>
                 <% u_server.times do |i| %>
                   <%= render partial: "servers/draw_u_scale_unit", locals: { i: i, u_disponibles: u_disponibles, u_server: u_server, clickable_lines: clickable_lines } %>
@@ -128,7 +128,7 @@
                           class: "text-body fw-medium" %>
             </span>
           <% end %>
-          <div id="pdu-vizualisation-<%= power_distribution_unit.id %>" class="pdu mt-1">
+          <div id="pdu-vizualisation-<%= power_distribution_unit.id %>" class="pdu h-100 mt-1">
             <%= render partial: "power_distribution_units/visualization",
                        locals: { power_distribution_unit: } %>
           </div>
@@ -148,7 +148,7 @@
                           class: "text-body fw-medium" %>
             </span>
           <% end %>
-          <div id="pdu-vizualisation-<%= power_distribution_unit.id %>" class="pdu mt-1">
+          <div id="pdu-vizualisation-<%= power_distribution_unit.id %>" class="pdu h-100 mt-1">
             <%= render partial: "power_distribution_units/visualization",
                        locals: { power_distribution_unit: } %>
           </div>

@@ -1,15 +1,22 @@
 <%# locals: (power_distribution_unit:, selected_port: nil) -%>
 
-<div class="d-flex pdu-preview mx-auto">
-  <span class="d-flex align-items-center mx-auto flex-column gap-2">
-    <table class="slots mx-auto" style="--color: <%= power_distribution_unit.decorated.try(:color_value) %>;">
-      <tbody>
-        <% power_distribution_unit.blocks.each do |block| %>
-          <tr><td><%= sockets_by_block(block:, selected_port:) %></td></tr>
+<div class="d-flex pdu-preview mx-auto h-100"
+     style="--pdu-color: <%= power_distribution_unit.decorated.try(:color_value) %>;">
+  <div class="d-flex align-items-center mx-auto flex-column gap-2 h-100">
+    <div class="slots d-flex justify-content-between flex-column mx-auto border h-100">
+      <div class="blocks">
+        <% power_distribution_unit.top_blocks.each do |block| %>
+          <%= sockets_by_block(block:, selected_port:) %>
+        <% end %>
+      </div>
+
+      <div class="blocks border-top">
+        <% power_distribution_unit.middle_blocks.each do |block| %>
+          <%= sockets_by_block(block:, selected_port:) %>
         <% end %>
 
-        <% if cards = power_distribution_unit.cards.presence %>
-          <tr><td>
+        <div class="block border-bottom d-flex p-2">
+          <% if cards = power_distribution_unit.cards.presence %>
             <% cards.each do |card| %>
               <% if card.card_type && card.card_type.columns && card.card_type.rows %>
                 <%= ports_by_card_with_presentation(card: card, twin_card_used_ports: nil, selected_port:) %>
@@ -22,9 +29,15 @@
                                   twin_card_used_ports: nil) %>
               <% end %>
             <% end %>
-          </td></tr>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="blocks border-top">
+        <% power_distribution_unit.bottom_blocks.each do |block| %>
+          <%= sockets_by_block(block:, selected_port:) %>
         <% end %>
-      </tbody>
-    </table>
-  </span>
+      </div>
+    </div>
+  </div>
 </div>

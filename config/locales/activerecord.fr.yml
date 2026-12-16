@@ -544,6 +544,10 @@ fr:
         comment: Commentaire
         power_line: Voie
         grafana_url: URL supervision
+      power_distribution_unit/block/location:
+        top: Blocs du haut
+        middle: Blocs du centre
+        bottom: Blocs du bas
       power_distribution_unit/side:
         left: Gauche
         right: Droite

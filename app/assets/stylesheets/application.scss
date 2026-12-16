@@ -107,9 +107,13 @@ table.slots th {
   font-size: 12px;
 }
 
-table.slots {
-  td {
-    border-color: var(--color, black);
+.pdu {
+  .slots, .slots .blocks, .slots .block {
+    border-color: var(--pdu-color, black) !important;
+  }
+
+  .slots .blocks:last-child .block {
+    border-bottom-style: none !important;
   }
 }
 
@@ -511,6 +515,7 @@ body {
 
 body {
   min-height: 100%;
+  print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
 
@@ -775,7 +780,7 @@ body {
     }
   }
 
-  table {
+  .slots {
     a:not(.btn):not(.dropdown-item) {
       text-decoration: none;
 

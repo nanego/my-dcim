@@ -140,7 +140,7 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
   end
 
   def sockets_by_block(block:, selected_port: nil)
-    html = ""
+    html = "<div class=\"block border-bottom p-2\">"
 
     block.sockets.each do |socket|
       html_content = link_to_port(
@@ -150,10 +150,12 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
       html += content_tag(:span,
                           html_content,
                           class: class_names(
-                            "port_container d-flex justify-content-center p-1",
+                            "port_container d-flex justify-content-center px-2 py-1",
                             selected: selected_port.present? && socket.port&.id == selected_port.try(:id),
                           ))
     end
+
+    html += "</div>"
 
     html.html_safe # rubocop:disable Rails/OutputSafety
   end
