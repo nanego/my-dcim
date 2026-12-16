@@ -557,6 +557,7 @@ en:
     form:
       add_circuit: Add a circuit
       blocks_and_cards: Blocks, sockets and cards
+      type_change_hint: Changing type will result in the recreation of all blocks, circuits, pdu, and cards based on the type's configuration.
     create:
       flashes:
         created: PDU have been created.

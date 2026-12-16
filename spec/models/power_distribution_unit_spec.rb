@@ -193,11 +193,7 @@ RSpec.describe PowerDistributionUnit do
     context "when updating" do
       let(:from_type) { power_distribution_unit_types(:two) }
 
-      before do
-        power_distribution_unit.type = to_type
-        power_distribution_unit.save
-        power_distribution_unit.reload
-      end
+      before { power_distribution_unit.update!(type: to_type) }
 
       it { expect(power_distribution_unit.circuits.size).to eq(to_type.circuits.size) }
       it { expect(power_distribution_unit.circuits.first.name).to eq(to_type.circuits.first.name) }

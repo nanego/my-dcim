@@ -625,6 +625,7 @@ fr:
     form:
       add_circuit: Nouveau circuit
       blocks_and_cards: Blocs, prises et cartes
+      type_change_hint: Changer de modèle entraînera la re-création de l'ensemble des blocs, circuits, prises et cartes en se basant sur la configuration du modèle.
     create:
       flashes:
         created: Le PDU a été créé avec succès.
