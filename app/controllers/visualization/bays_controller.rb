@@ -28,7 +28,7 @@ module Visualization
     end
 
     def cables_export
-      @servers = @bay.materials.no_pdus.sorted.includes(connections: :cable)
+      @servers = @bay.materials.sorted.includes(connections: :cable)
 
       respond_to do |format|
         format.pdf do

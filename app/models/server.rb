@@ -55,8 +55,6 @@ class Server < ApplicationRecord # rubocop:disable Metrics/ClassLength
   scope :sorted_by_name, -> { order("LOWER(name) ASC") }
 
   scope :glpi_synchronizable, -> { joins(modele: :category).merge(Modele.glpi_synchronizable) }
-  scope :no_pdus, -> { joins(modele: :category).where("categories.name<>'Pdu'") }
-  scope :only_pdus, -> { joins(modele: :category).where("categories.name='Pdu'").order(:name) }
   scope :patch_panels, -> { joins(modele: :category).where("categories.name='Patch Panel'").order(:name) }
 
   def self.friendly_find_by_numero_or_name(name)
@@ -69,14 +67,6 @@ class Server < ApplicationRecord # rubocop:disable Metrics/ClassLength
 
   def should_generate_new_friendly_id?
     slug.blank? || name_changed?
-  end
-
-  def is_a_pdu?
-    modele&.is_a_pdu?
-  end
-
-  def is_not_a_pdu?
-    !is_a_pdu?
   end
 
   def ports_per_type

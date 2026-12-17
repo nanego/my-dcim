@@ -3,8 +3,7 @@
 namespace :servers do
   desc "List servers outside their frame or overlapping another server (read-only)"
   task check_rack_positions: :environment do
-    servers = Server.no_pdus
-      .where.not(position: nil)
+    servers = Server.where.not(position: nil)
       .includes(:modele, frame: { bay: { islet: :room } })
       .order(:frame_id, position: :desc)
 

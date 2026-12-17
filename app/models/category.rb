@@ -15,8 +15,4 @@ class Category < ApplicationRecord
   scope :glpi_synchronizable, -> { where.not(glpi_sync_type: :none) }
 
   delegate :to_s, to: :name
-
-  def pdu?
-    name == "Pdu"
-  end
 end
