@@ -58,9 +58,11 @@ class FramesController < ApplicationController
   def sort
     authorize!
 
-    params[:frame].each_with_index do |id, index|
-      Frame.where(id: id).update_all(position: index + 1) # rubocop:disable Rails/SkipsModelValidations
-    end if params[:frame].present?
+    if params[:frame].present?
+      params[:frame].each_with_index do |id, index|
+        Frame.where(id: id).update_all(position: index + 1) # rubocop:disable Rails/SkipsModelValidations
+      end
+    end
     head :ok
   end
 

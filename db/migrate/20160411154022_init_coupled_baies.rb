@@ -3,6 +3,8 @@
 class InitCoupledBaies < ActiveRecord::Migration[4.2]
   def up
     previous_baie = nil
+    return unless defined?(Baie)
+
     Baie.order(:salle_id, :ilot, :position).each do |baie|
       if previous_baie.present? &&
          previous_baie.has_no_coupled_frame? &&
@@ -14,7 +16,7 @@ class InitCoupledBaies < ActiveRecord::Migration[4.2]
       end
 
       previous_baie = baie
-    end if defined? Baie
+    end
   end
 
   def down

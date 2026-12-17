@@ -108,15 +108,17 @@ class ServersController < ApplicationController # rubocop:disable Metrics/ClassL
     frame = room.frames.where("islets.name = ? AND frames.name = ?", params[:islet], params[:frame]).first
     positions = params[:positions].split(",") # rubocop:disable Rails/StrongParametersExpect
 
-    params[:server].each_with_index do |id, index|
-      if positions[index].present?
-        server = scoped_servers.find_by_id(id)
-        new_params = { position: positions[index] }
-        new_params[:frame_id] = frame.id if frame.present?
+    if params[:server].present?
+      params[:server].each_with_index do |id, index|
+        if positions[index].present?
+          server = scoped_servers.find_by_id(id)
+          new_params = { position: positions[index] }
+          new_params[:frame_id] = frame.id if frame.present?
 
-        server.update(new_params)
+          server.update(new_params)
+        end
       end
-    end if params[:server].present?
+    end
     head :ok # render empty body, status only
   end
 
