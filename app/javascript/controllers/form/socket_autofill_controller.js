@@ -67,7 +67,7 @@ export default class extends Controller {
    * @returns {HTMLInputElement[]}
    */
   nameInputsOf(element) {
-    return [...element.querySelectorAll("input[type=\"text\"]")]
+    return [...element.querySelector("input[type=\"text\"][name$=\"name]\"]")]
   }
 
   /**
@@ -75,7 +75,7 @@ export default class extends Controller {
    * @returns {HTMLSelectElement} the circuit select
    */
   circuitSelect(element) {
-    return element.querySelectorAll("select")[1]
+    return element.querySelector("select[name$='port_type_id]']")
   }
 
   /**
