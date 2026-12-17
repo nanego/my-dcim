@@ -12,7 +12,10 @@ class PowerDistributionUnitType < ApplicationRecord
   has_many :middle_blocks, -> { middle_location }, as: :record, class_name: "PowerDistributionUnit::Block", dependent: :destroy, inverse_of: :record
   has_many :bottom_blocks, -> { bottom_location }, as: :record, class_name: "PowerDistributionUnit::Block", dependent: :destroy, inverse_of: :record
   has_many :sockets, class_name: "PowerDistributionUnit::Socket", through: :blocks
-  has_many :cards, as: :record, class_name: "PowerDistributionUnit::Card", dependent: :destroy
+  has_many :cards, as: :record, class_name: "PowerDistributionUnit::Card", dependent: :destroy, inverse_of: :record
+  has_many :top_cards, -> { top_location }, as: :record, class_name: "PowerDistributionUnit::Card", dependent: :destroy, inverse_of: :record
+  has_many :middle_cards, -> { middle_location }, as: :record, class_name: "PowerDistributionUnit::Card", dependent: :destroy, inverse_of: :record
+  has_many :bottom_cards, -> { bottom_location }, as: :record, class_name: "PowerDistributionUnit::Card", dependent: :destroy, inverse_of: :record
 
   enum :current_type, { three_phase: 0, single_phase: 1 }, validate: true
 

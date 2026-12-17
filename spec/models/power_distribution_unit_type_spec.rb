@@ -19,6 +19,9 @@ RSpec.describe PowerDistributionUnitType do
     it { is_expected.to have_many(:bottom_blocks).dependent(:destroy).inverse_of(:record) }
     it { is_expected.to have_many(:sockets).through(:blocks) }
     it { is_expected.to have_many(:cards).dependent(:destroy) }
+    it { is_expected.to have_many(:top_cards).dependent(:destroy).inverse_of(:record) }
+    it { is_expected.to have_many(:middle_cards).dependent(:destroy).inverse_of(:record) }
+    it { is_expected.to have_many(:bottom_cards).dependent(:destroy).inverse_of(:record) }
   end
 
   describe "validations" do

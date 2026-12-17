@@ -15,4 +15,11 @@ RSpec.describe PowerDistributionUnit::CardDecorator, type: :decorator do
         )
     end
   end
+
+  describe ".location_options_for_select" do
+    it do
+      expect(described_class.location_options_for_select)
+        .to contain_exactly(["Blocs du bas", "bottom"], ["Blocs du centre", "middle"], ["Blocs du haut", "top"])
+    end
+  end
 end

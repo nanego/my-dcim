@@ -228,6 +228,10 @@ en:
         comment: Comment
         power_line: Power line
         grafana_url: Monitoring URL
+      power_distribution_unit/card/location:
+        top: Top blocks
+        middle: Middle blocks
+        bottom: Bottom blocks
       power_distribution_unit/block/location:
         top: Top blocks
         middle: Middle blocks
@@ -235,6 +239,7 @@ en:
       power_distribution_unit/card:
         first_position: First port position
         card_type_id: Card type
+        location: Location
       power_distribution_unit/card/orientation:
         lr-td: Left to right, top to bottom
         rl-td: Right to Left, top to bottom

@@ -7,6 +7,7 @@ one:
   record_id: 1
   name: Card1
   orientation: "lr-td"
+  location: "middle"
 
 two:
   id: 2
@@ -15,3 +16,4 @@ two:
   record_id: 1
   name: Card1
   orientation: "lr-td"
+  location: "middle"
