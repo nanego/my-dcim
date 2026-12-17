@@ -11,6 +11,7 @@ RSpec.describe Manufacturer do
     it { is_expected.to have_many(:modeles) }
     it { is_expected.to have_many(:bays) }
     it { is_expected.to have_many(:servers).through(:modeles) }
+    it { is_expected.to have_many(:power_distribution_unit_types) }
   end
 
   describe "#to_s" do

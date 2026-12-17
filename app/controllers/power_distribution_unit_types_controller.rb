@@ -19,6 +19,9 @@ class PowerDistributionUnitTypesController < ApplicationController
   # GET /power_distribution_unit_types/new
   def new
     authorize! @power_distribution_unit_type = PowerDistributionUnitType.new
+    return unless params[:power_distribution_unit_type]
+
+    @power_distribution_unit_type.assign_attributes(power_distribution_unit_type_params)
   end
 
   # GET /power_distribution_unit_types/1/edit
