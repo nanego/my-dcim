@@ -3,7 +3,7 @@
 class PowerDistributionUnitType < ApplicationRecord
   has_changelog associations: { circuits: "*", sockets: "*" }
 
-  belongs_to :manufacturer
+  belongs_to :manufacturer, counter_cache: true
 
   has_many :power_distribution_units, dependent: :restrict_with_error, foreign_key: :type_id, inverse_of: :type
   has_many :circuits, -> { order(:name) }, as: :record, class_name: "PowerDistributionUnit::Circuit", dependent: :destroy, inverse_of: :record

@@ -161,6 +161,7 @@ en:
         usage_modele: Usage (model)
         usage_bay: Usage (bay)
         usage_server: Usage (I.T. equipment)
+        usage_power_distribution_unit_type: Usage (PDU type)
         usage_power_distribution_unit: Usage (PDU)
         description: Description
         documentation_url: Documentation URL
@@ -176,6 +177,10 @@ en:
           zero: 0 I.T. equipment
           one: 1 I.T. equipment
           other: "%{count} I.T. equipments"
+        power_distribution_unit_types_count:
+          zero: 0 PDU Type
+          one: 1 PDU Type
+          other: "%{count} PDU types"
         power_distribution_units_count: "%{count} PDU"
       modele:
         category_id: Category

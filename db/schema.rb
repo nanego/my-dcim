@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_173214) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_102746) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -331,6 +331,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_173214) do
     t.datetime "updated_at", precision: nil, null: false
     t.string "documentation_url"
     t.integer "modeles_count", default: 0, null: false
+    t.integer "power_distribution_unit_types_count", default: 0, null: false
   end
 
   create_table "modeles", id: :serial, force: :cascade do |t|

@@ -51,7 +51,7 @@
         PowerDistributionUnitType.model_name.human(count: 2),
         url: power_distribution_unit_types_path(manufacturer_ids: @manufacturer.id),
         frame_id: dom_id(PowerDistributionUnitType, :table),
-        new_path: (new_power_distribution_unit_type_path(type: { manufacturer_id: @manufacturer.id }) if allowed_to?(:create?, with: PowerDistributionUnitTypePolicy)),
+        new_path: (new_power_distribution_unit_type_path(power_distribution_unit_type: {manufacturer_id: @manufacturer.id }) if allowed_to?(:create?, with: PowerDistributionUnitTypePolicy)),
         new_label: t("power_distribution_unit_types.add_new"),
       ) %>
 

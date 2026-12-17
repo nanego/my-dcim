@@ -37,21 +37,32 @@
       <% end %>
     <% end %>
 
-    <% table.with_column(Manufacturer.human_attribute_name(:usage_bay)) do |manufacturer| %>
-      <%= link_to bays_path(manufacturer_ids: manufacturer) do %>
-        <%= Manufacturer.human_attribute_name(:bays_count, count: @bays_counts[manufacturer.id] || 0) %>
-      <% end %>
-    <% end %>
-
     <% table.with_column(Manufacturer.human_attribute_name(:usage_server)) do |manufacturer| %>
       <%= link_to servers_path(manufacturer_ids: manufacturer) do %>
         <%= Manufacturer.human_attribute_name(:servers_count, count: @servers_counts[manufacturer.id] || 0) %>
       <% end %>
     <% end %>
 
+    <% table.with_column(
+      Manufacturer.human_attribute_name(:usage_power_distribution_unit_type),
+                                        sort_by: :power_distribution_unit_types_count
+    ) do |manufacturer| %>
+      <%= link_to power_distribution_unit_types_path(manufacturer_ids: manufacturer) do %>
+        <%= Manufacturer.human_attribute_name(
+          :power_distribution_unit_types_count, count: manufacturer.power_distribution_unit_types_count
+        ) %>
+      <% end %>
+    <% end %>
+
     <% table.with_column(Manufacturer.human_attribute_name(:usage_power_distribution_unit)) do |manufacturer| %>
       <%= link_to power_distribution_units_path(manufacturer_ids: manufacturer) do %>
         <%= Manufacturer.human_attribute_name(:power_distribution_units_count, count: @power_distribution_units_counts[manufacturer.id] || 0) %>
+      <% end %>
+    <% end %>
+
+    <% table.with_column(Manufacturer.human_attribute_name(:usage_bay)) do |manufacturer| %>
+      <%= link_to bays_path(manufacturer_ids: manufacturer) do %>
+        <%= Manufacturer.human_attribute_name(:bays_count, count: @bays_counts[manufacturer.id] || 0) %>
       <% end %>
     <% end %>
 
