@@ -154,13 +154,13 @@ RSpec.describe PowerDistributionUnit do
     context "when connections exists" do
       let(:power_distribution_unit) { power_distribution_units(:one) }
 
-      it { expect(errors.where(:type, :cannot_change_if_connections_present).count).to eq(1) }
+      it { expect(errors.where(:type, :connections_present).count).to eq(1) }
     end
 
     context "when connections deosn't exists" do
       let(:power_distribution_unit) { power_distribution_units(:two) }
 
-      it { expect(errors.where(:type, :cannot_change_if_connections_present).count).to eq(0) }
+      it { expect(errors.where(:type, :connections_present).count).to eq(0) }
     end
   end
 

@@ -85,7 +85,7 @@ class PowerDistributionUnit < ApplicationRecord
     return if new_record?
     return unless will_save_change_to_type_id?
 
-    errors.add(:type, :cannot_change_if_connections_present) if connection_present?
+    errors.add(:type, :connections_present) if connection_present?
   end
 
   def slug_candidates

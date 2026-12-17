@@ -422,7 +422,7 @@ en:
         power_distribution_unit:
           attributes:
             type:
-              cannot_change_if_connections_present: cannot be changed if connections exist
+              connections_present: cannot be changed if connections exist
 
       messages:
         contains_unpermitted_values: "includes unauthorized values: %{wrong_values}"
