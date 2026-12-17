@@ -28,9 +28,7 @@
                       PowerDistributionUnit::Card.human_attribute_name(:location),
                       class: "form-label form-label-sm" %>
           <%= f.select :location,
-                       PowerDistributionUnit::Card::LOCATIONS.map { |o|
-                         [PowerDistributionUnit::Card.human_attribute_name("location.#{o}"), o]
-                       },
+                       PowerDistributionUnit::CardDecorator.location_options_for_select,
                        {},
                        { class: "form-select form-select-sm" } %>
         </fieldset>
