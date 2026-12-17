@@ -165,25 +165,44 @@ RSpec.describe PowerDistributionUnit do
   end
 
   describe "#build_associations_from_type" do
-    let!(:power_distribution_unit) do
+    let(:from_type) { power_distribution_unit_types(:one) }
+    let(:to_type) { power_distribution_unit_types(:one) }
+
+    let(:power_distribution_unit) do
       described_class.create!(
         **power_distribution_units(:one).attributes,
         id: nil,
-        type:,
+        type: from_type,
         serial_number: "test123456789",
         name: "test 123456789",
         power_line: :b,
       )
     end
-    let(:type) { power_distribution_unit_types(:one) }
 
-    it { expect(power_distribution_unit.circuits.size).to eq(1) }
-    it { expect(power_distribution_unit.circuits.first.name).to eq(type.circuits.first.name) }
+    context "when creating" do
+      it { expect(power_distribution_unit.circuits.size).to eq(to_type.circuits.size) }
+      it { expect(power_distribution_unit.circuits.first.name).to eq(to_type.circuits.first.name) }
 
-    it { expect(power_distribution_unit.sockets.size).to eq(2) }
-    it { expect(power_distribution_unit.sockets.first.name).to eq(type.sockets.first.name) }
+      it { expect(power_distribution_unit.sockets.size).to eq(to_type.sockets.size) }
+      it { expect(power_distribution_unit.sockets.first.name).to eq(to_type.sockets.first.name) }
 
-    it { expect(power_distribution_unit.cards.size).to eq(1) }
-    it { expect(power_distribution_unit.cards.first.name).to eq(type.cards.first.name) }
+      it { expect(power_distribution_unit.cards.size).to eq(to_type.cards.size) }
+      it { expect(power_distribution_unit.cards.first.name).to eq(to_type.cards.first.name) }
+    end
+
+    context "when updating" do
+      let(:from_type) { power_distribution_unit_types(:two) }
+
+      before { power_distribution_unit.update!(type: to_type) }
+
+      it { expect(power_distribution_unit.circuits.size).to eq(to_type.circuits.size) }
+      it { expect(power_distribution_unit.circuits.first.name).to eq(to_type.circuits.first.name) }
+
+      it { expect(power_distribution_unit.sockets.size).to eq(to_type.sockets.size) }
+      it { expect(power_distribution_unit.sockets.first.name).to eq(to_type.sockets.first.name) }
+
+      it { expect(power_distribution_unit.cards.size).to eq(to_type.cards.size) }
+      it { expect(power_distribution_unit.cards.first.name).to eq(to_type.cards.first.name) }
+    end
   end
 end

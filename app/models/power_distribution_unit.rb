@@ -49,6 +49,7 @@ class PowerDistributionUnit < ApplicationRecord
   delegate :phases_count, to: :type
 
   before_create :build_associations_from_type
+  before_update :build_associations_from_type, if: :will_save_change_to_type_id?
 
   scope :ordered, -> { order(position: :asc) }
 
@@ -76,7 +77,7 @@ class PowerDistributionUnit < ApplicationRecord
   end
 
   def connections?
-    Connection.where(port: sockets_ports).or(Connection.where(port: cards_ports)).any?
+    @connections ||= Connection.where(port: sockets_ports).or(Connection.where(port: cards_ports)).any?
   end
 
   private
