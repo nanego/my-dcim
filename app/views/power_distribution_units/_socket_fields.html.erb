@@ -2,7 +2,7 @@
 
 <li class="nested-form-wrapper list-group-item bg-body-tertiary pt-2 pb-3"
     data-new-record="<%= f.object.new_record? %>"
-    data-controller="form--socket-autofill"
+    data-controller="<%= "form--socket-autofill" if f.object.new_record? %>"
     data-sortable-item>
  <%= f.hidden_field :position, data: { sortable_field: true } %>
 

@@ -2,9 +2,6 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   connect() {
-    // don't update name input value if not new record
-    if (this.element.dataset.newRecord !== "true") return
-
     this.fillNameInput()
     this.fillCircuitSelect()
   }
@@ -67,7 +64,7 @@ export default class extends Controller {
    * @returns {HTMLInputElement[]}
    */
   nameInputsOf(element) {
-    return [...element.querySelector("input[type=\"text\"][name$=\"name]\"]")]
+    return [...element.querySelectorAll("input[type='text'][name$='name]']")]
   }
 
   /**
@@ -75,7 +72,7 @@ export default class extends Controller {
    * @returns {HTMLSelectElement} the circuit select
    */
   circuitSelect(element) {
-    return element.querySelector("select[name$='port_type_id]']")
+    return element.querySelector("select[name$='circuit_id]']")
   }
 
   /**
