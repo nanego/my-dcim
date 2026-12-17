@@ -37,6 +37,8 @@ class PowerDistributionUnit < ApplicationRecord
   validates :serial_number, presence: true, uniqueness: true, format: { without: /\s/ }
   validates :ipmi_url, format: URI::DEFAULT_PARSER.make_regexp(%w[http https]), allow_blank: true
 
+  validate :type_cannot_change_if_connections_present
+
   accepts_nested_attributes_for :circuits, allow_destroy: true
   accepts_nested_attributes_for :top_blocks, allow_destroy: true
   accepts_nested_attributes_for :middle_blocks, allow_destroy: true
@@ -73,7 +75,18 @@ class PowerDistributionUnit < ApplicationRecord
     circuits.size / phases_count
   end
 
+  def connections?
+    Connection.where(port: sockets_ports).or(Connection.where(port: cards_ports)).any?
+  end
+
   private
+
+  def type_cannot_change_if_connections_present
+    return if new_record?
+    return unless will_save_change_to_type_id?
+
+    errors.add(:type, :connections_present) if connections?
+  end
 
   def slug_candidates
     [

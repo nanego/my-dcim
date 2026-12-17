@@ -121,6 +121,49 @@ RSpec.describe PowerDistributionUnit do
     end
   end
 
+  describe "connections?" do
+    subject(:connections?) { power_distribution_unit.connections? }
+
+    let(:power_distribution_unit) { power_distribution_units(:two) }
+
+    context "when no connection exists" do
+      it { expect(connections?).to be(false) }
+    end
+
+    context "when connection exists on socket" do
+      before { power_distribution_unit_blocks(:one).update!(record: power_distribution_unit) }
+
+      it { expect(connections?).to be(true) }
+    end
+
+    context "when connection exists on cards" do
+      before { power_distribution_unit_cards(:one).update!(record: power_distribution_unit) }
+
+      it { expect(connections?).to be(true) }
+    end
+  end
+
+  describe "#type_cannot_change_if_connections_present" do
+    subject(:errors) { power_distribution_unit.errors }
+
+    before do
+      power_distribution_unit.type = power_distribution_unit_types(:two)
+      power_distribution_unit.valid?
+    end
+
+    context "when connections exists" do
+      let(:power_distribution_unit) { power_distribution_units(:one) }
+
+      it { expect(errors.where(:type, :connections_present).count).to eq(1) }
+    end
+
+    context "when connections deosn't exists" do
+      let(:power_distribution_unit) { power_distribution_units(:two) }
+
+      it { expect(errors.where(:type, :connections_present).count).to eq(0) }
+    end
+  end
+
   describe "#build_associations_from_type" do
     let!(:power_distribution_unit) do
       described_class.create!(
