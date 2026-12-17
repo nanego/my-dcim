@@ -8,6 +8,8 @@ class PowerDistributionUnit
 
     enum :location, LOCATIONS.index_by(&:itself), suffix: true
 
+    default_scope { order(created_at: :asc) }
+
     def to_s
       "#{model_name.human} #{record} / #{card_type}"
     end

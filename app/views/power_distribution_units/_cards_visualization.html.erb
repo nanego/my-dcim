@@ -1,0 +1,16 @@
+<%# locals: (cards:, selected_port: nil) -%>
+
+<div class="block border rounded d-flex p-2">
+  <% cards.each do |card| %>
+    <% if card.card_type && card.card_type.columns && card.card_type.rows %>
+      <%= ports_by_card_with_presentation(card: card, twin_card_used_ports: nil, selected_port:) %>
+    <% else %>
+      <%= ports_by_card(port_type: card.card_type.try(:port_type),
+                        port_quantity: card.card_type.try(:port_quantity),
+                        selected_port:,
+                        card: card,
+                        ports_data: card.ports,
+                        twin_card_used_ports: nil) %>
+    <% end %>
+  <% end %>
+</div>

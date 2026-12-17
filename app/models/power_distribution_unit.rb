@@ -18,7 +18,10 @@ class PowerDistributionUnit < ApplicationRecord
   has_many :middle_blocks, -> { middle_location }, as: :record, class_name: "PowerDistributionUnit::Block", dependent: :destroy, inverse_of: :record
   has_many :bottom_blocks, -> { bottom_location }, as: :record, class_name: "PowerDistributionUnit::Block", dependent: :destroy, inverse_of: :record
   has_many :sockets, ->(pdu) { order(position: pdu.orientation.presence || :asc) }, class_name: "PowerDistributionUnit::Socket", through: :blocks
-  has_many :cards, -> { order(created_at: :asc) }, as: :record, class_name: "PowerDistributionUnit::Card", inverse_of: :record, dependent: :destroy
+  has_many :cards, as: :record, class_name: "PowerDistributionUnit::Card", inverse_of: :record, dependent: :destroy
+  has_many :top_cards, -> { top_location }, as: :record, class_name: "PowerDistributionUnit::Card", dependent: :destroy, inverse_of: :record
+  has_many :middle_cards, -> { middle_location }, as: :record, class_name: "PowerDistributionUnit::Card", dependent: :destroy, inverse_of: :record
+  has_many :bottom_cards, -> { bottom_location }, as: :record, class_name: "PowerDistributionUnit::Card", dependent: :destroy, inverse_of: :record
   has_many :sockets_ports, class_name: "Port", through: :sockets, source: :port
   has_many :cards_ports, class_name: "Port", through: :cards, source: :ports
   has_many :sockets_cables, class_name: "Cable", through: :sockets_ports, source: :cable

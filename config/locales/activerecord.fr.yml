@@ -347,6 +347,7 @@ fr:
       power_distribution_unit/card:
         first_position: N° du 1er port
         card_type_id: Type de carte
+        location: Emplacement
       power_distribution_unit/card/orientation:
           lr-td: Horizontal, de gauche à droite
           rl-td: Horizontal, de droite à gauche

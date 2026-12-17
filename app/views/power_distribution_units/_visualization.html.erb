@@ -3,39 +3,44 @@
 <div class="d-flex pdu-preview mx-auto h-100"
      style="--pdu-color: <%= power_distribution_unit.decorated.try(:color_value) %>;">
   <div class="d-flex align-items-center mx-auto flex-column gap-2 h-100">
-    <div class="slots d-flex justify-content-between flex-column mx-auto border h-100">
-      <div class="blocks">
+    <div class="slots d-flex justify-content-between flex-column mx-auto border border-2 rounded p-2 h-100 row-gap-4">
+      <div class="blocks d-flex flex-column row-gap-2">
+        <% if cards = power_distribution_unit.top_cards.presence %>
+          <%= render partial: "power_distribution_units/cards_visualization", locals: { cards:, selected_port: } %>
+        <% end %>
+
         <% power_distribution_unit.top_blocks.each do |block| %>
           <%= sockets_by_block(block:, selected_port:) %>
         <% end %>
       </div>
 
-      <div class="blocks border-top">
-        <% power_distribution_unit.middle_blocks.each do |block| %>
+      <div class="blocks d-flex flex-column row-gap-2">
+        <% middle_blocks = power_distribution_unit.middle_blocks %>
+
+        <% middle_blocks.each.with_index(1) do |block, index| %>
+          <%= sockets_by_block(block:, selected_port:) %>
+
+          <% if index == (middle_blocks.count / 2.0).round %>
+            <% if cards = power_distribution_unit.middle_cards.presence %>
+              <%= render partial: "power_distribution_units/cards_visualization", locals: { cards:, selected_port: } %>
+            <% end %>
+          <% end %>
+        <% end %>
+
+        <% if middle_blocks.count == 0 %>
+          <% if cards = power_distribution_unit.middle_cards.presence %>
+            <%= render partial: "power_distribution_units/cards_visualization", locals: { cards:, selected_port: } %>
+          <% end %>
+        <% end %>
+      </div>
+
+      <div class="blocks d-flex flex-column row-gap-2">
+        <% power_distribution_unit.bottom_blocks.each do |block| %>
           <%= sockets_by_block(block:, selected_port:) %>
         <% end %>
 
-        <div class="block border-bottom d-flex p-2">
-          <% if cards = power_distribution_unit.cards.presence %>
-            <% cards.each do |card| %>
-              <% if card.card_type && card.card_type.columns && card.card_type.rows %>
-                <%= ports_by_card_with_presentation(card: card, twin_card_used_ports: nil, selected_port:) %>
-              <% else %>
-                <%= ports_by_card(port_type: card.card_type.try(:port_type),
-                                  port_quantity: card.card_type.try(:port_quantity),
-                                  selected_port:,
-                                  card: card,
-                                  ports_data: card.ports,
-                                  twin_card_used_ports: nil) %>
-              <% end %>
-            <% end %>
-          <% end %>
-        </div>
-      </div>
-
-      <div class="blocks border-top">
-        <% power_distribution_unit.bottom_blocks.each do |block| %>
-          <%= sockets_by_block(block:, selected_port:) %>
+        <% if cards = power_distribution_unit.bottom_cards.presence %>
+          <%= render partial: "power_distribution_units/cards_visualization", locals: { cards:, selected_port: } %>
         <% end %>
       </div>
     </div>
