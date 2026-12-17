@@ -75,7 +75,7 @@ class PowerDistributionUnit < ApplicationRecord
     circuits.size / phases_count
   end
 
-  def connection_present?
+  def connections?
     Connection.where(port: sockets_ports).or(Connection.where(port: cards_ports)).any?
   end
 
@@ -85,7 +85,7 @@ class PowerDistributionUnit < ApplicationRecord
     return if new_record?
     return unless will_save_change_to_type_id?
 
-    errors.add(:type, :connections_present) if connection_present?
+    errors.add(:type, :connections_present) if connections?
   end
 
   def slug_candidates
