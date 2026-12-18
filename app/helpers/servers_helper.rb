@@ -95,7 +95,9 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
                                 "flex-column": !is_vertical_card,
                               ))
 
-          if ((cell_index + 1) % number_of_columns_in_cell(card.orientation, ports_per_cell, card_type.max_aligned_ports)).zero? # Every XX ports do
+          number_of_columns_in_cell = number_of_columns_in_cell(card.orientation, ports_per_cell, card_type.max_aligned_ports)
+
+          if ((cell_index + 1) % (number_of_columns_in_cell.zero? ? 1 : number_of_columns_in_cell)).zero? # Every XX ports do
             html += '</div><div class="d-flex">'
           end
         end
@@ -216,6 +218,8 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
                    "SCSI"
                  end
 
+    label = card.first_port_position.to_s.rjust(2, "0") if label.empty?
+
     if card.is_a?(PowerDistributionUnit::Socket) && card.circuit.color.present?
       circuit_class = "circuit"
       circuit_style = "--circuit-color: #{card.circuit.decorated.color_value};"
@@ -247,8 +251,8 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
     case card_orientation
     when "dt-lr"
       number_of_columns_in_cell = ports_per_cell.to_i / max_aligned_ports
-      column_index_in_cell = cell_index % number_of_columns_in_cell
-      line_index_in_cell = cell_index / number_of_columns_in_cell
+      column_index_in_cell = number_of_columns_in_cell.zero? ? 1 : cell_index % number_of_columns_in_cell
+      line_index_in_cell = number_of_columns_in_cell.zero? ? 1 : cell_index / number_of_columns_in_cell
       number_of_ports_in_previous_columns = column_index_in_cell * max_aligned_ports
       position_in_cell = max_aligned_ports - line_index_in_cell + number_of_ports_in_previous_columns
       position = (row_index * card_type.columns * ports_per_cell) +
@@ -256,8 +260,8 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
                  position_in_cell
     when "td-lr"
       number_of_columns_in_cell = ports_per_cell.to_i / max_aligned_ports
-      column_index_in_cell = cell_index % number_of_columns_in_cell
-      line_index_in_cell = cell_index / number_of_columns_in_cell
+      column_index_in_cell = number_of_columns_in_cell.zero? ? 1 : cell_index % number_of_columns_in_cell
+      line_index_in_cell = number_of_columns_in_cell.zero? ? 1 : cell_index / number_of_columns_in_cell
       number_of_ports_in_previous_columns = column_index_in_cell * max_aligned_ports
       position_in_cell = 1 + line_index_in_cell + number_of_ports_in_previous_columns
       position = (row_index * card_type.columns * ports_per_cell) +
