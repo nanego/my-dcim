@@ -14,5 +14,7 @@
     ) %>
 
 <div class="col-12 p-4 border-top d-grid row-gap-4">
-  <%= render partial: "form", locals: { power_distribution_unit_type: @power_distribution_unit_type } %>
+  <%= render partial: "form", locals: {
+        power_distribution_unit_type: @power_distribution_unit_type, duplicate_id: @original_power_distribution_unit_type.id,
+      } %>
 </div>

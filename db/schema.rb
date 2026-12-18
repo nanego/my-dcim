@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_17_102746) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_110035) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -521,6 +521,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_102746) do
     t.integer "max_current"
     t.string "color"
     t.integer "phase"
+    t.index ["name", "record_id", "record_type"], name: "idx_on_name_record_id_record_type_af701e5c14", unique: true
     t.index ["record_type", "record_id"], name: "index_power_distribution_unit_circuits_on_record"
   end
 

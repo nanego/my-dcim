@@ -49,12 +49,45 @@ RSpec.describe PowerDistributionUnitType do
     it { expect(power_distribution_unit_type.deep_dup.name).to eq(power_distribution_unit_type.name) }
 
     it { expect(power_distribution_unit_type.deep_dup.circuits.size).to eq(power_distribution_unit_type.circuits.size) }
+
+    it do
+      expect(power_distribution_unit_type.deep_dup.circuits.ids)
+        .not_to include(*power_distribution_unit_type.circuits.ids)
+    end
+
     it { expect(power_distribution_unit_type.deep_dup.blocks.size).to eq(power_distribution_unit_type.blocks.size) }
+
+    it do
+      expect(power_distribution_unit_type.deep_dup.blocks.ids).not_to include(*power_distribution_unit_type.blocks.ids)
+    end
+
     it { expect(power_distribution_unit_type.deep_dup.cards.size).to eq(power_distribution_unit_type.cards.size) }
+
+    it do
+      expect(power_distribution_unit_type.deep_dup.cards.ids).not_to include(*power_distribution_unit_type.cards.ids)
+    end
 
     it do
       expect(power_distribution_unit_type.deep_dup.blocks.map(&:sockets).flatten.size)
         .to eq(power_distribution_unit_type.sockets.size)
+    end
+
+    it do
+      expect(power_distribution_unit_type.deep_dup.blocks.map { |b| b.sockets.ids }.flatten)
+        .not_to include(*power_distribution_unit_type.blocks.map { |b| b.sockets.ids }.flatten)
+    end
+
+    it do
+      expect(power_distribution_unit_type.deep_dup.blocks.map { |b| b.sockets.pluck(:circuit_id) }.flatten)
+        .not_to include(*power_distribution_unit_type.circuits.ids)
+    end
+
+    it do
+      expect { power_distribution_unit_type.deep_dup.update!(name: "New name") }
+        .to change(PowerDistributionUnit::Circuit, :count).by(1)
+        .and change(PowerDistributionUnit::Block, :count).by(1)
+        .and change(PowerDistributionUnit::Socket, :count).by(2)
+        .and change(PowerDistributionUnit::Card, :count).by(1)
     end
   end
 

@@ -11,5 +11,7 @@
     ) %>
 
 <div class="col-12 p-4 border-top d-flex flex-column row-gap-4">
-  <%= render partial: "form", locals: { power_distribution_unit: @power_distribution_unit } %>
+  <%= render partial: "form", locals: {
+        power_distribution_unit: @power_distribution_unit, duplicate_id: @original_power_distribution_unit.id,
+      } %>
 </div>

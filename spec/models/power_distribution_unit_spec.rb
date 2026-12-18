@@ -80,13 +80,37 @@ RSpec.describe PowerDistributionUnit do
 
     it { expect(power_distribution_unit.deep_dup).not_to eq(power_distribution_unit) }
     it { expect(power_distribution_unit.deep_dup.name).to eq(power_distribution_unit.name) }
+
     it { expect(power_distribution_unit.deep_dup.circuits.size).to eq(power_distribution_unit.circuits.size) }
+    it { expect(power_distribution_unit.deep_dup.circuits.ids).not_to include(*power_distribution_unit.circuits.ids) }
+
     it { expect(power_distribution_unit.deep_dup.blocks.size).to eq(power_distribution_unit.blocks.size) }
+    it { expect(power_distribution_unit.deep_dup.blocks.ids).not_to include(*power_distribution_unit.blocks.ids) }
+
     it { expect(power_distribution_unit.deep_dup.cards.size).to eq(power_distribution_unit.cards.size) }
+    it { expect(power_distribution_unit.deep_dup.cards.ids).not_to include(*power_distribution_unit.cards.ids) }
 
     it do
       expect(power_distribution_unit.deep_dup.blocks.map(&:sockets).flatten.size)
         .to eq(power_distribution_unit.sockets.size)
+    end
+
+    it do
+      expect(power_distribution_unit.deep_dup.blocks.map { |b| b.sockets.ids }.flatten)
+        .not_to include(*power_distribution_unit.blocks.map { |b| b.sockets.ids }.flatten)
+    end
+
+    it do
+      expect(power_distribution_unit.deep_dup.blocks.map { |b| b.sockets.pluck(:circuit_id) }.flatten)
+        .not_to include(*power_distribution_unit.circuits.ids)
+    end
+
+    it do
+      expect { power_distribution_unit.deep_dup.update!(name: "New name", serial_number: "AZ1234") }
+        .to change(PowerDistributionUnit::Circuit, :count).by(1)
+        .and change(PowerDistributionUnit::Block, :count).by(1)
+        .and change(PowerDistributionUnit::Socket, :count).by(2)
+        .and change(PowerDistributionUnit::Card, :count).by(1)
     end
   end
 
@@ -168,9 +192,6 @@ RSpec.describe PowerDistributionUnit do
   end
 
   describe "#build_associations_from_type" do
-    let(:from_type) { power_distribution_unit_types(:one) }
-    let(:to_type) { power_distribution_unit_types(:one) }
-
     let(:power_distribution_unit) do
       described_class.create!(
         **power_distribution_units(:one).attributes,
@@ -183,18 +204,47 @@ RSpec.describe PowerDistributionUnit do
     end
 
     context "when creating" do
-      it { expect(power_distribution_unit.circuits.size).to eq(to_type.circuits.size) }
-      it { expect(power_distribution_unit.circuits.first.name).to eq(to_type.circuits.first.name) }
+      let(:from_type) { power_distribution_unit_types(:one) }
 
-      it { expect(power_distribution_unit.sockets.size).to eq(to_type.sockets.size) }
-      it { expect(power_distribution_unit.sockets.first.name).to eq(to_type.sockets.first.name) }
+      it { expect(power_distribution_unit.circuits.size).to eq(from_type.circuits.size) }
+      it { expect(power_distribution_unit.circuits.first.name).to eq(from_type.circuits.first.name) }
+      it { expect(power_distribution_unit.circuits.ids).not_to include(*from_type.circuits.ids) }
 
-      it { expect(power_distribution_unit.cards.size).to eq(to_type.cards.size) }
-      it { expect(power_distribution_unit.cards.first.name).to eq(to_type.cards.first.name) }
+      it { expect(power_distribution_unit.blocks.size).to eq(from_type.blocks.size) }
+      it { expect(power_distribution_unit.blocks.first.position).to eq(from_type.blocks.first.position) }
+      it { expect(power_distribution_unit.blocks.ids).not_to include(*from_type.blocks.ids) }
+
+      it { expect(power_distribution_unit.cards.size).to eq(from_type.cards.size) }
+      it { expect(power_distribution_unit.cards.first.name).to eq(from_type.cards.first.name) }
+      it { expect(power_distribution_unit.cards.ids).not_to include(*from_type.cards.ids) }
+
+      it do
+        expect(power_distribution_unit.blocks.map(&:sockets).flatten.size)
+          .to eq(from_type.sockets.size)
+      end
+
+      it do
+        expect(power_distribution_unit.blocks.map { |b| b.sockets.ids }.flatten)
+          .not_to include(*from_type.blocks.map { |b| b.sockets.ids }.flatten)
+      end
+
+      it do
+        expect(power_distribution_unit.blocks.map { |b| b.sockets.pluck(:circuit_id) }.flatten)
+          .not_to include(*from_type.circuits.ids)
+      end
+
+      it do
+        expect { power_distribution_unit }
+          .to change(PowerDistributionUnit::Circuit, :count).by(1)
+          .and change(PowerDistributionUnit::Block, :count).by(1)
+          .and change(PowerDistributionUnit::Socket, :count).by(2)
+          .and change(PowerDistributionUnit::Card, :count).by(1)
+      end
     end
 
     context "when updating" do
       let(:from_type) { power_distribution_unit_types(:two) }
+      let(:to_type) { power_distribution_unit_types(:one) }
 
       before { power_distribution_unit.update!(type: to_type) }
 

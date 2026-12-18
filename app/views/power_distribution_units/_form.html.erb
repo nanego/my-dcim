@@ -1,6 +1,10 @@
-<%# locals: (power_distribution_unit:) -%>
+<%# locals: (power_distribution_unit:, duplicate_id: nil) -%>
 
 <%= form_with(model: power_distribution_unit, html: { role: "form" }) do |f| %>
+  <% if duplicate_id %>
+    <%= hidden_field_tag :duplicate_id, duplicate_id %>
+  <% end %>
+
   <%= render FormErrorsComponent.new(power_distribution_unit) %>
 
   <div class="row row-cols-1 row-cols-lg-2 row-gap-4">
