@@ -107,7 +107,8 @@ table.slots th {
   font-size: 12px;
 }
 
-.pdu {
+.pdu,
+.back_pdu {
   .slots, .slots .blocks, .slots .block {
     border-color: var(--pdu-color, black) !important;
   }

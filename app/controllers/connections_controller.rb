@@ -26,7 +26,7 @@ class ConnectionsController < ApplicationController # rubocop:disable Metrics/Cl
     @from_server = @from_port.server
 
     unless @from_server
-      @from_pdu = @from_port.circuit&.record
+      @from_pdu = @from_port.power_distribution_unit_socket&.block&.record
       @from_pdu ||= @from_port.power_distribution_unit_card&.record
     end
 
@@ -74,6 +74,11 @@ class ConnectionsController < ApplicationController # rubocop:disable Metrics/Cl
     if to_port_id.present?
       to_port = Port.find(to_port_id)
       @to_server = to_port.server
+
+      unless @to_server
+        @to_pdu = to_port.power_distribution_unit_socket&.block&.record
+        @to_pdu ||= to_port.power_distribution_unit_card&.record
+      end
 
       from_port.connect_to_port(to_port,
                                 params[:connection][:cablename],
