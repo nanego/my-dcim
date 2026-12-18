@@ -36,8 +36,11 @@
                        class: "form-select",
                        data: { controller: "select" },
                        disabled: f.object.connections? %>
-          <% if f.object.connections? %>
-            <div class="form-text"><%= t(".type_change_hint") %></div>
+          <% unless f.object.connections? %>
+            <div class="form-text ps-1 pt-1">
+              <span class="bi bi-info-circle me-1"></span>
+              <span><%= t(".type_change_hint") %></span>
+            </div>
           <% end %>
         </fieldset>
       <% end %>
