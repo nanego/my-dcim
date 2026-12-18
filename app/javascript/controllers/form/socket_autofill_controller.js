@@ -13,10 +13,10 @@ export default class extends Controller {
 
   /**
    * set fields of the current with values
-   * @param {Record<string, string>} fileds
+   * @param {Record<string, string>} fields
    */
-  setFields(fileds) {
-    for (const [id, value] of Object.entries(fileds)) {
+  setFields(fields) {
+    for (const [id, value] of Object.entries(fields)) {
       const input = this.inputFor(id)
       if (input.value) continue
 
