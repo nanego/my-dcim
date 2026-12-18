@@ -22,6 +22,7 @@ RSpec.describe PowerDistributionUnit::Circuit do
     end
 
     it { is_expected.to validate_presence_of(:name) }
+    it { is_expected.to validate_uniqueness_of(:name).scoped_to(:record_id, :record_type) }
 
     it do
       expect(circuit)

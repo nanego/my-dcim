@@ -11,7 +11,7 @@ class PowerDistributionUnit
 
     enum :phase, { L1: 1, L2: 2, L3: 3 }, prefix: true, allow_nil: true
 
+    validates :name, presence: true, uniqueness: { scope: %i[record_id record_type] }
     validates :max_current, inclusion: { in: ALLOWED_MAX_CURRENT_VALUES }, if: :max_current
-    validates :name, presence: true
   end
 end
