@@ -41,6 +41,7 @@ export default class extends Controller {
 
   /**
    * get the the previous value an id
+   * @param {string} id the input or select id
    * @returns {HTMLLIElement} the the previous value of the id
    */
   previousValueOf(id) {
