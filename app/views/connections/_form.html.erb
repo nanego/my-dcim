@@ -79,7 +79,7 @@
               </button>
             </div>
           <% end %>
-          <div id="back_destination_server" class="back_server d-flex flex-row-reverse flex-wrap no-decoration-link">
+          <div id="back_destination_server" class="back_server back_pdu d-flex flex-row-reverse flex-wrap no-decoration-link">
             <% case @to_port_attached %>
             <% when Server %>
               <%= render partial: "servers/draw_server_compact",
