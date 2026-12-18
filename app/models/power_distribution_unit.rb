@@ -7,7 +7,7 @@ class PowerDistributionUnit < ApplicationRecord
 
   friendly_id :slug_candidates, use: %i[slugged history]
 
-  has_changelog associations: { circuits: "*", sockets: "*" }
+  has_changelog associations: { circuits: "*", sockets: "*", cards: "*", blocks: "*" }
 
   belongs_to :type, class_name: "PowerDistributionUnitType"
   belongs_to :frame

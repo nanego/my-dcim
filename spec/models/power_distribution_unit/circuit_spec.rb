@@ -29,4 +29,8 @@ RSpec.describe PowerDistributionUnit::Circuit do
         .to validate_inclusion_of(:max_current).in_array(described_class::ALLOWED_MAX_CURRENT_VALUES).allow_nil
     end
   end
+
+  describe "#to_s" do
+    it { expect(circuit.to_s).to eq("C1") }
+  end
 end

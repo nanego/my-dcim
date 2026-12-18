@@ -16,6 +16,13 @@ class PowerDistributionUnit
 
     default_scope { order(:position) }
 
+    def to_s
+      [
+        "#{PowerDistributionUnit::Block.human_attribute_name("location.#{location}")} ##{position}",
+        "#{sockets.count} #{PowerDistributionUnit::Socket.model_name.human}(s)",
+      ].join(" / ")
+    end
+
     def deep_dup
       copy = dup
 

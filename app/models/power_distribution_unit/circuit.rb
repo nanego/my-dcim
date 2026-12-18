@@ -13,5 +13,9 @@ class PowerDistributionUnit
 
     validates :name, presence: true, uniqueness: { scope: %i[record_id record_type] }
     validates :max_current, inclusion: { in: ALLOWED_MAX_CURRENT_VALUES }, if: :max_current
+
+    def to_s
+      [name, max_current, phase].compact.join(" / ")
+    end
   end
 end
