@@ -2,89 +2,66 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   connect() {
-    this.fillNameInput()
-    this.fillCircuitSelect()
-  }
-
-  fillNameInput() {
-    const nameInput = this.nameInput()
-
-    // don't update name input if value not empty
-    if (nameInput.value) return
-
-    const maxName = this.maxName()
-
-    nameInput.value = maxName + 1
-  }
-
-  fillCircuitSelect() {
-    const circuitSelect = this.circuitSelect(this.element)
-
-    // don't update circuit select if value not empty
-    if (circuitSelect.value) return
-
-    const prevSelect = this.previousSelect()
-    circuitSelect.value = prevSelect ? prevSelect.value : circuitSelect.options[1].value
+    this.setFields({
+      name: this.maxName() + 1,
+      port_type_id: this.previousValueOf("port_type_id"),
+      circuit_id: this.previousValueOf("circuit_id"),
+    })
   }
 
   /**
-   * return the current socket name input
-   * @returns {HTMLInputElement} the name input
+   * set fields of the current with values
+   * @param {Record<string, string>} fileds
    */
-  nameInput() {
-    return this.nameInputsOf(this.element)[0]
+  setFields(fileds) {
+    for (const [id, value] of Object.entries(fileds)) {
+      const input = this.inputFor(id)
+
+      // don't update the fields if value is null or empty string
+      if (!value) continue
+
+      input.value = value
+    }
   }
 
   /**
    * @returns {number} the max socket name in the current block
    */
   maxName() {
-    const allNameInputs = this.allNameInputs()
-    return allNameInputs.reduce(function (prev, input) {
-        if (isNaN(input.value)) return prev
-
-        return Math.max(prev, Number(input.value))
-      },
-      0,
-    )
-  }
-
-  /**
-   * get all name inputs from the current block
-   * @returns {HTMLInputElement[]} all name inputs
-   */
-  allNameInputs() {
     const ul = this.element.closest("ul")
-    return this.nameInputsOf(ul)
+    let max = 0
+
+    ul.querySelectorAll("input[type='text'][name$='name]']").forEach(input => {
+      if (isNaN(input.value)) return
+      max = Math.max(max, Number(input.value))
+    })
+
+    return max
   }
 
   /**
-   * get name inputs in the element
-   * @param {HTMLElement} element
-   * @returns {HTMLInputElement[]}
+   * get the the previous value an id
+   * @returns {HTMLLIElement} the the previous value of the id
    */
-  nameInputsOf(element) {
-    return [...element.querySelectorAll("input[type='text'][name$='name]']")]
+  previousValueOf(id) {
+    let prevListItem = this.element.previousElementSibling
+
+    if (!prevListItem) return null
+    if (prevListItem.tagName !== "LI") prevListItem = prevListItem.previousElementSibling
+
+    const prevInput = this.inputFor(id, prevListItem)
+    return prevInput.value
   }
 
   /**
-   * return the current socket circuit select
-   * @returns {HTMLSelectElement} the circuit select
+   * get the value of
+   * @param {string} id the input or select id
+   * @param {HTMLElement?} parentOpt the element to search in (optionnal)
+   * @returns the input or select found
    */
-  circuitSelect(element) {
-    return element.querySelector("select[name$='circuit_id]']")
-  }
-
-  /**
-   * return the the previous socket circuit select
-   * @returns {HTMLSelectElement} the circuit select
-   */
-  previousSelect() {
-    let prevSibling = this.element.previousElementSibling
-
-    if (!prevSibling) return prevSibling
-    if (prevSibling.tagName !== "LI") prevSibling = prevSibling.previousElementSibling
-
-    return this.circuitSelect(prevSibling)
+  inputFor(id, parentOpt) {
+    const parent = parentOpt || this.element
+    const input = parent.querySelector(`input[name$='${id}]'], select[name$='${id}]']`)
+    return input
   }
 }
