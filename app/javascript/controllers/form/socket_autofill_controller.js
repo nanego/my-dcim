@@ -1,11 +1,13 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
+  static values = { portTypeDefault: String, circuitDefault: String }
+
   connect() {
     this.setFields({
       name: this.maxName() + 1,
-      port_type_id: this.previousValueOf("port_type_id"),
-      circuit_id: this.previousValueOf("circuit_id"),
+      port_type_id: this.previousValueOf("port_type_id") || this.portTypeDefaultValue,
+      circuit_id: this.previousValueOf("circuit_id") || this.circuitDefaultValue,
     })
   }
 
@@ -16,9 +18,7 @@ export default class extends Controller {
   setFields(fileds) {
     for (const [id, value] of Object.entries(fileds)) {
       const input = this.inputFor(id)
-
-      // don't update the fields if value is null or empty string
-      if (!value) continue
+      if (input.value) continue
 
       input.value = value
     }
