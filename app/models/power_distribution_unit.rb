@@ -64,9 +64,7 @@ class PowerDistributionUnit < ApplicationRecord
     copy = dup
 
     copy.tap do |pdu|
-      pdu.circuits = circuits.map(&:dup)
-      pdu.blocks = blocks.map(&:deep_dup)
-      pdu.cards = cards.map(&:dup)
+      _deep_dup_from(self, to: pdu)
     end
   end
 
@@ -100,8 +98,21 @@ class PowerDistributionUnit < ApplicationRecord
   end
 
   def build_associations_from_type
-    self.circuits = type.circuits.map(&:dup)
-    self.blocks = type.blocks.map(&:deep_dup)
-    self.cards = type.cards.map(&:dup)
+    _deep_dup_from(type, to: self)
+  end
+
+  def _deep_dup_from(source, to:)
+    to.circuits = source.circuits.map(&:dup)
+
+    to.blocks = []
+    source.blocks.each do |block|
+      to.blocks << block.deep_dup.tap do |new_block|
+        new_block.sockets.each do |new_socket|
+          new_socket.circuit = to.circuits.find { |c| c.name == new_socket.circuit.name }
+        end
+      end
+    end
+
+    to.cards = source.cards.map(&:dup)
   end
 end

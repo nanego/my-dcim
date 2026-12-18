@@ -37,7 +37,16 @@ class PowerDistributionUnitType < ApplicationRecord
 
     copy.tap do |pdu|
       pdu.circuits = circuits.map(&:dup)
-      pdu.blocks = blocks.map(&:deep_dup)
+
+      pdu.blocks = []
+      blocks.each do |block|
+        pdu.blocks << block.deep_dup.tap do |new_block|
+          new_block.sockets.each do |new_socket|
+            new_socket.circuit = pdu.circuits.find { |c| c.name == new_socket.circuit.name }
+          end
+        end
+      end
+
       pdu.cards = cards.map(&:dup)
     end
   end

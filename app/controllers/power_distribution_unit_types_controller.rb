@@ -29,7 +29,14 @@ class PowerDistributionUnitTypesController < ApplicationController
 
   # POST /power_distribution_unit_types or /power_distribution_unit_types.json
   def create
-    authorize! @power_distribution_unit_type = PowerDistributionUnitType.new(power_distribution_unit_type_params)
+    if params.key?(:duplicate_id)
+      authorize! @original_power_distribution_unit_type = PowerDistributionUnitType.find(params.expect(:duplicate_id))
+      authorize! @power_distribution_unit_type = @original_power_distribution_unit_type.deep_dup
+    else
+      authorize! @power_distribution_unit_type = PowerDistributionUnitType.new
+    end
+
+    @power_distribution_unit_type.assign_attributes(power_distribution_unit_type_params)
 
     respond_to do |format|
       if @power_distribution_unit_type.save
