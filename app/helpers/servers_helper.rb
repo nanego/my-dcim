@@ -218,6 +218,8 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
                    "SCSI"
                  end
 
+    label = card.first_port_position.to_s.rjust(2, "0") if label.empty?
+
     if card.is_a?(PowerDistributionUnit::Socket) && card.circuit.color.present?
       circuit_class = "circuit"
       circuit_style = "--circuit-color: #{card.circuit.decorated.color_value};"
