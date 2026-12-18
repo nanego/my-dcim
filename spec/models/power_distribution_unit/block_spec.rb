@@ -27,4 +27,8 @@ RSpec.describe PowerDistributionUnit::Block do
     it { expect(power_distribution_unit_block.deep_dup.position).to eq(power_distribution_unit_block.position) }
     it { expect(power_distribution_unit_block.deep_dup.sockets.size).to eq(power_distribution_unit_block.sockets.size) }
   end
+
+  describe "#to_s" do
+    it { expect(block.to_s).to eq("Blocs du haut #3 / 0 Prise(s)") }
+  end
 end

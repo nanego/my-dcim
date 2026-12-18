@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class PowerDistributionUnitType < ApplicationRecord
-  has_changelog associations: { circuits: "*", sockets: "*" }
+  has_changelog associations: { circuits: "*", sockets: "*", cards: "*", blocks: "*" }
 
   belongs_to :manufacturer, counter_cache: true
 
