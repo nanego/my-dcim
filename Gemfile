@@ -120,4 +120,4 @@ gem "store_attribute", "~> 2.3"
 gem "turbo-rails", "~> 2.0"
 gem "view_component", "~> 4"
 
-gem "json", "~> 3.2"
+gem "json", "~> 3.3"
