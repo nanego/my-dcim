@@ -8,6 +8,13 @@ RSpec.describe NetsightSyncResultsHelper do
       expect(helper.netsight_dcim_port_tag(ports(:four)))
         .to have_css(".js_connection_edit_port a.port[href='#{connections_edit_path(from_port_id: ports(:four).id)}']")
     end
+
+    it "numbers an uncabled port from the first position of its card" do
+      cards(:two).update!(first_position: 0)
+      port = Port.create!(position: 2, attachable: cards(:two))
+
+      expect(helper.netsight_dcim_port_tag(port)).to have_css("a.portRJ", exact_text: "01")
+    end
   end
 
   describe "#netsight_result_action" do

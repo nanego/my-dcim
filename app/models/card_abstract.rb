@@ -21,6 +21,11 @@ class CardAbstract < ApplicationRecord
     first_position.presence || card_type&.first_position.presence || 1
   end
 
+  # Number printed next to the port at the given position (positions start at 1)
+  def port_number(position)
+    position - 1 + first_port_position
+  end
+
   def positions_with_ports
     ports.map(&:position)
   end

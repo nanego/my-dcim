@@ -41,7 +41,7 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
           port_id = port_data.try(:id)
 
           html += content_tag(:span,
-                              link_to_port_without_label(position, port_data, card_type.port_type, card.id, port_id),
+                              link_to_port_without_label(position, port_data, card_type.port_type, card, port_id),
                               class: "port_container d-flex align-items-center")
 
           if ((cell_index + 1) % number_of_columns_in_cell(card.orientation, ports_per_cell, card_type.max_aligned_ports)).zero? # Every XX ports do
@@ -77,11 +77,11 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
           is_vertical_card = %w[td-lr dt-lr].include?(card.orientation)
 
           html_content = link_to_port(
-            position, port_data, type, card, port_id, (position - 1 + card.first_port_position).to_s.rjust(2, "0"),
+            position, port_data, type, card, port_id, card.port_number(position).to_s.rjust(2, "0"),
           )
           if %w[RJ XRJ].include?(type.to_s) && (2..10).cover?(card_type.port_quantity)
             html_content += content_tag(:small,
-                                        position - 1 + card.first_port_position,
+                                        card.port_number(position),
                                         class: class_names("ms-1": is_vertical_card))
           end
 
@@ -95,9 +95,7 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
                                 "flex-column": !is_vertical_card,
                               ))
 
-          number_of_columns_in_cell = number_of_columns_in_cell(card.orientation, ports_per_cell, card_type.max_aligned_ports)
-
-          if ((cell_index + 1) % (number_of_columns_in_cell.zero? ? 1 : number_of_columns_in_cell)).zero? # Every XX ports do
+          if ((cell_index + 1) % number_of_columns_in_cell(card.orientation, ports_per_cell, card_type.max_aligned_ports)).zero? # Every XX ports do
             html += '</div><div class="d-flex">'
           end
         end
@@ -111,7 +109,7 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
     html.html_safe # rubocop:disable Rails/OutputSafety
   end
 
-  def ports_by_card(port_type:, port_quantity:, ports_data:, card: nil, selected_port: nil, moved_connections: [], twin_card_used_ports: [])
+  def ports_by_card(port_type:, port_quantity:, ports_data:, card:, selected_port: nil, moved_connections: [], twin_card_used_ports: [])
     html = ""
     port_quantity.to_i.times do |index|
       port_data = ports_data.detect { |p| p.position == index + 1 }
@@ -119,11 +117,12 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
       is_vertical_card = %w[td-lr dt-lr].include?(port_data&.card&.orientation)
       port_data = include_moved_connections(moved_connections, port_data, port_id) # Add moved connections if any
 
-      html_content = link_to_port(index + 1, port_data, port_type, card, port_id)
+      port_number = card.port_number(index + 1)
+      html_content = link_to_port(index + 1, port_data, port_type, card, port_id, port_number.to_s.rjust(2, "0"))
 
       if %w[RJ XRJ].include?(port_type.to_s) && (2..10).cover?(port_quantity)
         html_content += content_tag(:small,
-                                    index + 1,
+                                    port_number,
                                     class: class_names("ms-1": is_vertical_card))
       end
 
@@ -218,8 +217,6 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
                    "SCSI"
                  end
 
-    label = card.first_port_position.to_s.rjust(2, "0") if label.empty?
-
     if card.is_a?(PowerDistributionUnit::Socket) && card.circuit.color.present?
       circuit_class = "circuit"
       circuit_style = "--circuit-color: #{card.circuit.decorated.color_value};"
@@ -280,12 +277,16 @@ module ServersHelper # rubocop:disable Metrics/ModuleLength
   end
 
   def number_of_columns_in_cell(orientation, ports_per_cell, max_aligned_ports)
+    max_aligned_ports = max_aligned_ports.to_i
+    return 1 unless max_aligned_ports.positive?
+
     case orientation
     when "dt-lr", "td-lr"
-      (ports_per_cell.to_i / max_aligned_ports.to_i).to_i
+      # A cell holding fewer ports than a full line still has one column
+      [ports_per_cell.to_i / max_aligned_ports, 1].max
     else
       # lr-td, rl-td
-      max_aligned_ports.to_i
+      max_aligned_ports
     end
   end
 

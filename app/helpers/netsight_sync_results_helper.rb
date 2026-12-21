@@ -9,7 +9,8 @@ module NetsightSyncResultsHelper
     card = port.card
     port_type = card&.card_type&.port_type or return
 
-    tag.span(link_to_port(port.position, port, port_type, card.id, port.id), class: "js_connection_edit_port")
+    port_number = card.port_number(port.position).to_s.rjust(2, "0")
+    tag.span(link_to_port(port.position, port, port_type, card, port.id, port_number), class: "js_connection_edit_port")
   end
 
   CONNECTION_STATUSES = %w[default_vlan_only free_text differs not_cabled_in_dcim broken_path].freeze
